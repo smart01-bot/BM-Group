@@ -8,15 +8,14 @@
   function applyLanguage(lang){
     document.documentElement.lang = lang === 'sw' ? 'sw' : 'en';
     document.body.dataset.language = lang;
-    document.querySelectorAll('body *').forEach(el => {
-      if(el.children.length === 0 && el.childNodes.length === 1 && el.firstChild.nodeType === 3){
-        const node = el.firstChild;
-        if(!originalTexts.has(node)) originalTexts.set(node,node.nodeValue);
-        const original = originalTexts.get(node).trim();
-        const translated = lang === 'sw' ? translations[original] : original;
-        if(translated) node.nodeValue = node.nodeValue.replace(original,translated);
-      }
-    });
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let node;
+    while((node = walker.nextNode())){
+      if(!originalTexts.has(node)) originalTexts.set(node,node.nodeValue);
+      const original = originalTexts.get(node).trim();
+      const translated = lang === 'sw' ? translations[original] : original;
+      if(translated) node.nodeValue = node.nodeValue.replace(original,translated);
+    }
     const placeholders = {'Search services…':'Tafuta huduma…','e.g. Alex':'mf. Asha','Area or venue':'Eneo au ukumbi','Theme, timing or anything else we should know':'Mandhari, muda au maelezo mengine'};
     document.querySelectorAll('input,textarea').forEach(el => {
       if(!el.dataset.originalPlaceholder) el.dataset.originalPlaceholder = el.placeholder;
