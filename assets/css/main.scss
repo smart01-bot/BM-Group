@@ -93,6 +93,7 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.045em;line-height:1.08}
 .service-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .service-card{border:1px solid var(--line);border-radius:18px;background:white;overflow:hidden;transition:transform .22s,box-shadow .22s;display:flex;flex-direction:column}
 .service-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.service-card[hidden],.empty-state[hidden]{display:none!important}
 .service-visual{height:150px;background:linear-gradient(135deg,#e7edee,#f5e6c8);display:grid;place-items:center;position:relative;overflow:hidden}
 .service-visual:before,.service-visual:after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(16,29,59,.1)}
 .service-visual:before{width:190px;height:190px}.service-visual:after{width:130px;height:130px}
