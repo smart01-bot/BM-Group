@@ -214,3 +214,20 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.045em;line-height:1.08}
 @media(prefers-reduced-motion:reduce){.experience-card-photo,.service-visual.has-image>img{transition:none}}
 
 .photo-note{font-size:11px;color:var(--muted);margin:-10px 0 22px;line-height:1.5}
+
+/* Accessible theme and language controls */
+.site-preferences{display:flex;align-items:center;gap:7px;margin-left:auto;margin-right:18px}
+.site-preferences button{min-width:38px;height:36px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:transparent;color:#fff;font-size:12px;font-weight:800;cursor:pointer}
+.site-preferences button:hover{background:rgba(255,255,255,.12)}
+:root[data-theme="dark"]{--ink:#edf1f8;--muted:#aab5c7;--cream:#141e31;--paper:#0d1729;--line:#2b3950;--mint:#244538;--shadow:0 22px 60px rgba(0,0,0,.3)}
+:root[data-theme="dark"] body{background:var(--paper);color:var(--ink)}
+:root[data-theme="dark"] .experience,:root[data-theme="dark"] .quote-section{background:var(--cream)}
+:root[data-theme="dark"] .service-card,:root[data-theme="dark"] .quote-panel{background:#17243a;border-color:var(--line)}
+:root[data-theme="dark"] .filter-btn,:root[data-theme="dark"] .search-box input,:root[data-theme="dark"] .field input,:root[data-theme="dark"] .field textarea{background:#101c30;color:var(--ink);border-color:var(--line)}
+:root[data-theme="dark"] .quote-selected,:root[data-theme="dark"] .empty-state{background:#1c2a40;color:var(--muted)}
+:root[data-theme="dark"] .quote-selected strong,:root[data-theme="dark"] .field label{color:var(--ink)}
+:root[data-theme="dark"] .selected-chip{background:#20314a;color:var(--ink);border-color:var(--line)}
+:root[data-theme="dark"] .add-btn{background:#293953;color:#f2f5fa}
+:root[data-theme="dark"] .add-btn[aria-pressed="true"]{background:#28523f}
+:root[data-theme="dark"] .price-note{color:#e6c77e}
+@media(max-width:700px){.site-preferences{margin-left:auto;margin-right:8px}.nav-shell{gap:4px}.site-preferences button{min-width:34px;height:34px}.primary-nav{z-index:31}}
