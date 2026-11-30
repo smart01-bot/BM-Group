@@ -1,0 +1,14 @@
+title: BM Group of Companies
+description: Events, entertainment and rentals by Home of Jumping Castles, part of BM Group.
+url: ""
+baseurl: ""
+markdown: kramdown
+permalink: pretty
+sass:
+  style: compressed
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
