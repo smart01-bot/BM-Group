@@ -24,15 +24,16 @@
   category: Entertainment
   description: Colourful designs and creative fun for young guests.
   icon: "🎨"
-  image_url: "https://images.pexels.com/photos/28558735/pexels-photo-28558735/free-photo-of-face-painting-at-outdoor-family-festival.jpeg?auto=compress&dpr=1&h=750&w=1260"
+  image_url: "https://images.pexels.com/photos/28558735/free-photo-of-face-painting-at-outdoor-family-festival.jpeg?auto=compress&dpr=1&h=750&w=1260"
   image_alt: Artist painting a child's face at an outdoor festival
   image_credit: Prasanna clicks / Pexels
 - name: Costumed characters
   category: Entertainment
   description: Character appearances including superheroes and clowns.
-  icon: "🕷️"
-  image: /assets/images/characters-at-the-party.webp
-  image_alt: Costumed entertainers gathered at a children's event
+  icon: "🎭"
+  image_url: "https://images.pexels.com/photos/28841206/pexels-photo-28841206.jpeg?auto=compress&dpr=1&h=750&w=1260"
+  image_alt: Costumed character entertainers at an outdoor event
+  image_credit: Ionela Mat / Pexels
 - name: Popcorn & cotton candy
   category: Treats
   description: Freshly prepared party treats served at your event.
@@ -51,5 +52,6 @@
   category: Event essentials
   description: Kids' tables, seating and tablecloths to complete your setup.
   icon: "🪑"
-  image: /assets/images/event-table-setup.webp
-  image_alt: Outdoor tables covered with tablecloths and white event chairs
+  image_url: "https://images.pexels.com/photos/265920/pexels-photo-265920.jpeg?auto=compress&dpr=1&h=750&w=1260"
+  image_alt: Formal event tables arranged and decorated for guests
+  image_credit: Pixabay / Pexels
