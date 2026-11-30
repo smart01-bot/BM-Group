@@ -9,12 +9,12 @@ Modern Jekyll website for BM Group of Companies, with Home of Jumping Castles as
 - Vanilla JavaScript
 
 ## Content updates
-- Edit `_data/services.yml` to add or update catalogue services.
+- Edit `_data/services.yml` to add or update catalogue services. Set `image` and `image_alt` only when an approved business photo is available; services without a photo use the illustrated fallback.
 - Edit `_data/site.yml` to configure the brand description, WhatsApp number, email and Instagram account.
-- Add approved company photography under `assets/images/` and update the relevant image references in the styles or page.
+- Add optimized WebP photography under `assets/images/` and reference it from the service data or page using the Jekyll `relative_url` filter.
 
 ## WhatsApp setup
-Set `whatsapp` in `_data/site.yml` to the international phone number using digits only, including the country code. The quote form will use this number when configured.
+Set `whatsapp` in `_data/site.yml` to the international phone number using digits only, including the country code. The quote form opens a prefilled WhatsApp message when this number is configured. Until then, it copies the request text when browser clipboard access is available.
 
 ## Deploy
 In GitHub, open **Settings → Pages** and select **Deploy from a branch**, branch `main`, folder `/ (root)`. GitHub Pages will build the Jekyll site automatically.

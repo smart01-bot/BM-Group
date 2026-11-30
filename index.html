@@ -14,31 +14,16 @@ description: Bring the fun to your next celebration with jumping castles, kids' 
         <a class="button button-outline" href="#quote">Plan your event</a>
       </div>
     </div>
-    <div class="hero-art reveal" aria-label="Playful jumping castle illustration">
-      <div class="art-orbit">
-        <svg class="castle-illustration" viewBox="0 0 420 360" role="img" aria-label="Illustration of a colourful jumping castle">
-          <defs>
-            <linearGradient id="castleA" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f5c96e"/><stop offset="1" stop-color="#ed8b60"/></linearGradient>
-          </defs>
-          <ellipse cx="210" cy="320" rx="165" ry="20" fill="#050d20" opacity=".28"/>
-          <path d="M65 135 Q65 105 96 105 H324 Q355 105 355 135 V286 H65Z" fill="url(#castleA)" stroke="#fff0ca" stroke-width="7"/>
-          <path d="M65 156 H355 V286 H65Z" fill="#e9a95a"/>
-          <path d="M105 112 V66 Q105 34 137 34 H155 Q187 34 187 66 V112" fill="#f27b63" stroke="#ffe5bb" stroke-width="7"/>
-          <path d="M233 112 V66 Q233 34 265 34 H283 Q315 34 315 66 V112" fill="#e5b84f" stroke="#ffe5bb" stroke-width="7"/>
-          <path d="M105 68 Q146 6 187 68" fill="#f27b63" stroke="#ffe5bb" stroke-width="7"/>
-          <path d="M233 68 Q274 6 315 68" fill="#e5b84f" stroke="#ffe5bb" stroke-width="7"/>
-          <path d="M175 286 V220 Q175 183 210 183 Q245 183 245 220 V286" fill="#182b50" stroke="#fff0ca" stroke-width="7"/>
-          <path d="M65 156 Q210 190 355 156" fill="none" stroke="#fff0ca" stroke-width="7"/>
-          <path d="M65 238 Q210 270 355 238" fill="none" stroke="#fff0ca" stroke-width="6"/>
-          <circle cx="145" cy="151" r="8" fill="#fff0ca"/><circle cx="275" cy="151" r="8" fill="#fff0ca"/>
-          <path d="M40 287 Q210 330 380 287" fill="none" stroke="#c9e8d9" stroke-width="12" stroke-linecap="round"/>
-          <path d="M52 300 Q210 339 368 300" fill="none" stroke="#f27b63" stroke-width="5" stroke-linecap="round"/>
-          <path d="M45 60 Q25 35 43 20 M370 90 Q394 63 378 42" fill="none" stroke="#e6b957" stroke-width="5" stroke-linecap="round"/>
-          <path d="M35 185 l-12 -9 m12 9 l-14 7 M385 190 l12 -10 m-12 10 l14 7" stroke="#c9e8d9" stroke-width="5" stroke-linecap="round"/>
-        </svg>
+    <div class="hero-art hero-photo-stage reveal" aria-label="Jumping castle photos">
+      <div class="hero-photo-frame">
+        <img class="hero-photo-main" src="{{ '/assets/images/jumping-castle-hero.webp' | relative_url }}" alt="Colourful green, yellow, red and blue jumping castle" fetchpriority="high" decoding="async">
+        <div class="hero-photo-inset">
+          <img src="{{ '/assets/images/jumping-castle-slide.webp' | relative_url }}" alt="Jumping castle with a bright red slide" loading="eager" decoding="async">
+          <span>More room to play</span>
+        </div>
       </div>
-      <div class="float-tag tag-one"><strong>Good times</strong>for every occasion</div>
-      <div class="float-tag tag-two"><strong>Let's play!</strong>Made for big smiles</div>
+      <div class="float-tag tag-one"><strong>Real event fun</strong>Made for big smiles</div>
+      <div class="float-tag tag-two"><strong>Let's play!</strong>Bring the bounce</div>
     </div>
   </div>
   <span class="hero-note">Playful moments, thoughtfully delivered</span>
@@ -54,13 +39,22 @@ description: Bring the fun to your next celebration with jumping castles, kids' 
   </div>
   <div class="experience-grid">
     <article class="experience-main reveal">
-      <span class="section-kicker" style="color:#f4c96f">The main attraction</span>
-      <h3>Bring the bounce to your big day.</h3>
-      <p>Make space for play with jumping castles and activities that keep little guests smiling.</p>
+      <img class="experience-photo" src="{{ '/assets/images/characters-at-the-party.webp' | relative_url }}" alt="Costumed entertainers at a children's event" loading="lazy" decoding="async">
+      <div class="experience-copy">
+        <span class="section-kicker">The people bring the party</span>
+        <h3>Bring colour, character and energy to the day.</h3>
+        <p>Make the celebration feel special with lively entertainment for young guests.</p>
+      </div>
     </article>
     <div class="experience-side">
-      <article class="experience-card reveal"><span>🎨</span><div><h3>Colourful moments</h3><p>Face painting and character fun.</p></div></article>
-      <article class="experience-card coral reveal"><span>🍿</span><div><h3>Little treats, big joy</h3><p>Fresh party favourites for your guests.</p></div></article>
+      <article class="experience-card photo-card reveal">
+        <img class="experience-card-photo" src="{{ '/assets/images/event-table-setup.webp' | relative_url }}" alt="Outdoor event tables dressed and ready for guests" loading="lazy" decoding="async">
+        <div class="photo-card-copy"><span class="photo-card-kicker">Event essentials</span><h3>Set the scene for a great day.</h3></div>
+      </article>
+      <article class="experience-card photo-card reveal">
+        <img class="experience-card-photo" src="{{ '/assets/images/jumping-castle-slide.webp' | relative_url }}" alt="Colourful inflatable castle and slide" loading="lazy" decoding="async">
+        <div class="photo-card-copy"><span class="photo-card-kicker">Made for play</span><h3>Give little guests room to bounce.</h3></div>
+      </article>
     </div>
   </div>
 </div></section>
@@ -75,12 +69,20 @@ description: Bring the fun to your next celebration with jumping castles, kids' 
       {% assign categories = site.data.services | map: "category" | uniq %}
       {% for category in categories %}<button class="filter-btn" type="button" data-filter="{{ category | escape }}" aria-pressed="false">{{ category }}</button>{% endfor %}
     </div>
-    <label class="search-box"><span class="sr-only">Search services</span><input id="service-search" type="search" placeholder="Search services…"></label>
+    <label class="search-box"><span class="sr-only">Search services</span><input id="service-search" type="search" placeholder="Search services…" autocomplete="off"></label>
   </div>
+  <p class="service-count" id="service-count" aria-live="polite">Showing {{ site.data.services.size }} services</p>
   <div class="service-grid">
     {% for service in site.data.services %}
     <article class="service-card reveal" data-category="{{ service.category | escape }}" data-search="{{ service.name | escape }} {{ service.description | escape }} {{ service.category | escape }}">
-      <div class="service-visual"><span class="service-category">{{ service.category }}</span><span class="service-emoji" aria-hidden="true">{{ service.icon }}</span></div>
+      <div class="service-visual{% if service.image %} has-image{% endif %}">
+        <span class="service-category">{{ service.category }}</span>
+        {% if service.image %}
+          <img src="{{ service.image | relative_url }}" alt="{{ service.image_alt | escape }}" loading="lazy" decoding="async">
+        {% else %}
+          <span class="service-emoji" aria-hidden="true">{{ service.icon }}</span>
+        {% endif %}
+      </div>
       <div class="service-content">
         <h3>{{ service.name }}</h3><p>{{ service.description }}</p>
         <div class="service-bottom"><span class="price-note">Price on request</span><button class="add-btn" type="button" data-id="{{ forloop.index }}" data-name="{{ service.name | escape }}" aria-pressed="false">Add to quote +</button></div>
@@ -106,14 +108,16 @@ description: Bring the fun to your next celebration with jumping castles, kids' 
   <div class="quote-intro reveal"><span class="section-kicker">Let's make a plan</span><h2>Your event starts with a hello.</h2><p>Tell us a little about your celebration and the services you're interested in. We'll get back to you with availability and pricing.</p></div>
   <div class="quote-panel reveal">
     <div class="quote-selected" id="selected-items" aria-live="polite"><strong>Your selection:</strong> No services selected yet. Add services above to build your request.</div>
-    <div class="form-grid">
-      <div class="field"><label for="customer-name">Your name *</label><input id="customer-name" name="name" autocomplete="name" placeholder="e.g. Alex"></div>
-      <div class="field"><label for="event-date">Event date *</label><input id="event-date" name="date" type="date"></div>
-      <div class="field"><label for="guest-count">Number of kids / guests</label><input id="guest-count" name="guests" type="number" min="1" inputmode="numeric" placeholder="e.g. 30"></div>
-      <div class="field"><label for="event-location">Event location *</label><input id="event-location" name="location" autocomplete="street-address" placeholder="Area or venue"></div>
-    </div>
-    <button class="button quote-submit" id="send-quote" type="button">Request a quote on WhatsApp <span aria-hidden="true">↗</span></button>
-    <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+    <form class="quote-form" id="quote-form">
+      <div class="form-grid">
+        <div class="field"><label for="customer-name">Your name *</label><input id="customer-name" name="name" autocomplete="name" placeholder="e.g. Alex" required></div>
+        <div class="field"><label for="event-date">Event date *</label><input id="event-date" name="date" type="date" required></div>
+        <div class="field"><label for="guest-count">Number of kids / guests</label><input id="guest-count" name="guests" type="number" min="1" step="1" inputmode="numeric" placeholder="e.g. 30"></div>
+        <div class="field"><label for="event-location">Event location *</label><input id="event-location" name="location" autocomplete="street-address" placeholder="Area or venue" required></div>
+      </div>
+      <button class="button quote-submit" id="send-quote" type="submit">Request a quote on WhatsApp <span aria-hidden="true">↗</span></button>
+      <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+    </form>
   </div>
 </div></section>
 <button class="quote-fab" type="button" aria-label="Go to quote request">Your quote <b id="quote-count">0</b></button>

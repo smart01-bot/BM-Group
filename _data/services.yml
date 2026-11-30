@@ -2,6 +2,8 @@
   category: Inflatables
   description: Bouncy castles in several sizes and themes for birthdays, school events and celebrations.
   icon: "🏰"
+  image: /assets/images/jumping-castle-slide.webp
+  image_alt: Colourful inflatable jumping castle with a red slide
   featured: true
 - name: Trampolines
   category: Inflatables
@@ -19,6 +21,8 @@
   category: Entertainment
   description: Character appearances including superheroes and clowns.
   icon: "🕷️"
+  image: /assets/images/characters-at-the-party.webp
+  image_alt: Costumed entertainers gathered at a children's event
 - name: Popcorn & cotton candy
   category: Treats
   description: Freshly prepared party treats served at your event.
@@ -31,3 +35,5 @@
   category: Event essentials
   description: Kids' tables, seating and tablecloths to complete your setup.
   icon: "🪑"
+  image: /assets/images/event-table-setup.webp
+  image_alt: Outdoor tables covered with tablecloths and white event chairs
