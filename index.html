@@ -11,14 +11,19 @@ description: Bring the fun to your next celebration with jumping castles, kids' 
       <p class="hero-copy">{{ site.data.site.description }}</p>
       <div class="hero-actions">
         <a class="button" href="#catalog">Explore the fun <span aria-hidden="true">↘</span></a>
-        <a class="button button-outline" href="#quote">Plan your event</a>
+        {% assign whatsapp_number = site.data.site.whatsapp | remove: '+' | remove: ' ' | remove: '-' %}
+        {% if whatsapp_number != "" %}
+          <a class="button button-outline" href="https://wa.me/{{ whatsapp_number }}?text={{ 'Hello Home of Jumping Castles, I would like to ask about your services.' | url_encode }}" target="_blank" rel="noopener">Chat on WhatsApp <span aria-hidden="true">↗</span></a>
+        {% else %}
+          <a class="button button-outline" href="#quote">Build a quote <span aria-hidden="true">↘</span></a>
+        {% endif %}
       </div>
     </div>
-    <div class="hero-art hero-photo-stage reveal" aria-label="Jumping castle photos">
+    <div class="hero-art hero-photo-stage reveal" aria-label="Jumping castle and trampoline event photos">
       <div class="hero-photo-frame">
-        <img class="hero-photo-main" src="{{ '/assets/images/jumping-castle-hero.webp' | relative_url }}" alt="Colourful green, yellow, red and blue jumping castle" fetchpriority="high" decoding="async">
+        <img class="hero-photo-main" src="{{ site.data.site.hero_image_url | escape }}" alt="{{ site.data.site.hero_image_alt | escape }}" fetchpriority="high" decoding="async">
         <div class="hero-photo-inset">
-          <img src="{{ '/assets/images/jumping-castle-slide.webp' | relative_url }}" alt="Jumping castle with a bright red slide" loading="eager" decoding="async">
+          <img src="{{ site.data.site.hero_inset_image_url | escape }}" alt="{{ site.data.site.hero_inset_image_alt | escape }}" loading="eager" decoding="async">
           <span>More room to play</span>
         </div>
       </div>
@@ -35,25 +40,25 @@ description: Bring the fun to your next celebration with jumping castles, kids' 
 <section class="section experience"><div class="container">
   <div class="section-heading reveal">
     <div><span class="section-kicker">Make it a moment</span><h2>More than a party.<br>It's an experience.</h2></div>
-    <p>From the first bounce to the last sweet treat, bring the pieces together for a celebration everyone can enjoy.</p>
+    <p>From colourful entertainment to thoughtful event details, bring the pieces together for a celebration everyone can enjoy.</p>
   </div>
   <div class="experience-grid">
     <article class="experience-main reveal">
-      <img class="experience-photo" src="{{ '/assets/images/characters-at-the-party.webp' | relative_url }}" alt="Costumed entertainers at a children's event" loading="lazy" decoding="async">
+      <img class="experience-photo" src="{{ site.data.site.experience_main_image_url | escape }}" alt="{{ site.data.site.experience_main_image_alt | escape }}" loading="lazy" decoding="async">
       <div class="experience-copy">
         <span class="section-kicker">The people bring the party</span>
         <h3>Bring colour, character and energy to the day.</h3>
-        <p>Make the celebration feel special with lively entertainment for young guests.</p>
+        <p>Give younger guests something memorable with lively entertainment and playful moments.</p>
       </div>
     </article>
     <div class="experience-side">
       <article class="experience-card photo-card reveal">
-        <img class="experience-card-photo" src="{{ '/assets/images/event-table-setup.webp' | relative_url }}" alt="Outdoor event tables dressed and ready for guests" loading="lazy" decoding="async">
-        <div class="photo-card-copy"><span class="photo-card-kicker">Event essentials</span><h3>Set the scene for a great day.</h3></div>
+        <img class="experience-card-photo" src="{{ site.data.site.experience_side_image_url | escape }}" alt="{{ site.data.site.experience_side_image_alt | escape }}" loading="lazy" decoding="async">
+        <div class="photo-card-copy"><span class="photo-card-kicker">Little details, big smiles</span><h3>Add colour to the celebration.</h3></div>
       </article>
       <article class="experience-card photo-card reveal">
-        <img class="experience-card-photo" src="{{ '/assets/images/jumping-castle-slide.webp' | relative_url }}" alt="Colourful inflatable castle and slide" loading="lazy" decoding="async">
-        <div class="photo-card-copy"><span class="photo-card-kicker">Made for play</span><h3>Give little guests room to bounce.</h3></div>
+        <img class="experience-card-photo" src="{{ site.data.site.experience_secondary_image_url | escape }}" alt="{{ site.data.site.experience_secondary_image_alt | escape }}" loading="lazy" decoding="async">
+        <div class="photo-card-copy"><span class="photo-card-kicker">Event essentials</span><h3>Set the scene for a great day.</h3></div>
       </article>
     </div>
   </div>
@@ -72,11 +77,11 @@ description: Bring the fun to your next celebration with jumping castles, kids' 
     <label class="search-box"><span class="sr-only">Search services</span><input id="service-search" type="search" placeholder="Search services…" autocomplete="off"></label>
   </div>
   <p class="service-count" id="service-count" aria-live="polite">Showing {{ site.data.services.size }} services</p>
-  <p class="photo-note">Some service photos are illustrative stock images. Actual styles, equipment and availability may vary.</p>
+  <p class="photo-note">Photos are illustrative. Actual equipment, character styles and availability may vary by event.</p>
   <div class="service-grid">
     {% for service in site.data.services %}
     <article class="service-card reveal" data-category="{{ service.category | escape }}" data-search="{{ service.name | escape }} {{ service.description | escape }} {{ service.category | escape }}">
-      <div class="service-visual{% if service.image %} has-image{% endif %}">
+      <div class="service-visual{% if service.image or service.image_url %} has-image{% endif %}">
         <span class="service-category">{{ service.category }}</span>
         {% if service.image_url %}
           <img src="{{ service.image_url | escape }}" alt="{{ service.image_alt | escape }}" loading="lazy" decoding="async">
@@ -108,7 +113,7 @@ description: Bring the fun to your next celebration with jumping castles, kids' 
   </div>
 </div></section>
 <section class="section quote-section" id="quote"><div class="container quote-layout">
-  <div class="quote-intro reveal"><span class="section-kicker">Let's make a plan</span><h2>Your event starts with a hello.</h2><p>Tell us a little about your celebration and the services you're interested in. We'll get back to you with availability and pricing.</p></div>
+  <div class="quote-intro reveal"><span class="section-kicker">Let's make a plan</span><h2>Your event starts with a hello.</h2><p>Choose your services, share a few event details and send the request directly to our WhatsApp chat.</p></div>
   <div class="quote-panel reveal">
     <div class="quote-selected" id="selected-items" aria-live="polite"><strong>Your selection:</strong> No services selected yet. Add services above to build your request.</div>
     <form class="quote-form" id="quote-form">
@@ -117,8 +122,9 @@ description: Bring the fun to your next celebration with jumping castles, kids' 
         <div class="field"><label for="event-date">Event date *</label><input id="event-date" name="date" type="date" required></div>
         <div class="field"><label for="guest-count">Number of kids / guests</label><input id="guest-count" name="guests" type="number" min="1" step="1" inputmode="numeric" placeholder="e.g. 30"></div>
         <div class="field"><label for="event-location">Event location *</label><input id="event-location" name="location" autocomplete="street-address" placeholder="Area or venue" required></div>
+        <div class="field full"><label for="event-notes">Extra details (optional)</label><textarea id="event-notes" name="notes" placeholder="Theme, timing or anything else we should know"></textarea></div>
       </div>
-      <button class="button quote-submit" id="send-quote" type="submit">Request a quote on WhatsApp <span aria-hidden="true">↗</span></button>
+      <button class="button quote-submit" id="send-quote" type="submit">Send quote request on WhatsApp <span aria-hidden="true">↗</span></button>
       <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
     </form>
   </div>
