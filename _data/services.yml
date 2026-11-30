@@ -1,0 +1,33 @@
+- name: Jumping castles
+  category: Inflatables
+  description: Bouncy castles in several sizes and themes for birthdays, school events and celebrations.
+  icon: "🏰"
+  featured: true
+- name: Trampolines
+  category: Inflatables
+  description: Active, joyful entertainment for kids and family events.
+  icon: "🤸"
+- name: Go-kart moving cars
+  category: Activities
+  description: Ride-on cars that bring an extra dose of excitement to the party.
+  icon: "🏎️"
+- name: Face painting
+  category: Entertainment
+  description: Colourful designs and creative fun for young guests.
+  icon: "🎨"
+- name: Costumed characters
+  category: Entertainment
+  description: Character appearances including superheroes and clowns.
+  icon: "🕷️"
+- name: Popcorn & cotton candy
+  category: Treats
+  description: Freshly prepared party treats served at your event.
+  icon: "🍿"
+- name: Ice cream
+  category: Treats
+  description: A live ice-cream treat station for your celebration.
+  icon: "🍦"
+- name: Tables, chairs & tablecloths
+  category: Event essentials
+  description: Kids' tables, seating and tablecloths to complete your setup.
+  icon: "🪑"
