@@ -10,7 +10,12 @@
       <a href="#experience">Experience</a>
       <a href="#catalog">What we offer</a>
       <a href="#about">About the group</a>
-      <a class="nav-cta" href="#quote">Get a quote <span aria-hidden="true">↗</span></a>
+      {% assign whatsapp_number = site.data.site.whatsapp | remove: '+' | remove: ' ' | remove: '-' %}
+      {% if whatsapp_number != "" %}
+        <a class="nav-cta" href="https://wa.me/{{ whatsapp_number }}?text={{ 'Hello Home of Jumping Castles, I would like to request a quote.' | url_encode }}" target="_blank" rel="noopener">WhatsApp quote <span aria-hidden="true">↗</span></a>
+      {% else %}
+        <a class="nav-cta" href="#quote">Get a quote <span aria-hidden="true">↗</span></a>
+      {% endif %}
     </nav>
   </div>
 </header>
