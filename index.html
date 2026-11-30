@@ -64,13 +64,18 @@ input{font:inherit;font-size:17px;min-height:48px;padding:0 12px;border-radius:1
 #msg{margin:0;font-size:15px;color:var(--green);font-weight:700;min-height:1.5em}
 .form .btn{background:var(--navy);border-color:var(--navy);color:#fff}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .form .btn{background:var(--gold);border-color:var(--gold);color:var(--deep)}}
+.ico img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+.ico.photo{background:var(--line)}
+.contact{display:flex;flex-wrap:wrap;gap:12px}
+.contact a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:2px solid var(--ink);border-radius:12px;text-decoration:none;font:600 17px Outfit,sans-serif}
+.logoimg{height:34px;width:auto;margin-right:10px}
 footer{background:var(--deep);color:#CBD3E8;padding:28px 0 40px;font-size:15px}
 footer a{color:var(--gold)}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="logo" href="#top">BM Group</a>
+<a class="logo" href="#top"><span id="logoslot"></span>BM Group</a>
 <nav aria-label="Main"><a href="#catalog">Catalog</a><a href="#group">Brands</a><a href="#book">Quote</a></nav>
 </div></header>
 
@@ -121,6 +126,11 @@ footer a{color:var(--gold)}
 <p id="msg" role="status" aria-live="polite"></p>
 </div>
 </div></section>
+<section id="contact" hidden><div class="wrap">
+<h2>Contact us</h2>
+<p class="sub">Call, message or follow us.</p>
+<div class="contact" id="contactlinks"></div>
+</div></section>
 </main>
 
 <footer><div class="wrap">
@@ -129,33 +139,39 @@ Instagram: <a href="https://instagram.com/homeofjumpingcastles">@homeofjumpingca
 </div></footer>
 
 <script>
-// EDIT: phone in international format, digits only (example: 2547XXXXXXXX)
-var PHONE = "";
+// ===== EDIT THIS BLOCK =====
+var PHONE = "";          // WhatsApp/phone, digits only, e.g. 2557XXXXXXXX
+var EMAIL = "";          // e.g. info@yourdomain.com
+var LOGO  = "";          // e.g. "images/logo.png" (leave empty to hide)
+var INSTAGRAM = "homeofjumpingcastles";
+// price: text shown on the card, e.g. "From TSh 150,000". img: e.g. "images/castle.jpg"
 var ITEMS = [
- ["Jumping castles","Bouncy castles in several sizes and themes","🏰"],
- ["Trampolines","Safe, fun rentals for all ages","🤸"],
- ["Go-kart moving cars","Ride-on cars kids can drive","🏎️"],
- ["Face painting","Skilled painters for every design","🎨"],
- ["Costumed characters","Spiderman, clowns and more","🕷️"],
- ["Popcorn & cotton candy","Live kitchen, made fresh at your event","🍿"],
- ["Ice cream","Live ice cream kitchen","🍦"],
- ["Tables, chairs & tablecloths","Kids’ tables (meza za watoto) and seating","🪑"]
+ {name:"Jumping castles",desc:"Bouncy castles in several sizes and themes",icon:"🏰",price:"",img:""},
+ {name:"Trampolines",desc:"Safe, fun rentals for all ages",icon:"🤸",price:"",img:""},
+ {name:"Go-kart moving cars",desc:"Ride-on cars kids can drive",icon:"🏎️",price:"",img:""},
+ {name:"Face painting",desc:"Skilled painters for every design",icon:"🎨",price:"",img:""},
+ {name:"Costumed characters",desc:"Spiderman, clowns and more",icon:"🕷️",price:"",img:""},
+ {name:"Popcorn & cotton candy",desc:"Live kitchen, made fresh at your event",icon:"🍿",price:"",img:""},
+ {name:"Ice cream",desc:"Live ice cream kitchen",icon:"🍦",price:"",img:""},
+ {name:"Tables, chairs & tablecloths",desc:"Kids’ tables (meza za watoto) and seating",icon:"🪑",price:"",img:""}
 ];
+// ===== END EDIT =====
 var picked = {}, list = document.getElementById("list");
 ITEMS.forEach(function(it,i){
   var d = document.createElement("div"); d.className = "item";
-  d.innerHTML = '<div class="ico" aria-hidden="true">'+it[2]+'</div><div><h3>'+it[0]+'</h3><p>'+it[1]+'</p><span class="price">Price on request</span></div><button class="add" type="button" aria-pressed="false" aria-label="Add '+it[0]+'">Add</button>';
+  var ico = it.img ? '<div class="ico photo"><img src="'+it.img+'" alt="'+it.name+'" width="56" height="56" loading="lazy"></div>' : '<div class="ico" aria-hidden="true">'+it.icon+'</div>';
+  d.innerHTML = ico+'<div><h3>'+it.name+'</h3><p>'+it.desc+'</p><span class="price">'+(it.price||"Price on request")+'</span></div><button class="add" type="button" aria-pressed="false" aria-label="Add '+it.name+'">Add</button>';
   var b = d.querySelector("button");
   b.addEventListener("click", function(){
     if(picked[i]){ delete picked[i]; } else { picked[i] = true; }
     var on = !!picked[i];
     b.setAttribute("aria-pressed", on); b.textContent = on ? "Added" : "Add";
-    b.setAttribute("aria-label", (on ? "Remove " : "Add ") + it[0]);
+    b.setAttribute("aria-label", (on ? "Remove " : "Add ") + it.name);
     render();
   });
   list.appendChild(d);
 });
-function names(){ return Object.keys(picked).map(function(i){return ITEMS[i][0];}); }
+function names(){ return Object.keys(picked).map(function(i){return ITEMS[i].name;}); }
 function render(){
   var n = names();
   document.getElementById("picked").textContent = n.length ? "Selected: " + n.join(", ") : "Nothing selected yet. Add items from the catalog.";
@@ -170,6 +186,15 @@ document.getElementById("send").addEventListener("click", function(){
   try{ navigator.clipboard.writeText(text).then(function(){ msg.textContent = "Request copied. Paste it in a DM to @homeofjumpingcastles on Instagram."; },function(){ msg.textContent = "Copy this and send it to us: " + text; }); }
   catch(e){ msg.textContent = "Copy this and send it to us: " + text; }
 });
+if(LOGO){ document.getElementById("logoslot").innerHTML='<img class="logoimg" src="'+LOGO+'" alt="" height="34">'; }
+(function(){
+  var c=[], box=document.getElementById("contactlinks");
+  if(PHONE){ c.push(['WhatsApp','https://wa.me/'+PHONE]); c.push(['Call','tel:+'+PHONE]); }
+  if(EMAIL){ c.push(['Email','mailto:'+EMAIL]); }
+  if(INSTAGRAM){ c.push(['Instagram','https://instagram.com/'+INSTAGRAM]); }
+  c.forEach(function(x){ var a=document.createElement("a"); a.textContent=x[0]; a.href=x[1]; if(x[1].indexOf("http")===0){a.target="_blank"; a.rel="noopener";} box.appendChild(a); });
+  if(c.length){ document.getElementById("contact").hidden=false; }
+})();
 </script>
 </body>
 </html>
