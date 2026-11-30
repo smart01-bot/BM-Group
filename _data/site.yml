@@ -6,3 +6,13 @@ whatsapp: ""
 email: ""
 instagram: homeofjumpingcastles
 location: Tanzania
+hero_image_url: "https://images.pexels.com/photos/14899640/pexels-photo-14899640.jpeg?auto=compress&dpr=1&h=750&w=1260"
+hero_image_alt: "Children playing energetically on an outdoor trampoline"
+hero_inset_image_url: "https://images.pexels.com/photos/6379672/pexels-photo-6379672.jpeg?auto=compress&dpr=1&h=750&w=1260"
+hero_inset_image_alt: "Bright inflatable slide with colourful castle turrets"
+experience_main_image_url: "https://images.pexels.com/photos/28841206/pexels-photo-28841206.jpeg?auto=compress&dpr=1&h=750&w=1260"
+experience_main_image_alt: "Costumed character entertainers at an outdoor event"
+experience_side_image_url: "https://images.pexels.com/photos/28558735/free-photo-of-face-painting-at-outdoor-family-festival.jpeg?auto=compress&dpr=1&h=750&w=1260"
+experience_side_image_alt: "Artist painting a child's face at an outdoor festival"
+experience_secondary_image_url: "https://images.pexels.com/photos/265920/pexels-photo-265920.jpeg?auto=compress&dpr=1&h=750&w=1260"
+experience_secondary_image_alt: "Formal event tables arranged and decorated for guests"
