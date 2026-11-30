@@ -2,21 +2,31 @@
   category: Inflatables
   description: Bouncy castles in several sizes and themes for birthdays, school events and celebrations.
   icon: "🏰"
-  image: /assets/images/jumping-castle-slide.webp
-  image_alt: Colourful inflatable jumping castle with a red slide
+  image_url: "https://images.pexels.com/photos/6379672/pexels-photo-6379672.jpeg?auto=compress&dpr=1&h=750&w=1260"
+  image_alt: Bright inflatable slide with colourful castle turrets
+  image_credit: Thérésa Hedges / Pexels
   featured: true
 - name: Trampolines
   category: Inflatables
   description: Active, joyful entertainment for kids and family events.
   icon: "🤸"
+  image_url: "https://images.pexels.com/photos/14899640/pexels-photo-14899640.jpeg?auto=compress&dpr=1&h=750&w=1260"
+  image_alt: Children playing energetically on an outdoor trampoline
+  image_credit: David Iloba / Pexels
 - name: Go-kart moving cars
   category: Activities
   description: Ride-on cars that bring an extra dose of excitement to the party.
   icon: "🏎️"
+  image_url: "https://images.pexels.com/photos/7586521/pexels-photo-7586521.jpeg?auto=compress&dpr=1&h=750&w=1260"
+  image_alt: Drivers racing go-karts on an outdoor track
+  image_credit: Abhishek Mehta / Pexels
 - name: Face painting
   category: Entertainment
   description: Colourful designs and creative fun for young guests.
   icon: "🎨"
+  image_url: "https://images.pexels.com/photos/28558735/pexels-photo-28558735/free-photo-of-face-painting-at-outdoor-family-festival.jpeg?auto=compress&dpr=1&h=750&w=1260"
+  image_alt: Artist painting a child's face at an outdoor festival
+  image_credit: Prasanna clicks / Pexels
 - name: Costumed characters
   category: Entertainment
   description: Character appearances including superheroes and clowns.
@@ -27,10 +37,16 @@
   category: Treats
   description: Freshly prepared party treats served at your event.
   icon: "🍿"
+  image_url: "https://images.pexels.com/photos/7802444/pexels-photo-7802444.jpeg?auto=compress&dpr=1&h=750&w=1260"
+  image_alt: Colourful party snack table with popcorn and sweet treats
+  image_credit: Kampus Production / Pexels
 - name: Ice cream
   category: Treats
   description: A live ice-cream treat station for your celebration.
   icon: "🍦"
+  image_url: "https://images.pexels.com/photos/9371719/pexels-photo-9371719.jpeg?auto=compress&dpr=1&h=750&w=1260"
+  image_alt: Hands holding colourful ice cream cones
+  image_credit: Amine / Pexels
 - name: Tables, chairs & tablecloths
   category: Event essentials
   description: Kids' tables, seating and tablecloths to complete your setup.

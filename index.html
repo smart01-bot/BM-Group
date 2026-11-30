@@ -72,12 +72,15 @@ description: Bring the fun to your next celebration with jumping castles, kids' 
     <label class="search-box"><span class="sr-only">Search services</span><input id="service-search" type="search" placeholder="Search services…" autocomplete="off"></label>
   </div>
   <p class="service-count" id="service-count" aria-live="polite">Showing {{ site.data.services.size }} services</p>
+  <p class="photo-note">Some service photos are illustrative stock images. Actual styles, equipment and availability may vary.</p>
   <div class="service-grid">
     {% for service in site.data.services %}
     <article class="service-card reveal" data-category="{{ service.category | escape }}" data-search="{{ service.name | escape }} {{ service.description | escape }} {{ service.category | escape }}">
       <div class="service-visual{% if service.image %} has-image{% endif %}">
         <span class="service-category">{{ service.category }}</span>
-        {% if service.image %}
+        {% if service.image_url %}
+          <img src="{{ service.image_url | escape }}" alt="{{ service.image_alt | escape }}" loading="lazy" decoding="async">
+        {% elsif service.image %}
           <img src="{{ service.image | relative_url }}" alt="{{ service.image_alt | escape }}" loading="lazy" decoding="async">
         {% else %}
           <span class="service-emoji" aria-hidden="true">{{ service.icon }}</span>
