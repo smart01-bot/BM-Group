@@ -1,200 +1,119 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#071A3B">
-<title>BM Group of Companies | Home of Jumping Castles</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Figtree:wght@400;600;700&display=swap">
-<style>
-:root{--paper:#F7F5EF;--ink:#0B2A5B;--muted:#46557A;--card:#fff;--line:#DCD6C4;--navy:#0B2A5B;--deep:#071A3B;--gold:#C9A55A;--green:#4E8A1F;--leaf:#6BAF2F;--focus:#0B2A5B;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0A1631;--ink:#F3EBD6;--muted:#AEB8D3;--card:#102349;--line:#233463;--green:#8CCB4B;--focus:#C9A55A;color-scheme:dark}}
-:root[data-theme="dark"]{--paper:#0A1631;--ink:#F3EBD6;--muted:#AEB8D3;--card:#102349;--line:#233463;--green:#8CCB4B;--focus:#C9A55A;color-scheme:dark}
-html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-*,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 Figtree,system-ui,sans-serif;-webkit-tap-highlight-color:rgba(201,165,90,.3)}
-h1,h2,h3{font-family:Outfit,"Segoe UI",sans-serif;margin:0;text-wrap:balance}
-p{text-wrap:pretty}
-a,button{touch-action:manipulation}
-:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
-.wrap{max-width:960px;margin:0 auto;padding:0 20px}
-header.top{position:sticky;top:env(safe-area-inset-top,0px);background:var(--deep);z-index:5}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.logo{font:700 20px Outfit,sans-serif;color:var(--gold);text-decoration:none;display:flex;align-items:center;min-height:48px}
-nav{display:flex;gap:4px}
-nav a{color:#F3EBD6;text-decoration:none;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center;padding:0 10px}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--deep);z-index:10}
-.hero{background:var(--navy);color:#F3EBD6;padding:48px 0 56px;position:relative;overflow:hidden}
-.hero .wrap{display:grid;gap:28px;grid-template-columns:1.2fr .8fr;align-items:center}
-@media (max-width:700px){.hero .wrap{grid-template-columns:1fr}}
-.hero h1{font-size:clamp(38px,9vw,64px);font-weight:700;line-height:1.05;color:#fff}
-.hero p{color:#CBD3E8;max-width:44ch;margin:16px 0 26px}
-.emblem{width:100%;max-width:280px;height:auto;justify-self:center}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;border:2px solid var(--gold);border-radius:12px;padding:0 24px;font:600 17px Outfit,sans-serif;background:var(--gold);color:var(--deep);cursor:pointer;text-decoration:none}
-.btn.alt{background:transparent;color:#F3EBD6;margin-left:8px}
-.btn:disabled{opacity:.6;cursor:progress}
-.hero :focus-visible{outline-color:#fff}
-section{padding:44px 0}
-h2{font-size:clamp(28px,6vw,40px);font-weight:700;margin-bottom:8px}
-.sub{color:var(--muted);margin:0 0 24px;max-width:56ch}
-.list{display:grid;gap:12px}
-.item{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:12px 14px}
-.ico{width:56px;height:56px;border-radius:10px;display:grid;place-items:center;font-size:28px;background:var(--navy)}
-.item h3{font-size:20px;font-weight:600}
-.item p{margin:2px 0 0;color:var(--muted);font-size:15px}
-.price{font-weight:700;font-size:14px;color:var(--green)}
-.add{min-height:44px;min-width:88px;border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:10px;padding:0 16px;font:600 16px Outfit,sans-serif;cursor:pointer}
-.add[aria-pressed="true"]{background:var(--leaf);border-color:var(--leaf);color:#07210A}
-@media (max-width:520px){.item{grid-template-columns:48px 1fr}.ico{width:48px;height:48px;font-size:24px}.add{grid-column:1/-1}}
-.brands{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;background:var(--gold);border:1px solid var(--gold);border-radius:12px;overflow:hidden}
-.brand{padding:20px;background:var(--navy);color:#F3EBD6}
-.brand h3{font-size:20px;font-weight:600;color:#fff}.brand p{margin:6px 0 0;color:#CBD3E8;font-size:15px}
-.brand.feat{background:var(--gold);color:var(--deep)}.brand.feat h3,.brand.feat p{color:var(--deep)}
-.form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;gap:14px}
-label{display:grid;gap:6px;font-weight:600;font-size:15px}
-input{font:inherit;font-size:17px;min-height:48px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);width:100%}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media (max-width:520px){.row{grid-template-columns:1fr}}
-#picked{margin:0;color:var(--muted);font-size:15px}
-#msg{margin:0;font-size:15px;color:var(--green);font-weight:700;min-height:1.5em}
-.form .btn{background:var(--navy);border-color:var(--navy);color:#fff}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .form .btn{background:var(--gold);border-color:var(--gold);color:var(--deep)}}
-.ico img{width:100%;height:100%;object-fit:cover;border-radius:10px}
-.ico.photo{background:var(--line)}
-.contact{display:flex;flex-wrap:wrap;gap:12px}
-.contact a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:2px solid var(--ink);border-radius:12px;text-decoration:none;font:600 17px Outfit,sans-serif}
-.logoimg{height:34px;width:auto;margin-right:10px}
-footer{background:var(--deep);color:#CBD3E8;padding:28px 0 40px;font-size:15px}
-footer a{color:var(--gold)}
-</style>
-</head>
-<body>
-<header class="top"><div class="wrap">
-<a class="logo" href="#top"><span id="logoslot"></span>BM Group</a>
-<nav aria-label="Main"><a href="#catalog">Catalog</a><a href="#group">Brands</a><a href="#book">Quote</a></nav>
-</div></header>
-
-<main id="top">
-<div class="hero"><div class="wrap">
-<div>
-<h1>Events, entertainment &amp; rentals, done properly.</h1>
-<p>BM Group of Companies runs four brands across marketing, events and rentals. Our party arm, Home of Jumping Castles, brings the fun to your next event.</p>
-<a class="btn" href="#catalog">Browse the catalog</a><a class="btn alt" href="#book">Get a quote</a>
-</div>
-<svg class="emblem" width="280" height="280" viewBox="0 0 280 280" role="img" aria-label="BM Group emblem">
-<circle cx="140" cy="140" r="118" fill="none" stroke="#C9A55A" stroke-width="6"/>
-<circle cx="140" cy="140" r="100" fill="#071A3B"/>
-<text x="140" y="148" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="700" font-size="64" fill="#C9A55A">BM</text>
-<text x="140" y="178" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="600" font-size="20" letter-spacing="4" fill="#F3EBD6">GROUP</text>
-<path d="M92 218a64 64 0 0 0 96 0" fill="none" stroke="#6BAF2F" stroke-width="8" stroke-linecap="round"/>
-</svg>
+---
+layout: default
+title: Home of Jumping Castles
+description: Bring the fun to your next celebration with jumping castles, kids' entertainment and event rentals from Home of Jumping Castles.
+---
+<section class="hero" id="experience">
+  <div class="container hero-inner">
+    <div class="reveal">
+      <span class="eyebrow">A BM Group experience</span>
+      <h1>Big smiles.<br><em>Unforgettable</em><br>celebrations.</h1>
+      <p class="hero-copy">{{ site.data.site.description }}</p>
+      <div class="hero-actions">
+        <a class="button" href="#catalog">Explore the fun <span aria-hidden="true">↘</span></a>
+        <a class="button button-outline" href="#quote">Plan your event</a>
+      </div>
+    </div>
+    <div class="hero-art reveal" aria-label="Playful jumping castle illustration">
+      <div class="art-orbit">
+        <svg class="castle-illustration" viewBox="0 0 420 360" role="img" aria-label="Illustration of a colourful jumping castle">
+          <defs>
+            <linearGradient id="castleA" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f5c96e"/><stop offset="1" stop-color="#ed8b60"/></linearGradient>
+          </defs>
+          <ellipse cx="210" cy="320" rx="165" ry="20" fill="#050d20" opacity=".28"/>
+          <path d="M65 135 Q65 105 96 105 H324 Q355 105 355 135 V286 H65Z" fill="url(#castleA)" stroke="#fff0ca" stroke-width="7"/>
+          <path d="M65 156 H355 V286 H65Z" fill="#e9a95a"/>
+          <path d="M105 112 V66 Q105 34 137 34 H155 Q187 34 187 66 V112" fill="#f27b63" stroke="#ffe5bb" stroke-width="7"/>
+          <path d="M233 112 V66 Q233 34 265 34 H283 Q315 34 315 66 V112" fill="#e5b84f" stroke="#ffe5bb" stroke-width="7"/>
+          <path d="M105 68 Q146 6 187 68" fill="#f27b63" stroke="#ffe5bb" stroke-width="7"/>
+          <path d="M233 68 Q274 6 315 68" fill="#e5b84f" stroke="#ffe5bb" stroke-width="7"/>
+          <path d="M175 286 V220 Q175 183 210 183 Q245 183 245 220 V286" fill="#182b50" stroke="#fff0ca" stroke-width="7"/>
+          <path d="M65 156 Q210 190 355 156" fill="none" stroke="#fff0ca" stroke-width="7"/>
+          <path d="M65 238 Q210 270 355 238" fill="none" stroke="#fff0ca" stroke-width="6"/>
+          <circle cx="145" cy="151" r="8" fill="#fff0ca"/><circle cx="275" cy="151" r="8" fill="#fff0ca"/>
+          <path d="M40 287 Q210 330 380 287" fill="none" stroke="#c9e8d9" stroke-width="12" stroke-linecap="round"/>
+          <path d="M52 300 Q210 339 368 300" fill="none" stroke="#f27b63" stroke-width="5" stroke-linecap="round"/>
+          <path d="M45 60 Q25 35 43 20 M370 90 Q394 63 378 42" fill="none" stroke="#e6b957" stroke-width="5" stroke-linecap="round"/>
+          <path d="M35 185 l-12 -9 m12 9 l-14 7 M385 190 l12 -10 m-12 10 l14 7" stroke="#c9e8d9" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="float-tag tag-one"><strong>Good times</strong>for every occasion</div>
+      <div class="float-tag tag-two"><strong>Let's play!</strong>Made for big smiles</div>
+    </div>
+  </div>
+  <span class="hero-note">Playful moments, thoughtfully delivered</span>
+</section>
+<div class="trust-strip"><div class="container trust-inner">
+  <strong>Everything for a day to remember</strong>
+  <div class="trust-items"><span>✳ Kids' entertainment</span><span>✳ Event essentials</span><span>✳ Party treats</span></div>
 </div></div>
-
-<section id="catalog"><div class="wrap">
-<h2>Home of Jumping Castles</h2>
-<p class="sub">Tap “Add” on what you need, then request a quote below.</p>
-<div class="list" id="list"></div>
+<section class="section experience"><div class="container">
+  <div class="section-heading reveal">
+    <div><span class="section-kicker">Make it a moment</span><h2>More than a party.<br>It's an experience.</h2></div>
+    <p>From the first bounce to the last sweet treat, bring the pieces together for a celebration everyone can enjoy.</p>
+  </div>
+  <div class="experience-grid">
+    <article class="experience-main reveal">
+      <span class="section-kicker" style="color:#f4c96f">The main attraction</span>
+      <h3>Bring the bounce to your big day.</h3>
+      <p>Make space for play with jumping castles and activities that keep little guests smiling.</p>
+    </article>
+    <div class="experience-side">
+      <article class="experience-card reveal"><span>🎨</span><div><h3>Colourful moments</h3><p>Face painting and character fun.</p></div></article>
+      <article class="experience-card coral reveal"><span>🍿</span><div><h3>Little treats, big joy</h3><p>Fresh party favourites for your guests.</p></div></article>
+    </div>
+  </div>
 </div></section>
-
-<section id="group"><div class="wrap">
-<h2>Our brands</h2>
-<p class="sub">One group focused on excellence and customer satisfaction.</p>
-<div class="brands">
-<div class="brand"><h3>Gabriden International</h3><p>Group flagship</p></div>
-<div class="brand"><h3>G.I Marketing</h3><p>Marketing services</p></div>
-<div class="brand feat"><h3>Home of Jumping Castles</h3><p>Kids’ events &amp; entertainment</p></div>
-<div class="brand"><h3>Mahema Rentals Ltd</h3><p>Rental solutions</p></div>
-</div></div></section>
-
-<section id="book"><div class="wrap">
-<h2>Get a quote</h2>
-<p class="sub">Share your date, place and number of kids. We reply with availability and price.</p>
-<div class="form">
-<p id="picked" aria-live="polite">Nothing selected yet. Add items from the catalog.</p>
-<label for="name">Your name<input id="name" name="name" autocomplete="name"></label>
-<div class="row">
-<label for="date">Event date<input id="date" name="date" type="date"></label>
-<label for="kids">Number of kids<input id="kids" name="kids" type="number" min="1" inputmode="numeric" autocomplete="off"></label>
-</div>
-<label for="loc">Event location<input id="loc" name="loc" autocomplete="street-address"></label>
-<button class="btn" id="send" type="button">Send on WhatsApp</button>
-<p id="msg" role="status" aria-live="polite"></p>
-</div>
+<section class="section catalog" id="catalog"><div class="container">
+  <div class="section-heading reveal">
+    <div><span class="section-kicker">Your celebration, your way</span><h2>Find your kind of fun.</h2></div>
+    <p>Choose the services you need and add them to your quote request. We'll help you plan the details.</p>
+  </div>
+  <div class="catalog-tools reveal">
+    <div class="filters" role="group" aria-label="Filter services">
+      <button class="filter-btn" type="button" data-filter="All" aria-pressed="true">All services</button>
+      {% assign categories = site.data.services | map: "category" | uniq %}
+      {% for category in categories %}<button class="filter-btn" type="button" data-filter="{{ category | escape }}" aria-pressed="false">{{ category }}</button>{% endfor %}
+    </div>
+    <label class="search-box"><span class="sr-only">Search services</span><input id="service-search" type="search" placeholder="Search services…"></label>
+  </div>
+  <div class="service-grid">
+    {% for service in site.data.services %}
+    <article class="service-card reveal" data-category="{{ service.category | escape }}" data-search="{{ service.name | escape }} {{ service.description | escape }} {{ service.category | escape }}">
+      <div class="service-visual"><span class="service-category">{{ service.category }}</span><span class="service-emoji" aria-hidden="true">{{ service.icon }}</span></div>
+      <div class="service-content">
+        <h3>{{ service.name }}</h3><p>{{ service.description }}</p>
+        <div class="service-bottom"><span class="price-note">Price on request</span><button class="add-btn" type="button" data-id="{{ forloop.index }}" data-name="{{ service.name | escape }}" aria-pressed="false">Add to quote +</button></div>
+      </div>
+    </article>
+    {% endfor %}
+    <p class="empty-state" hidden>No services match that search. Try another term or category.</p>
+  </div>
 </div></section>
-<section id="contact" hidden><div class="wrap">
-<h2>Contact us</h2>
-<p class="sub">Call, message or follow us.</p>
-<div class="contact" id="contactlinks"></div>
+<section class="section about" id="about"><div class="container about-grid">
+  <div class="reveal"><span class="section-kicker">Part of something bigger</span><h2>One group.<br>Many ways to make things happen.</h2></div>
+  <div class="reveal">
+    <p class="about-copy">Home of Jumping Castles is part of BM Group of Companies, a group bringing together businesses across marketing, events and rentals. Our focus is simple: deliver thoughtful services and create great customer experiences.</p>
+    <div class="brand-list">
+      <div class="brand-tile"><strong>Gabriden International</strong><span>Group flagship</span></div>
+      <div class="brand-tile"><strong>G.I Marketing</strong><span>Marketing services</span></div>
+      <div class="brand-tile featured"><strong>Home of Jumping Castles</strong><span>Kids' events & entertainment</span></div>
+      <div class="brand-tile"><strong>Mahema Rentals Ltd</strong><span>Rental solutions</span></div>
+    </div>
+  </div>
 </div></section>
-</main>
-
-<footer><div class="wrap">
-Home of Jumping Castles Ltd, part of BM Group of Companies.<br>
-Instagram: <a href="https://instagram.com/homeofjumpingcastles">@homeofjumpingcastles</a>
-</div></footer>
-
-<script>
-// ===== EDIT THIS BLOCK =====
-var PHONE = "";          // WhatsApp/phone, digits only, e.g. 2557XXXXXXXX
-var EMAIL = "";          // e.g. info@yourdomain.com
-var LOGO  = "";          // e.g. "images/logo.png" (leave empty to hide)
-var INSTAGRAM = "homeofjumpingcastles";
-// price: text shown on the card, e.g. "From TSh 150,000". img: e.g. "images/castle.jpg"
-var ITEMS = [
- {name:"Jumping castles",desc:"Bouncy castles in several sizes and themes",icon:"🏰",price:"",img:""},
- {name:"Trampolines",desc:"Safe, fun rentals for all ages",icon:"🤸",price:"",img:""},
- {name:"Go-kart moving cars",desc:"Ride-on cars kids can drive",icon:"🏎️",price:"",img:""},
- {name:"Face painting",desc:"Skilled painters for every design",icon:"🎨",price:"",img:""},
- {name:"Costumed characters",desc:"Spiderman, clowns and more",icon:"🕷️",price:"",img:""},
- {name:"Popcorn & cotton candy",desc:"Live kitchen, made fresh at your event",icon:"🍿",price:"",img:""},
- {name:"Ice cream",desc:"Live ice cream kitchen",icon:"🍦",price:"",img:""},
- {name:"Tables, chairs & tablecloths",desc:"Kids’ tables (meza za watoto) and seating",icon:"🪑",price:"",img:""}
-];
-// ===== END EDIT =====
-var picked = {}, list = document.getElementById("list");
-ITEMS.forEach(function(it,i){
-  var d = document.createElement("div"); d.className = "item";
-  var ico = it.img ? '<div class="ico photo"><img src="'+it.img+'" alt="'+it.name+'" width="56" height="56" loading="lazy"></div>' : '<div class="ico" aria-hidden="true">'+it.icon+'</div>';
-  d.innerHTML = ico+'<div><h3>'+it.name+'</h3><p>'+it.desc+'</p><span class="price">'+(it.price||"Price on request")+'</span></div><button class="add" type="button" aria-pressed="false" aria-label="Add '+it.name+'">Add</button>';
-  var b = d.querySelector("button");
-  b.addEventListener("click", function(){
-    if(picked[i]){ delete picked[i]; } else { picked[i] = true; }
-    var on = !!picked[i];
-    b.setAttribute("aria-pressed", on); b.textContent = on ? "Added" : "Add";
-    b.setAttribute("aria-label", (on ? "Remove " : "Add ") + it.name);
-    render();
-  });
-  list.appendChild(d);
-});
-function names(){ return Object.keys(picked).map(function(i){return ITEMS[i].name;}); }
-function render(){
-  var n = names();
-  document.getElementById("picked").textContent = n.length ? "Selected: " + n.join(", ") : "Nothing selected yet. Add items from the catalog.";
-}
-document.getElementById("send").addEventListener("click", function(){
-  var msg = document.getElementById("msg"), n = names();
-  if(!n.length){ msg.textContent = "Add at least one item from the catalog first."; return; }
-  var v = function(id){ return document.getElementById(id).value || "-"; };
-  var text = "Hello Home of Jumping Castles, I would like a quote.\nItems: " + n.join(", ") +
-    "\nName: " + v("name") + "\nDate: " + v("date") + "\nKids: " + v("kids") + "\nLocation: " + v("loc");
-  if(PHONE){ window.open("https://wa.me/" + PHONE + "?text=" + encodeURIComponent(text), "_blank", "noopener"); msg.textContent = "Opening WhatsApp…"; return; }
-  try{ navigator.clipboard.writeText(text).then(function(){ msg.textContent = "Request copied. Paste it in a DM to @homeofjumpingcastles on Instagram."; },function(){ msg.textContent = "Copy this and send it to us: " + text; }); }
-  catch(e){ msg.textContent = "Copy this and send it to us: " + text; }
-});
-if(LOGO){ document.getElementById("logoslot").innerHTML='<img class="logoimg" src="'+LOGO+'" alt="" height="34">'; }
-(function(){
-  var c=[], box=document.getElementById("contactlinks");
-  if(PHONE){ c.push(['WhatsApp','https://wa.me/'+PHONE]); c.push(['Call','tel:+'+PHONE]); }
-  if(EMAIL){ c.push(['Email','mailto:'+EMAIL]); }
-  if(INSTAGRAM){ c.push(['Instagram','https://instagram.com/'+INSTAGRAM]); }
-  c.forEach(function(x){ var a=document.createElement("a"); a.textContent=x[0]; a.href=x[1]; if(x[1].indexOf("http")===0){a.target="_blank"; a.rel="noopener";} box.appendChild(a); });
-  if(c.length){ document.getElementById("contact").hidden=false; }
-})();
-</script>
-</body>
-</html>
+<section class="section quote-section" id="quote"><div class="container quote-layout">
+  <div class="quote-intro reveal"><span class="section-kicker">Let's make a plan</span><h2>Your event starts with a hello.</h2><p>Tell us a little about your celebration and the services you're interested in. We'll get back to you with availability and pricing.</p></div>
+  <div class="quote-panel reveal">
+    <div class="quote-selected" id="selected-items" aria-live="polite"><strong>Your selection:</strong> No services selected yet. Add services above to build your request.</div>
+    <div class="form-grid">
+      <div class="field"><label for="customer-name">Your name *</label><input id="customer-name" name="name" autocomplete="name" placeholder="e.g. Alex"></div>
+      <div class="field"><label for="event-date">Event date *</label><input id="event-date" name="date" type="date"></div>
+      <div class="field"><label for="guest-count">Number of kids / guests</label><input id="guest-count" name="guests" type="number" min="1" inputmode="numeric" placeholder="e.g. 30"></div>
+      <div class="field"><label for="event-location">Event location *</label><input id="event-location" name="location" autocomplete="street-address" placeholder="Area or venue"></div>
+    </div>
+    <button class="button quote-submit" id="send-quote" type="button">Request a quote on WhatsApp <span aria-hidden="true">↗</span></button>
+    <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+  </div>
+</div></section>
+<button class="quote-fab" type="button" aria-label="Go to quote request">Your quote <b id="quote-count">0</b></button>
