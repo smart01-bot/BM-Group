@@ -11,6 +11,10 @@
       <a href="#catalog">Explore services</a>
       <a href="#about">Our group</a>
       <a href="#quote">Request a quote</a>
+      {% if site.data.site.whatsapp != "" %}
+        {% assign whatsapp_number = site.data.site.whatsapp | remove: '+' | remove: ' ' | remove: '-' %}
+        <a href="https://wa.me/{{ whatsapp_number }}" target="_blank" rel="noopener">WhatsApp ↗</a>
+      {% endif %}
       {% if site.data.site.instagram != "" %}<a href="https://instagram.com/{{ site.data.site.instagram }}" target="_blank" rel="noopener">Instagram ↗</a>{% endif %}
     </div>
   </div>
