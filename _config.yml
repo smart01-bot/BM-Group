@@ -1,7 +1,7 @@
 title: BM Group of Companies
 description: Events, entertainment and rentals by Home of Jumping Castles, part of BM Group.
-url: ""
-baseurl: ""
+url: "https://smart01-bot.github.io"
+baseurl: "/BM-Group"
 markdown: kramdown
 permalink: pretty
 sass:
