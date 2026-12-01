@@ -584,7 +584,6 @@
     ],
     'jumping-castles': [
       Q(['What is the occasion?', 'Tukio ni la aina gani?'], ['e.g. birthday, school fun day or family event', 'mf. siku ya kuzaliwa, hafla ya shule au familia']),
-      Q(['Age group of the children', 'Umri wa watoto'], ['e.g. 3–6, 7–12 or mixed', 'mf. miaka 3–6, 7–12 au umri tofauti']),
       Q(['Expected number of children', 'Idadi ya watoto wanaotarajiwa'], ['Approximate number', 'Idadi kwa makadirio'], 'number'),
       Q(['Event date and duration', 'Tarehe na muda wa tukio'], ['e.g. 14 June, 4 hours', 'mf. tarehe 14 Juni, saa 4'])
     ],
@@ -592,49 +591,41 @@
       Q(['What is the occasion?', 'Tukio ni la aina gani?'], ['e.g. birthday, school event or family day', 'mf. siku ya kuzaliwa, hafla ya shule au siku ya familia']),
       Q(['Age group / expected users', 'Umri / idadi ya watakaotumia'], ['e.g. children aged 6–12; about 20 users', 'mf. watoto wa miaka 6–12; takriban watu 20']),
       Q(['Event date', 'Tarehe ya tukio'], ['', ''], 'date'),
-      Q(['Required hire duration', 'Muda wa kukodisha'], ['e.g. 3 hours, one day or weekend', 'mf. saa 3, siku moja au wikendi'])
     ],
     'go-kart-moving-cars': [
       Q(['What is the occasion?', 'Tukio ni la aina gani?'], ['e.g. birthday, school event or family day', 'mf. siku ya kuzaliwa, hafla ya shule au siku ya familia']),
       Q(['Participants and age group', 'Washiriki na umri wao'], ['e.g. 15 children aged 7–12', 'mf. watoto 15 wenye miaka 7–12']),
       Q(['Event date', 'Tarehe ya tukio'], ['', ''], 'date'),
-      Q(['How long should the activity run?', 'Shughuli iendelee kwa muda gani?'], ['e.g. 2 hours or throughout the event', 'mf. saa 2 au muda wote wa hafla'])
     ],
     'face-painting': [
       Q(['Approximate number of children', 'Idadi ya watoto kwa makadirio'], ['Number expected to participate', 'Idadi inayotarajiwa'], 'number'),
       Q(['Age group', 'Umri wa watoto'], ['e.g. under 5, 5–10 or mixed', 'mf. chini ya miaka 5, miaka 5–10 au umri tofauti']),
       Q(['Event date and service hours', 'Tarehe na muda wa huduma'], ['e.g. 10 AM–2 PM', 'mf. saa 4 asubuhi–10 alasiri']),
-      Q(['Preferred themes or designs', 'Mada au michoro unayopendelea'], ['e.g. superheroes, animals or flowers', 'mf. mashujaa, wanyama au maua'])
     ],
     'costumed-characters': [
       Q(['Which character or costume would you prefer?', 'Unapendelea mhusika au vazi gani?'], ['e.g. superhero, clown or a specific character', 'mf. shujaa, mcheshi au mhusika maalum']),
       Q(['Age group of the audience', 'Umri wa hadhira'], ['e.g. toddlers, school children or mixed', 'mf. watoto wadogo, wa shule au umri tofauti']),
       Q(['Event date and appearance time', 'Tarehe ya tukio na muda wa kuonekana'], ['e.g. 2:00 PM', 'mf. saa 8 alasiri']),
-      Q(['How long should the character appear?', 'Mhusika aonekane kwa muda gani?'], ['e.g. 30 minutes, 1 hour or multiple appearances', 'mf. dakika 30, saa 1 au mara kadhaa'])
     ],
     'popcorn-live-kitchen': [
       Q(['Expected servings', 'Idadi ya mgao unaotarajiwa'], ['Approximate number of servings', 'Idadi ya mgao kwa makadirio'], 'number'),
       Q(['Event date', 'Tarehe ya tukio'], ['', ''], 'date'),
       Q(['Serving hours / duration', 'Muda wa kutoa huduma'], ['e.g. 11 AM–4 PM', 'mf. saa 5 asubuhi–10 alasiri']),
-      Q(['Flavours or serving preferences', 'Ladha au mapendeleo ya utoaji'], ['Optional preferences', 'Mapendeleo ya hiari'])
     ],
     'cotton-candy-live-kitchen': [
       Q(['Expected servings', 'Idadi ya mgao unaotarajiwa'], ['Approximate number of servings', 'Idadi ya mgao kwa makadirio'], 'number'),
       Q(['Event date', 'Tarehe ya tukio'], ['', ''], 'date'),
       Q(['Serving hours / duration', 'Muda wa kutoa huduma'], ['e.g. 2 hours in the afternoon', 'mf. saa 2 wakati wa alasiri']),
-      Q(['Colour, flavour or presentation preferences', 'Mapendeleo ya rangi, ladha au uwasilishaji'], ['Optional preferences', 'Mapendeleo ya hiari'])
     ],
     'ice-cream-live-kitchen': [
       Q(['Expected servings', 'Idadi ya mgao unaotarajiwa'], ['Approximate number of servings', 'Idadi ya mgao kwa makadirio'], 'number'),
       Q(['Event date', 'Tarehe ya tukio'], ['', ''], 'date'),
       Q(['Serving hours / duration', 'Muda wa kutoa huduma'], ['e.g. 1 PM–5 PM', 'mf. saa 7 mchana–11 jioni']),
-      Q(['Flavours or serving preferences', 'Ladha au mapendeleo ya utoaji'], ['Optional preferences', 'Mapendeleo ya hiari'])
     ],
     'tables-and-tablecloths': [
       Q(['Number of tables required', 'Idadi ya meza zinazohitajika'], ['Approximate quantity', 'Idadi kwa makadirio'], 'number'),
       Q(['Table sizes or preferred arrangement', 'Ukubwa wa meza au mpangilio unaopendelea'], ['e.g. round tables or banquet style', 'mf. meza za duara au mpangilio wa karamu']),
       Q(['Event / delivery date', 'Tarehe ya tukio / kupeleka vifaa'], ['', ''], 'date'),
-      Q(['Hire period', 'Kipindi cha kukodisha'], ['e.g. one day or weekend', 'mf. siku moja au wikendi'])
     ],
     'mobile-toilets': [
       Q(['Number of toilet units required', 'Idadi ya vyoo vinavyohitajika'], ['Approximate quantity', 'Idadi kwa makadirio'], 'number'),
@@ -646,7 +637,6 @@
       Q(['Number of chairs required', 'Idadi ya viti vinavyohitajika'], ['Approximate quantity', 'Idadi kwa makadirio'], 'number'),
       Q(['Event type / seating arrangement', 'Aina ya tukio / mpangilio wa viti'], ['e.g. theatre, classroom or banquet', 'mf. ukumbi wa maonyesho, darasa au karamu']),
       Q(['Delivery / event date', 'Tarehe ya kupeleka vifaa / tukio'], ['', ''], 'date'),
-      Q(['Hire period and setup time', 'Kipindi cha kukodisha na muda wa maandalizi'], ['e.g. one day; setup by 8 AM', 'mf. siku moja; maandalizi kufikia saa 2 asubuhi'])
     ],
     'commercial-cleaning': [
       Q(['Type of commercial premises', 'Aina ya jengo la biashara'], ['e.g. office, hotel, school, shop or warehouse', 'mf. ofisi, hoteli, shule, duka au ghala']),
