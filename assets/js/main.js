@@ -178,6 +178,7 @@
     const hasServices = button.dataset.businessHasServices === 'true';
     const email = button.dataset.businessEmail || '';
     const website = button.dataset.businessWebsite || '';
+    const instagram = button.dataset.businessInstagram || '';
     const whatsapp = (button.dataset.businessWhatsapp || '').replace(/\D/g, '');
 
     let html = '<strong>' + escapeHtml(name) + '</strong>';
@@ -201,6 +202,9 @@
     if (website) {
       html += '<br>' + escapeHtml(language === 'sw' ? 'Tovuti:' : 'Website:') +
         ' <a href="' + escapeHtml(website) + '" target="_blank" rel="noopener">' + escapeHtml(website.replace(/^https?:\/\//, '')) + '</a>';
+    }
+    if (instagram) {
+      html += '<br><a href="https://instagram.com/' + escapeHtml(instagram.replace(/^@/, '')) + '" target="_blank" rel="noopener">@' + escapeHtml(instagram.replace(/^@/, '')) + '</a>';
     }
     businessSummary.innerHTML = html;
 
