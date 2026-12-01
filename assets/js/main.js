@@ -535,7 +535,7 @@
           nameEn: button.dataset.nameEn,
           nameSw: button.dataset.nameSw
         });
-        setActiveBusiness(businessId);
+        if (activeBusiness !== businessId) setActiveBusiness(businessId);
       }
 
       setStatusMessage('');
