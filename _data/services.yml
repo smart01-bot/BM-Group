@@ -7,9 +7,10 @@
   description: Tent and marquee hire for events, gatherings and other occasions.
   description_sw: Ukodishaji wa mahema ya matukio, mikusanyiko na shughuli mbalimbali.
   icon: "⛺"
-  image_alt: Illustrative outdoor photograph from the BM Group image library for tent and marquee rentals.
   image: assets/images/bm-group-assets-2/BM%20GROUP%20ASSET%202/pexels-jonathanborba-37958066.jpg
   image_alt: Illustrative tent and marquee rental photograph from the BM Group image library.
+  image_alt: Illustrative tent and marquee rental photograph from the BM Group image library.
+
 - id: jumping-castles
   business: jumping-castles
   name: Jumping castles
@@ -19,9 +20,10 @@
   description: Inflatable castles for birthdays, children's parties, school events, family gatherings and celebrations.
   description_sw: Majumba ya kuruka kwa siku za kuzaliwa, sherehe za watoto, hafla za shule, mikusanyiko ya familia na sherehe mbalimbali.
   icon: "🏰"
-  image_alt: Bright inflatable slide with colourful castle turrets
   image_url: "https://images.pexels.com/photos/6379672/pexels-photo-6379672.jpeg?auto=compress&dpr=1&h=750&w=1260"
   image_alt: Bright inflatable slide with colourful castle turrets.
+  image_alt: Bright inflatable slide with colourful castle turrets.
+
 - id: trampolines
   business: jumping-castles
   name: Trampolines
@@ -31,9 +33,10 @@
   description: Trampoline hire for children's parties, family events and celebrations.
   description_sw: Ukodishaji wa trampolini kwa sherehe za watoto, hafla za familia na sherehe mbalimbali.
   icon: "🤸"
-  image_alt: Children playing energetically on an outdoor trampoline
   image_url: "https://images.pexels.com/photos/14899640/pexels-photo-14899640.jpeg?auto=compress&dpr=1&h=750&w=1260"
   image_alt: Children playing energetically on an outdoor trampoline.
+  image_alt: Children playing energetically on an outdoor trampoline.
+
 - id: go-kart-moving-cars
   business: jumping-castles
   name: Go-kart moving cars
