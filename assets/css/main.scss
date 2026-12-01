@@ -310,3 +310,13 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.045em;line-height:1.08}
   .directory-controls{grid-template-columns:1fr}
   .directory-search{grid-column:auto}
 }
+
+/* Quote form: service-aware request details */
+.form-section-title{grid-column:1/-1;margin:9px 0 0;padding:0 0 8px;border-bottom:1px solid var(--line);color:var(--navy);font-size:10px;font-weight:900;letter-spacing:.13em;text-transform:uppercase}
+.field-hint{display:block;color:var(--muted);font-size:10px;line-height:1.5}
+.quote-form-note{margin:11px 0 0;color:var(--muted);font-size:11px;line-height:1.6}
+.field input:focus,.field textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.selected-category{font-size:10px;color:var(--muted);font-weight:500}
+:root[data-theme="dark"] .form-section-title{color:var(--ink)}
+@media(max-width:520px){.form-section-title{margin-top:13px}.quote-form-note{font-size:10px}}
+
