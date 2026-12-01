@@ -1,25 +1,20 @@
 ---
 layout: default
 title: BM Group of Companies
-description: Founded in 2013 as a distribution company, BM Group has diversified into a portfolio of businesses across rentals, events, marketing, cleaning and facility services.
+description: Explore the businesses and services within BM Group's portfolio and send a business-specific inquiry or quotation request.
 ---
 <section class="hero" id="experience">
   <div class="container hero-inner">
     <div class="reveal">
       <span class="eyebrow">Established 2013</span>
-      <h1>One group.<br><em>Many businesses.</em><br>One portfolio.</h1>
-      <p class="hero-copy">{{ site.data.site.description }}</p>
+      <h1>One group.<br><em>Many businesses.</em><br>One place to connect.</h1>
+      <p class="hero-copy" data-site-description-en="{{ site.data.site.description | escape }}" data-site-description-sw="{{ site.data.site.description_sw | escape }}">{{ site.data.site.description }}</p>
       <div class="hero-actions">
-        <a class="button" href="#about">Explore our businesses <span aria-hidden="true">↘</span></a>
-        {% assign whatsapp_number = site.data.site.whatsapp | remove: '+' | remove: ' ' | remove: '-' %}
-        {% if whatsapp_number != "" %}
-          <a class="button button-outline" href="https://wa.me/{{ whatsapp_number }}?text={{ 'Hello Home of Jumping Castles, I would like to ask about your services.' | url_encode }}" target="_blank" rel="noopener">Event service enquiries <span aria-hidden="true">↗</span></a>
-        {% else %}
-          <a class="button button-outline" href="#quote">Event service enquiries <span aria-hidden="true">↘</span></a>
-        {% endif %}
+        <a class="button" href="#about">Explore the portfolio <span aria-hidden="true">↘</span></a>
+        <a class="button button-outline" href="#catalog">Browse services & products <span aria-hidden="true">↘</span></a>
       </div>
     </div>
-    <div class="hero-art hero-photo-stage reveal" aria-label="BM Group portfolio imagery, including event and entertainment services">
+    <div class="hero-art hero-photo-stage reveal" aria-label="Examples of services within the BM Group portfolio">
       <div class="hero-photo-frame">
         <img class="hero-photo-main" src="{{ site.data.site.hero_image_url | escape }}" alt="{{ site.data.site.hero_image_alt | escape }}" fetchpriority="high" decoding="async">
         <div class="hero-photo-inset">
@@ -31,105 +26,176 @@ description: Founded in 2013 as a distribution company, BM Group has diversified
       <div class="float-tag tag-two"><strong>Many businesses</strong>One BM Group</div>
     </div>
   </div>
-  <span class="hero-note">Diversified since 2013</span>
+  <span class="hero-note">A diversified BM Group portfolio</span>
 </section>
+
 <div class="trust-strip"><div class="container trust-inner">
-  <strong>A diversified business portfolio</strong>
-  <div class="trust-items"><span>✳ Distribution roots</span><span>✳ Rentals & events</span><span>✳ Cleaning & facilities</span></div>
+  <strong>Explore the BM Group portfolio</strong>
+  <div class="trust-items"><span>✳ Rentals & events</span><span>✳ Cleaning & facilities</span><span>✳ Marketing & more</span></div>
 </div></div>
-<section class="section experience"><div class="container">
-  <div class="section-heading reveal">
-    <div><span class="section-kicker">Our business areas</span><h2>Different businesses.<br>One growing group.</h2></div>
-    <p>Founded as a distribution company in 2013, BM Group has diversified into businesses spanning rentals, event services, marketing, cleaning, hygiene and facility management.</p>
-  </div>
-  <div class="experience-grid">
-    <article class="experience-main reveal">
-      <img class="experience-photo" src="{{ site.data.site.experience_main_image_url | escape }}" alt="{{ site.data.site.experience_main_image_alt | escape }}" loading="lazy" decoding="async">
-      <div class="experience-copy">
-        <span class="section-kicker">Events & entertainment</span>
-        <h3>Services and experiences for memorable occasions.</h3>
-        <p>Through its Jumping Castles business, the group brings together entertainment, party experiences and event equipment.</p>
-      </div>
-    </article>
-    <div class="experience-side">
-      <article class="experience-card photo-card reveal">
-        <img class="experience-card-photo" src="{{ site.data.site.experience_side_image_url | escape }}" alt="{{ site.data.site.experience_side_image_alt | escape }}" loading="lazy" decoding="async">
-        <div class="photo-card-copy"><span class="photo-card-kicker">Rental solutions</span><h3>Equipment for events and celebrations.</h3></div>
+
+<section class="section experience">
+  <div class="container">
+    <div class="section-heading reveal">
+      <div><span class="section-kicker">Our business areas</span><h2>Different capabilities.<br>One growing group.</h2></div>
+      <p>BM Group brings together distinct businesses. Explore the services currently outlined for each business, then send an inquiry or quotation request to the relevant team.</p>
+    </div>
+    <div class="experience-grid">
+      <article class="experience-main reveal">
+        <img class="experience-photo" src="{{ site.data.site.experience_main_image_url | escape }}" alt="{{ site.data.site.experience_main_image_alt | escape }}" loading="lazy" decoding="async">
+        <div class="experience-copy">
+          <span class="section-kicker">Events & entertainment</span>
+          <h3>Experiences and equipment for memorable occasions.</h3>
+          <p>Jumping Castles brings together inflatables, children's activities, character entertainment, live food stations and selected event equipment.</p>
+          <a class="button" href="#catalog" data-select-business="jumping-castles">Explore event services <span aria-hidden="true">↘</span></a>
+        </div>
       </article>
-      <article class="experience-card photo-card reveal">
-        <img class="experience-card-photo" src="{{ site.data.site.experience_secondary_image_url | escape }}" alt="{{ site.data.site.experience_secondary_image_alt | escape }}" loading="lazy" decoding="async">
-        <div class="photo-card-copy"><span class="photo-card-kicker">Cleaning & facility services</span><h3>Professional hygiene and cleaning support.</h3></div>
-      </article>
+      <div class="experience-side">
+        <article class="experience-card photo-card reveal">
+          <img class="experience-card-photo" src="{{ site.data.site.experience_side_image_url | escape }}" alt="{{ site.data.site.experience_side_image_alt | escape }}" loading="lazy" decoding="async">
+          <div class="photo-card-copy"><span class="photo-card-kicker">Rental solutions</span><h3>Tents, seating and event essentials.</h3></div>
+        </article>
+        <article class="experience-card photo-card reveal">
+          <img class="experience-card-photo" src="{{ site.data.site.experience_secondary_image_url | escape }}" alt="{{ site.data.site.experience_secondary_image_alt | escape }}" loading="lazy" decoding="async">
+          <div class="photo-card-copy"><span class="photo-card-kicker">Cleaning & facility management</span><h3>Professional hygiene and facility support.</h3></div>
+        </article>
+      </div>
     </div>
   </div>
-</div></section>
-<section class="section catalog" id="catalog"><div class="container">
-  <div class="section-heading reveal">
-    <div><span class="section-kicker">Jumping Castles | Event services</span><h2>Event services for memorable occasions.</h2></div>
-    <p>The Home of Jumping Castles catalogue brings together entertainment and event equipment for birthdays, children's parties, school events, family gatherings, corporate functions and special celebrations.</p>
-  </div>
-  <div class="catalog-tools reveal">
-    <div class="filters" role="group" aria-label="Filter services">
-      <button class="filter-btn" type="button" data-filter="All" aria-pressed="true">All services</button>
-      {% assign categories = site.data.services | map: "category" | uniq %}
-      {% for category in categories %}<button class="filter-btn" type="button" data-filter="{{ category | escape }}" aria-pressed="false">{{ category }}</button>{% endfor %}
+</section>
+
+<section class="section catalog" id="catalog">
+  <div class="container">
+    <div class="section-heading reveal">
+      <div><span class="section-kicker">BM Group service directory</span><h2>Find the service you need.</h2></div>
+      <p>Choose a business to explore its current services. Add the services you need to a request, or make a general inquiry about that business.</p>
     </div>
-    <label class="search-box"><span class="sr-only">Search services</span><input id="service-search" type="search" placeholder="Search services…" autocomplete="off"></label>
-  </div>
-  <p class="service-count" id="service-count" aria-live="polite">Showing {{ site.data.services.size }} services</p>
-  <p class="photo-note">Photos are illustrative. Actual equipment, character styles and availability may vary by event.</p>
-  <div class="service-grid">
-    {% for service in site.data.services %}
-    <article class="service-card reveal" data-category="{{ service.category | escape }}" data-search="{{ service.name | escape }} {{ service.description | escape }} {{ service.category | escape }}">
-      <div class="service-visual{% if service.image or service.image_url %} has-image{% endif %}">
-        <span class="service-category">{{ service.category }}</span>
-        {% if service.image_url %}
-          <img src="{{ service.image_url | escape }}" alt="{{ service.image_alt | escape }}" loading="lazy" decoding="async">
-        {% elsif service.image %}
-          <img src="{{ service.image | relative_url }}" alt="{{ service.image_alt | escape }}" loading="lazy" decoding="async">
-        {% else %}
-          <span class="service-emoji" aria-hidden="true">{{ service.icon }}</span>
-        {% endif %}
+
+    <div class="catalog-tools reveal">
+      <div class="filters" role="group" aria-label="Filter services by business">
+        <button class="filter-btn" type="button" data-business-filter="all" data-label-en="All businesses" data-label-sw="Biashara zote" aria-pressed="true">All businesses</button>
+        {% for business in site.data.businesses %}
+        <button class="filter-btn" type="button"
+          data-business-filter="{{ business.id | escape }}"
+          data-business-name="{{ business.name | escape }}"
+          data-business-summary="{{ business.summary | escape }}"
+          data-business-summary-sw="{{ business.summary_sw | escape }}"
+          data-business-type="{{ business.type | escape }}"
+          data-business-type-sw="{{ business.type_sw | escape }}"
+          data-business-whatsapp="{{ business.whatsapp | escape }}"
+          data-business-email="{{ business.email | escape }}"
+          data-business-website="{{ business.website | escape }}"
+          data-business-instagram="{{ business.instagram | escape }}"
+          data-business-has-services="{{ business.has_services }}"
+          aria-pressed="false">{{ business.name }}</button>
+        {% endfor %}
       </div>
-      <div class="service-content">
-        <h3>{{ service.name }}</h3><p>{{ service.description }}</p>
-        <div class="service-bottom"><span class="price-note">Price on request</span><button class="add-btn" type="button" data-id="{{ forloop.index }}" data-name="{{ service.name | escape }}" aria-pressed="false">Add to quote +</button></div>
+    </div>
+
+    <div class="quote-selected business-summary reveal" id="business-summary" aria-live="polite">
+      <strong>Choose a BM Group business.</strong> Its available services will appear here. Businesses with details still to come can receive a general inquiry.
+    </div>
+    <p class="service-count" id="catalog-status" role="status" aria-live="polite"></p>
+    <a class="button" id="business-inquiry" href="#quote" hidden>Ask about this business <span aria-hidden="true">↘</span></a>
+
+    <div class="catalog-tools reveal">
+      <div class="filters" role="group" aria-label="Filter services by category">
+        <button class="filter-btn" type="button" data-category-filter="All" data-label-en="All categories" data-label-sw="Makundi yote" aria-pressed="true">All categories</button>
+        {% assign categories = site.data.services | map: "category" | uniq %}
+        {% for category in categories %}
+          {% assign category_item = site.data.services | where: "category", category | first %}
+          <button class="filter-btn" type="button" data-category-filter="{{ category | escape }}" data-label-en="{{ category | escape }}" data-label-sw="{{ category_item.category_sw | escape }}" aria-pressed="false">{{ category }}</button>
+        {% endfor %}
       </div>
-    </article>
-    {% endfor %}
-    <p class="empty-state" hidden>No services match that search. Try another term or category.</p>
-  </div>
-</div></section>
-<section class="section about" id="about"><div class="container about-grid">
-  <div class="reveal"><span class="section-kicker">The parent company</span><h2>BM Group of Companies</h2></div>
-  <div class="reveal">
-    <p class="about-copy">Founded in 2013 as a distribution company, BM Group has diversified into a portfolio of business brands and registered companies. Its portfolio brings together rentals and event services, marketing, and cleaning, hygiene and facility management. BM Group also holds majority shareholdings in registered companies within its portfolio.</p>
-    <div class="brand-list">
-      <div class="brand-tile featured"><strong>BM Group</strong><span>Parent company · Established 2013</span></div>
-      <div class="brand-tile"><strong>Mahema Rentals</strong><span>Tent rental division · Group brand</span></div>
-      <div class="brand-tile"><strong>Jumping Castles</strong><span>Event entertainment and equipment rentals</span></div>
-      <div class="brand-tile"><strong>M Mobile LTD</strong><span>Chair rental division · Group brand</span></div>
-      <div class="brand-tile"><strong>Gabriden International</strong><span>Cleaning, hygiene, sanitary services, pest control and fumigation · Registered company</span></div>
-      <div class="brand-tile"><strong>Six Stars Real Estate Holdings</strong><span>Registered company · BM Group majority shareholding</span></div>
-      <div class="brand-tile"><strong>G.I Marketing</strong><span>Marketing services</span></div>
+      <label class="search-box"><span class="sr-only">Search products and services</span><input id="service-search" type="search" placeholder="Search products and services…" autocomplete="off"></label>
+    </div>
+
+    <p class="service-count" id="service-count" aria-live="polite">Showing {{ site.data.services.size }} services</p>
+    <p class="photo-note">Photos are illustrative. Services, equipment and availability should be confirmed with the selected business.</p>
+
+    <div class="service-grid">
+      {% for service in site.data.services %}
+        {% assign service_business = site.data.businesses | where: "id", service.business | first %}
+        <article class="service-card reveal"
+          data-business="{{ service.business | escape }}"
+          data-business-name="{{ service_business.name | escape }}"
+          data-category="{{ service.category | escape }}"
+          data-search="{{ service.name | escape }} {{ service.name_sw | escape }} {{ service.description | escape }} {{ service.description_sw | escape }} {{ service.category | escape }} {{ service_business.name | escape }}">
+          <div class="service-visual{% if service.image or service.image_url %} has-image{% endif %}">
+            <span class="service-category">{{ service_business.name }}</span>
+            {% if service.image_url %}
+              <img src="{{ service.image_url | escape }}" alt="{{ service.image_alt | escape }}" loading="lazy" decoding="async">
+            {% elsif service.image %}
+              <img src="{{ service.image | relative_url }}" alt="{{ service.image_alt | escape }}" loading="lazy" decoding="async">
+            {% else %}
+              <span class="service-emoji" aria-hidden="true">{{ service.icon }}</span>
+            {% endif %}
+          </div>
+          <div class="service-content">
+            <h3 data-service-name-en="{{ service.name | escape }}" data-service-name-sw="{{ service.name_sw | escape }}">{{ service.name }}</h3>
+            <p data-service-description-en="{{ service.description | escape }}" data-service-description-sw="{{ service.description_sw | escape }}">{{ service.description }}</p>
+            <div class="service-bottom">
+              <span class="price-note">Price on request</span>
+              <button class="add-btn" type="button"
+                data-id="{{ service.id | escape }}"
+                data-business="{{ service.business | escape }}"
+                data-business-name="{{ service_business.name | escape }}"
+                data-name-en="{{ service.name | escape }}"
+                data-name-sw="{{ service.name_sw | escape }}"
+                aria-pressed="false">Add to request +</button>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+      <p class="empty-state" id="empty-state" hidden>No listed services match your selection. Try another business or search term.</p>
     </div>
   </div>
-</div></section>
-<section class="section quote-section" id="quote"><div class="container quote-layout">
-  <div class="quote-intro reveal"><span class="section-kicker">Jumping Castles enquiries</span><h2>Planning an event? Let's talk.</h2><p>Choose from the event services above, share a few details and send your enquiry to the existing Jumping Castles WhatsApp contact.</p></div>
-  <div class="quote-panel reveal">
-    <div class="quote-selected" id="selected-items" aria-live="polite"><strong>Your selection:</strong> No services selected yet. Add services above to build your request.</div>
-    <form class="quote-form" id="quote-form">
-      <div class="form-grid">
-        <div class="field"><label for="customer-name">Your name *</label><input id="customer-name" name="name" autocomplete="name" placeholder="e.g. Alex" required></div>
-        <div class="field"><label for="event-date">Event date *</label><input id="event-date" name="date" type="date" required></div>
-        <div class="field"><label for="guest-count">Number of kids / guests</label><input id="guest-count" name="guests" type="number" min="1" step="1" inputmode="numeric" placeholder="e.g. 30"></div>
-        <div class="field"><label for="event-location">Event location *</label><input id="event-location" name="location" autocomplete="street-address" placeholder="Area or venue" required></div>
-        <div class="field full"><label for="event-notes">Extra details (optional)</label><textarea id="event-notes" name="notes" placeholder="Theme, timing or anything else we should know"></textarea></div>
+</section>
+
+<section class="section about" id="about">
+  <div class="container about-grid">
+    <div class="reveal"><span class="section-kicker">The parent company</span><h2>BM Group of Companies</h2></div>
+    <div class="reveal">
+      <p class="about-copy">Founded in 2013 as a distribution company, BM Group has diversified into a portfolio of business brands and registered companies. The portfolio currently includes rental divisions, event and entertainment services, cleaning, hygiene and facility management, and other business interests. BM Group holds majority shareholdings in the registered companies identified in the supplied company information.</p>
+      <p class="about-copy">Select any business below to view the services currently listed. Additional service details can be added as the group provides them.</p>
+      <div class="brand-list">
+        <div class="brand-tile featured"><strong>BM Group</strong><span>Parent company · Established 2013</span></div>
+        {% for business in site.data.businesses %}
+        <a class="brand-tile" href="#catalog" data-select-business="{{ business.id | escape }}">
+          <strong>{{ business.name }}</strong>
+          <span>{{ business.type }} · {{ business.summary }}</span>
+        </a>
+        {% endfor %}
       </div>
-      <button class="button quote-submit" id="send-quote" type="submit">Send event enquiry on WhatsApp <span aria-hidden="true">↗</span></button>
-      <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-    </form>
+    </div>
   </div>
-</div></section>
-<button class="quote-fab" type="button" aria-label="Go to event enquiry">Event enquiry <b id="quote-count">0</b></button>
+</section>
+
+<section class="section quote-section" id="quote">
+  <div class="container quote-layout">
+    <div class="quote-intro reveal">
+      <span class="section-kicker">BM Group enquiries</span>
+      <h2>Tell us what you need.</h2>
+      <p>Select a business and its services above, share your requirements, and send a focused inquiry to the relevant business contact. Requests are prepared in WhatsApp for you to review and send.</p>
+      <p id="quote-business-label">No business selected yet. Start by choosing a business or service.</p>
+    </div>
+    <div class="quote-panel reveal">
+      <div class="quote-selected" id="selected-items" aria-live="polite"><strong>Your selection:</strong> No services selected yet. Choose a business and add the services you need, or make a general business inquiry.</div>
+      <form class="quote-form" id="quote-form">
+        <div class="form-grid">
+          <div class="field"><label for="customer-name">Your name *</label><input id="customer-name" name="name" autocomplete="name" placeholder="e.g. Alex" required></div>
+          <div class="field"><label for="customer-phone">Your phone number *</label><input id="customer-phone" name="phone" type="tel" autocomplete="tel" placeholder="e.g. 07xx xxx xxx" required></div>
+          <div class="field"><label for="customer-email">Email address</label><input id="customer-email" name="email" type="email" autocomplete="email" placeholder="name@example.com"></div>
+          <div class="field"><label for="request-date">Date required (optional)</label><input id="request-date" name="date" type="date"></div>
+          <div class="field"><label for="request-quantity">Quantity, size or frequency</label><input id="request-quantity" name="quantity" placeholder="e.g. 100 chairs, 3 offices, weekly"></div>
+          <div class="field"><label for="request-location">Location *</label><input id="request-location" name="location" autocomplete="street-address" placeholder="Area, town or venue" required></div>
+          <div class="field full"><label for="request-notes">Describe what you need (optional)</label><textarea id="request-notes" name="notes" placeholder="Share the requirements, preferred timing or any other details"></textarea></div>
+        </div>
+        <button class="button quote-submit" id="send-quote" type="submit">Send quotation request on WhatsApp <span aria-hidden="true">↗</span></button>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<button class="quote-fab" type="button" aria-label="Go to quotation request">Your request <b id="quote-count">0</b></button>

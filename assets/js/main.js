@@ -1,266 +1,688 @@
-(function(){
+(function () {
+  'use strict';
+
   const themeButton = document.querySelector('#theme-toggle');
   const languageButton = document.querySelector('#language-toggle');
-  const translations = {
-    "Skip to content":"Ruka hadi kwenye maudhui","Experience":"Uzoefu","What we offer":"Huduma zetu","About the group":"Kuhusu kundi","WhatsApp quote":"Omba bei WhatsApp","Get a quote":"Omba bei","A BM Group experience":"Uzoefu wa BM Group","Big smiles.":"Tabasamu kubwa.","Unforgettable":"Yasiyosahaulika","celebrations.":"sherehe.","Explore the fun":"Gundua burudani","Chat on WhatsApp":"Wasiliana WhatsApp","Build a quote":"Tengeneza ombi la bei","Real event fun":"Burudani halisi","Made for big smiles":"Kwa tabasamu kubwa","Let's play!":"Tucheze!","Bring the bounce":"Furaha inaanza hapa","Playful moments, thoughtfully delivered":"Furaha iliyopangwa kwa umakini","Everything for a day to remember":"Kila kitu kwa siku ya kukumbukwa","Kids' entertainment":"Burudani za watoto","Event essentials":"Mahitaji ya hafla","Party treats":"Vitafunwa vya sherehe","Make it a moment":"Fanya iwe kumbukumbu","More than a party.":"Zaidi ya sherehe.","It's an experience.":"Ni tukio la kipekee.","From colourful entertainment to thoughtful event details, bring the pieces together for a celebration everyone can enjoy.":"Kuanzia burudani za rangi hadi maandalizi ya hafla, tunaleta kila kitu pamoja kwa sherehe ya kufurahia.","The people bring the party":"Watu huleta furaha","Bring colour, character and energy to the day.":"Leta rangi, wahusika na uchangamfu kwenye siku yako.","Give younger guests something memorable with lively entertainment and playful moments.":"Wape watoto kumbukumbu nzuri kupitia burudani na michezo.","Little details, big smiles":"Maelezo madogo, tabasamu kubwa","Add colour to the celebration.":"Ongeza rangi kwenye sherehe.","Set the scene for a great day.":"Andaa mazingira ya siku nzuri.","Your celebration, your way":"Sherehe yako, kwa namna yako","Find your kind of fun.":"Chagua burudani unayoipenda.","Choose the services you need and add them to your quote request. We'll help you plan the details.":"Chagua huduma unazohitaji na uziongeze kwenye ombi lako la bei. Tutakusaidia kupanga maelezo.","All services":"Huduma zote","Search services…":"Tafuta huduma…","Price on request":"Bei kwa maombi","Add to quote +":"Ongeza kwenye ombi +","Added ✓":"Imeongezwa ✓","No services match that search. Try another term or category.":"Hakuna huduma zilizopatikana. Jaribu neno au kundi jingine.","Photos are illustrative. Actual equipment, character styles and availability may vary by event.":"Picha ni za mfano. Vifaa, wahusika na upatikanaji halisi vinaweza kutofautiana.","Part of something bigger":"Sehemu ya kundi kubwa","One group.":"Kundi moja.","Many ways to make things happen.":"Njia nyingi za kutimiza mahitaji.","Home of Jumping Castles is part of BM Group of Companies, a group bringing together businesses across marketing, events and rentals. Our focus is simple: deliver thoughtful services and create great customer experiences.":"Home of Jumping Castles ni sehemu ya BM Group of Companies, inayojumuisha biashara za masoko, hafla na ukodishaji. Lengo letu ni kutoa huduma bora na uzoefu mzuri kwa wateja.","Group flagship":"Biashara kuu ya kundi","Marketing services":"Huduma za masoko","Kids' events & entertainment":"Hafla na burudani za watoto","Rental solutions":"Huduma za ukodishaji","Let's make a plan":"Tupange pamoja","Your event starts with a hello.":"Hafla yako inaanza kwa salamu.","Choose your services, share a few event details and send the request directly to our WhatsApp chat.":"Chagua huduma, toa maelezo ya hafla yako na utume ombi moja kwa moja WhatsApp.","Your selection:":"Umechagua:","No services selected yet. Add services above to build your request.":"Bado hujachagua huduma. Ongeza huduma hapo juu kuandaa ombi lako.","Your name *":"Jina lako *","Event date *":"Tarehe ya hafla *","Number of kids / guests":"Idadi ya watoto / wageni","Event location *":"Mahali pa hafla *","Extra details (optional)":"Maelezo ya ziada (hiari)","Send quote request on WhatsApp":"Tuma ombi la bei WhatsApp","Making celebrations easier, brighter and more memorable.":"Tunafanya sherehe ziwe rahisi, angavu na za kukumbukwa.","Explore services":"Tazama huduma","Our group":"Kundi letu","Request a quote":"Omba bei","WhatsApp":"WhatsApp","Your quote":"Ombi lako","Inflatables":"Vifaa vya kuruka","Activities":"Shughuli","Entertainment":"Burudani","Treats":"Vitafunwa","Jumping castles":"Majumba ya kuruka","Trampolines":"Trampolini","Go-kart moving cars":"Magari ya go-kart","Face painting":"Upakaji rangi usoni","Costumed characters":"Wahusika waliovalia mavazi","Popcorn & cotton candy":"Popcorn na peremende za pamba","Ice cream":"Aiskrimu","Tables, chairs & tablecloths":"Meza, viti na vitambaa","Bouncy castles in several sizes and themes for birthdays, school events and celebrations.":"Majumba ya kuruka ya ukubwa na mitindo mbalimbali kwa siku za kuzaliwa, shule na sherehe.","Active, joyful entertainment for kids and family events.":"Burudani ya kusisimua kwa watoto na hafla za familia.","Ride-on cars that bring an extra dose of excitement to the party.":"Magari ya kuendesha yanayoleta msisimko zaidi kwenye sherehe.","Colourful designs and creative fun for young guests.":"Michoro ya rangi na ubunifu kwa wageni wadogo.","Character appearances including superheroes and clowns.":"Wahusika kama mashujaa na vichekesho.","Freshly prepared party treats served at your event.":"Vitafunwa vinavyoandaliwa freshi kwenye hafla yako.","A live ice-cream treat station for your celebration.":"Kituo cha aiskrimu kwa sherehe yako.","Kids' tables, seating and tablecloths to complete your setup.":"Meza, viti na vitambaa vya watoto kukamilisha maandalizi yako.",
-    "Business areas":"Maeneo ya biashara",
-    "Event services":"Huduma za hafla",
-    "About BM Group":"Kuhusu BM Group",
-    "Event enquiries":"Maulizo ya hafla",
-    "Established 2013":"Ilianzishwa 2013",
-    "One group.":"Kundi moja.",
-    "Many businesses.":"Biashara nyingi.",
-    "One portfolio.":"Kwingineko moja.",
-    "Explore our businesses":"Gundua biashara zetu",
-    "Event service enquiries":"Maulizo ya huduma za hafla",
-    "Diversified since 2013":"Imejitanua tangu 2013",
-    "A diversified business portfolio":"Kwingineko ya biashara mbalimbali",
-    "Distribution roots":"Asili ya usambazaji",
-    "Rentals & events":"Ukodishaji na hafla",
-    "Cleaning & facilities":"Usafi na huduma za majengo",
-    "Our business areas":"Maeneo yetu ya biashara",
-    "Different businesses.":"Biashara tofauti.",
-    "One growing group.":"Kundi moja linalokua.",
-    "Founded as a distribution company in 2013, BM Group has diversified into businesses spanning rentals, event services, marketing, cleaning, hygiene and facility management.":"Ilianzishwa kama kampuni ya usambazaji mwaka 2013, BM Group imepanuka na kujumuisha biashara za ukodishaji, huduma za hafla, masoko, usafi, afya na usimamizi wa majengo.",
-    "Services and experiences for memorable occasions.":"Huduma na matukio ya kukumbukwa.",
-    "Through its Jumping Castles business, the group brings together entertainment, party experiences and event equipment.":"Kupitia biashara yake ya Jumping Castles, kundi linajumuisha burudani, shughuli za sherehe na vifaa vya hafla.",
-    "Rental solutions":"Suluhisho za ukodishaji",
-    "Equipment for events and celebrations.":"Vifaa vya hafla na sherehe.",
-    "Cleaning & facility services":"Huduma za usafi na usimamizi wa majengo",
-    "Professional hygiene and cleaning support.":"Huduma za kitaalamu za usafi na afya.",
-    "Jumping Castles | Event services":"Jumping Castles | Huduma za hafla",
-    "Event services for memorable occasions.":"Huduma za hafla za matukio ya kukumbukwa.",
-    "The Home of Jumping Castles catalogue brings together entertainment and event equipment for birthdays, children's parties, school events, family gatherings, corporate functions and special celebrations.":"Orodha ya huduma za Home of Jumping Castles inajumuisha burudani na vifaa vya hafla kwa siku za kuzaliwa, sherehe za watoto, hafla za shule, mikusanyiko ya familia na shughuli za kampuni.",
-    "The parent company":"Kampuni mama",
-    "BM Group of Companies":"BM Group of Companies",
-    "Founded in 2013 as a distribution company, BM Group has diversified into a portfolio of business brands and registered companies. Its portfolio brings together rentals and event services, marketing, and cleaning, hygiene and facility management. BM Group also holds majority shareholdings in registered companies within its portfolio.":"BM Group ilianzishwa mwaka 2013 kama kampuni ya usambazaji na imepanuka kuwa kundi lenye chapa za biashara na kampuni zilizosajiliwa. Kwingineko yake inajumuisha ukodishaji na huduma za hafla, masoko, usafi, afya na usimamizi wa majengo. BM Group pia inamiliki hisa nyingi katika kampuni zilizosajiliwa ndani ya kundi lake.",
-    "Parent company · Established 2013":"Kampuni mama · Ilianzishwa 2013",
-    "Tent rental division · Group brand":"Kitengo cha kukodisha mahema · Chapa ya kundi",
-    "Event entertainment and equipment rentals":"Burudani na ukodishaji wa vifaa vya hafla",
-    "Chair rental division · Group brand":"Kitengo cha kukodisha viti · Chapa ya kundi",
-    "Cleaning, hygiene, sanitary services, pest control and fumigation · Registered company":"Usafi, huduma za usafi wa mazingira, udhibiti wa wadudu na ufukizaji · Kampuni iliyosajiliwa",
-    "Registered company · BM Group majority shareholding":"Kampuni iliyosajiliwa · BM Group inamiliki hisa nyingi",
-    "Jumping Castles enquiries":"Maulizo ya Jumping Castles",
-    "Planning an event? Let's talk.":"Unapanga hafla? Tuongee.",
-    "Choose from the event services above, share a few details and send your enquiry to the existing Jumping Castles WhatsApp contact.":"Chagua huduma za hafla hapo juu, toa maelezo machache na utume maulizo yako kwa mawasiliano ya WhatsApp ya Jumping Castles.",
-    "Send event enquiry on WhatsApp":"Tuma maulizo ya hafla WhatsApp",
-    "Go to event enquiry":"Nenda kwenye maulizo ya hafla",
-    "Event enquiry":"Maulizo ya hafla",
-    "BM Group brings together businesses across distribution, rentals, events, marketing, cleaning and facility services.":"BM Group inajumuisha biashara za usambazaji, ukodishaji, hafla, masoko, usafi na huduma za majengo.",
-    "Our portfolio":"Kwingineko yetu",
-    "Jumping Castles Instagram":"Instagram ya Jumping Castles"
-
-  };
-  const originalTexts = new WeakMap();
-  function applyLanguage(lang){
-    document.documentElement.lang = lang === 'sw' ? 'sw' : 'en';
-    document.body.dataset.language = lang;
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    let node;
-    while((node = walker.nextNode())){
-      if(!originalTexts.has(node)) originalTexts.set(node,node.nodeValue);
-      const original = originalTexts.get(node).trim();
-      const translated = lang === 'sw' ? translations[original] : original;
-      if(translated) node.nodeValue = node.nodeValue.replace(original,translated);
-    }
-    const placeholders = {'Search services…':'Tafuta huduma…','e.g. Alex':'mf. Asha','Area or venue':'Eneo au ukumbi','Theme, timing or anything else we should know':'Mandhari, muda au maelezo mengine'};
-    document.querySelectorAll('input,textarea').forEach(el => {
-      if(!el.dataset.originalPlaceholder) el.dataset.originalPlaceholder = el.placeholder;
-      el.placeholder = lang === 'sw' ? (placeholders[el.dataset.originalPlaceholder] || el.dataset.originalPlaceholder) : el.dataset.originalPlaceholder;
-    });
-    if(languageButton) languageButton.textContent = lang === 'sw' ? 'EN' : 'SW';
-    localStorage.setItem('bm-language',lang);
-    refreshLanguageStrings(lang);
-  }
-  function refreshLanguageStrings(lang){
-    document.querySelectorAll('.add-btn').forEach(btn => btn.textContent = btn.getAttribute('aria-pressed') === 'true' ? (lang === 'sw' ? 'Imeongezwa ✓' : 'Added ✓') : (lang === 'sw' ? 'Ongeza kwenye ombi +' : 'Add to quote +'));
-    const count = document.querySelector('#service-count');
-    if(count){const visible=document.querySelectorAll('.service-card:not([hidden])').length;count.textContent=lang==='sw'?'Inaonyesha huduma '+visible+' kati ya '+document.querySelectorAll('.service-card').length:'Showing '+visible+' of '+document.querySelectorAll('.service-card').length+' services';}
-  }
-  const savedTheme = localStorage.getItem('bm-theme') || 'light';
-  document.documentElement.dataset.theme = savedTheme;
-  if(themeButton){themeButton.textContent=savedTheme==='dark'?'☀':'☾';themeButton.addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;localStorage.setItem('bm-theme',next);themeButton.textContent=next==='dark'?'☀':'☾';themeButton.setAttribute('aria-label',next==='dark'?'Switch to light theme':'Switch to dark theme');});}
-  if(languageButton){languageButton.addEventListener('click',()=>applyLanguage(document.body.dataset.language==='sw'?'en':'sw'));applyLanguage(localStorage.getItem('bm-language')||'en');}
   const menuButton = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.primary-nav');
-  if(menuButton && nav){
-    menuButton.addEventListener('click', function(){
+  const businessButtons = Array.from(document.querySelectorAll('[data-business-filter]'));
+  const categoryButtons = Array.from(document.querySelectorAll('[data-category-filter]'));
+  const cards = Array.from(document.querySelectorAll('.service-card'));
+  const search = document.querySelector('#service-search');
+  const count = document.querySelector('#service-count');
+  const emptyState = document.querySelector('#empty-state');
+  const businessSummary = document.querySelector('#business-summary');
+  const businessInquiry = document.querySelector('#business-inquiry');
+  const selectedText = document.querySelector('#selected-items');
+  const quoteBusinessLabel = document.querySelector('#quote-business-label');
+  const fab = document.querySelector('.quote-fab');
+  const fabCount = document.querySelector('#quote-count');
+  const quoteForm = document.querySelector('#quote-form');
+  const status = document.querySelector('#form-status');
+  const catalogStatus = document.querySelector('#catalog-status');
+
+  const translations = {
+    'Skip to content': 'Ruka hadi kwenye maudhui',
+    'Business areas': 'Maeneo ya biashara',
+    'Services & products': 'Huduma na bidhaa',
+    'About BM Group': 'Kuhusu BM Group',
+    'Request a quote': 'Omba bei',
+    'Established 2013': 'Ilianzishwa 2013',
+    'One group.': 'Kundi moja.',
+    'Many businesses.': 'Biashara nyingi.',
+    'One place to connect.': 'Sehemu moja ya kuwasiliana.',
+    'Explore the portfolio': 'Gundua kwingineko',
+    'Browse services & products': 'Tazama huduma na bidhaa',
+    'Part of our portfolio': 'Sehemu ya kwingineko yetu',
+    'A diversified group': 'Kundi lenye shughuli mbalimbali',
+    'Many businesses': 'Biashara nyingi',
+    'One BM Group': 'BM Group moja',
+    'A diversified BM Group portfolio': 'Kwingineko mbalimbali ya BM Group',
+    'Explore the BM Group portfolio': 'Gundua kwingineko ya BM Group',
+    'Rentals & events': 'Ukodishaji na hafla',
+    'Cleaning & facilities': 'Usafi na huduma za majengo',
+    'Marketing & more': 'Masoko na shughuli nyingine',
+    'Our business areas': 'Maeneo yetu ya biashara',
+    'Different capabilities.': 'Uwezo tofauti.',
+    'One growing group.': 'Kundi moja linalokua.',
+    'BM Group brings together distinct businesses. Explore the services currently outlined for each business, then send an inquiry or quotation request to the relevant team.': 'BM Group inajumuisha biashara tofauti. Angalia huduma zilizoainishwa kwa kila biashara, kisha tuma swali au ombi la bei kwa timu husika.',
+    'Events & entertainment': 'Hafla na burudani',
+    'Experiences and equipment for memorable occasions.': 'Burudani na vifaa kwa matukio ya kukumbukwa.',
+    "Jumping Castles brings together inflatables, children's activities, character entertainment, live food stations and selected event equipment.": 'Jumping Castles inajumuisha vifaa vya kuruka, shughuli za watoto, burudani za wahusika, vituo vya vyakula na vifaa maalum vya hafla.',
+    'Explore event services': 'Tazama huduma za hafla',
+    'Rental solutions': 'Suluhisho za ukodishaji',
+    'Tents, seating and event essentials.': 'Mahema, viti na mahitaji muhimu ya hafla.',
+    'Cleaning & facility management': 'Usafi na usimamizi wa majengo',
+    'Professional hygiene and facility support.': 'Huduma za kitaalamu za usafi na usimamizi wa majengo.',
+    'BM Group service directory': 'Orodha ya huduma za BM Group',
+    'Find the service you need.': 'Pata huduma unayohitaji.',
+    'Choose a business to explore its current services. Add the services you need to a request, or make a general inquiry about that business.': 'Chagua biashara ili kuona huduma zake zilizopo. Ongeza huduma unazohitaji kwenye ombi, au tuma swali la jumla kuhusu biashara hiyo.',
+    'All businesses': 'Biashara zote',
+    'Choose a BM Group business.': 'Chagua biashara ya BM Group.',
+    'Its available services will appear here. Businesses with details still to come can receive a general inquiry.': 'Huduma zilizopo zitaonekana hapa. Unaweza pia kutuma swali la jumla kuhusu biashara ambayo maelezo yake bado hayajakamilika.',
+    'Ask about this business': 'Uliza kuhusu biashara hii',
+    'All categories': 'Makundi yote',
+    'Search products and services': 'Tafuta bidhaa na huduma',
+    'Search products and services…': 'Tafuta bidhaa na huduma…',
+    'Showing services': 'Inaonyesha huduma',
+    'Price on request': 'Bei kwa maombi',
+    'Add to request +': 'Ongeza kwenye ombi +',
+    'Added ✓': 'Imeongezwa ✓',
+    'Photos are illustrative. Services, equipment and availability should be confirmed with the selected business.': 'Picha ni za mfano. Huduma, vifaa na upatikanaji uthibitishwe na biashara husika.',
+    'No listed services match your selection. Try another business or search term.': 'Hakuna huduma zilizoorodheshwa zinazolingana na chaguo lako. Jaribu biashara au neno jingine.',
+    'The parent company': 'Kampuni mama',
+    'BM Group of Companies': 'BM Group of Companies',
+    "Founded in 2013 as a distribution company, BM Group has diversified into a portfolio of business brands and registered companies. The portfolio currently includes rental divisions, event and entertainment services, cleaning, hygiene and facility management, and other business interests. BM Group holds majority shareholdings in the registered companies identified in the supplied company information.": 'BM Group ilianzishwa mwaka 2013 kama kampuni ya usambazaji na imepanuka kuwa kwingineko ya chapa za biashara na kampuni zilizosajiliwa. Kwingineko inajumuisha vitengo vya ukodishaji, huduma za hafla na burudani, usafi, afya ya mazingira, usimamizi wa majengo na shughuli nyingine za biashara. BM Group inamiliki hisa nyingi katika kampuni zilizosajiliwa zilizoainishwa kwenye taarifa zilizotolewa.',
+    'Select any business below to view the services currently listed. Additional service details can be added as the group provides them.': 'Chagua biashara yoyote hapa chini kuona huduma zilizoorodheshwa. Maelezo mengine yataongezwa kadiri BM Group itakavyoyatoa.',
+    'Parent company · Established 2013': 'Kampuni mama · Ilianzishwa 2013',
+    'BM Group brand / division': 'Chapa / kitengo cha BM Group',
+    'Registered company': 'Kampuni iliyosajiliwa',
+    'Existing portfolio listing': 'Orodha ya biashara iliyopo',
+    'BM Group enquiries': 'Maulizo ya BM Group',
+    'Tell us what you need.': 'Tuambie unachohitaji.',
+    'Select a business and its services above, share your requirements, and send a focused inquiry to the relevant business contact. Requests are prepared in WhatsApp for you to review and send.': 'Chagua biashara na huduma zake hapo juu, toa mahitaji yako, kisha tuma maulizo kwa mawasiliano ya biashara husika. Ombi litaandaliwa WhatsApp ili ulipitie na kulituma.',
+    'No business selected yet. Start by choosing a business or service.': 'Bado hujachagua biashara. Anza kwa kuchagua biashara au huduma.',
+    'Your selection:': 'Umechagua:',
+    'No services selected yet. Choose a business and add the services you need, or make a general business inquiry.': 'Bado hujachagua huduma. Chagua biashara na uongeze huduma unazohitaji, au tuma swali la jumla.',
+    'Your name *': 'Jina lako *',
+    'Your phone number *': 'Nambari yako ya simu *',
+    'Email address': 'Barua pepe',
+    'Date required (optional)': 'Tarehe inayohitajika (hiari)',
+    'Quantity, size or frequency': 'Idadi, ukubwa au marudio',
+    'Location *': 'Mahali *',
+    'Describe what you need (optional)': 'Eleza unachohitaji (hiari)',
+    'Send quotation request on WhatsApp': 'Tuma ombi la bei WhatsApp',
+    'Your request': 'Ombi lako',
+    'BM Group brings together businesses across rentals, events, cleaning, hygiene, facility management and other areas. Explore each business and direct your inquiry to the relevant service team.': 'BM Group inajumuisha biashara za ukodishaji, hafla, usafi, afya ya mazingira, usimamizi wa majengo na maeneo mengine. Chunguza kila biashara na elekeza swali lako kwa timu husika.',
+    'One group · Multiple businesses · Tanzania': 'Kundi moja · Biashara nyingi · Tanzania',
+    'Business:': 'Biashara:',
+    'Selected services:': 'Huduma zilizochaguliwa:',
+    'General inquiry': 'Swali la jumla',
+    'Customer details': 'Taarifa za mteja',
+    'Name:': 'Jina:',
+    'Phone:': 'Simu:',
+    'Email:': 'Barua pepe:',
+    'Date required:': 'Tarehe inayohitajika:',
+    'Quantity / size / frequency:': 'Idadi / ukubwa / marudio:',
+    'Location:': 'Mahali:',
+    'Additional details:': 'Maelezo ya ziada:',
+    'Please advise on availability, pricing and next steps. Thank you!': 'Tafadhali tujulishe upatikanaji, bei na hatua zinazofuata. Asante!',
+    'A quotation request can include services from one business at a time. Remove the current selections before choosing another business.': 'Ombi moja la bei linaweza kujumuisha huduma za biashara moja kwa wakati. Ondoa huduma ulizochagua kabla ya kuchagua biashara nyingine.',
+    'Choose a specific business before making a general inquiry.': 'Chagua biashara maalum kabla ya kutuma swali la jumla.',
+    'Select at least one service or choose a business for a general inquiry.': 'Chagua angalau huduma moja au chagua biashara kwa swali la jumla.',
+    'WhatsApp opened with your request. Review the message and tap Send to complete your inquiry.': 'WhatsApp imefunguliwa na ombi lako. Pitia ujumbe na ubonyeze Tuma ili kukamilisha maulizo yako.',
+    'Your request was copied. Open WhatsApp for the selected business and paste the message.': 'Ombi lako limenakiliwa. Fungua WhatsApp ya biashara husika na ubandike ujumbe.',
+    'The WhatsApp contact is not configured. Your request could not be opened automatically.': 'Mawasiliano ya WhatsApp hayajawekwa. Ombi lako halikuweza kufunguliwa moja kwa moja.',
+    'Detailed service listings for this business will be added as information is provided. You can still send a general inquiry.': 'Orodha ya kina ya huduma za biashara hii itaongezwa maelezo yatakapopatikana. Bado unaweza kutuma swali la jumla.',
+    'No services match your search. Try another term or choose another business.': 'Hakuna huduma zinazolingana na utafutaji wako. Jaribu neno jingine au chagua biashara nyingine.',
+    'WhatsApp contact:': 'Mawasiliano ya WhatsApp:',
+    'Website:': 'Tovuti:',
+    'General BM Group contact': 'Mawasiliano ya jumla ya BM Group'
+  };
+
+  const originalTexts = new WeakMap();
+  const selected = new Map();
+  let language = 'en';
+  let activeBusiness = 'all';
+  let activeCategory = 'All';
+  let quoteBusinessId = null;
+  let generalInquiryBusinessId = null;
+
+  function escapeHtml(value) {
+    return String(value || '').replace(/[&<>"']/g, function (character) {
+      return {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[character];
+    });
+  }
+
+  function setStatusMessage(message) {
+    if (status) status.textContent = message;
+    if (catalogStatus) catalogStatus.textContent = message;
+  }
+
+  function getBusinessButton(id) {
+    return businessButtons.find(function (button) {
+      return button.dataset.businessFilter === id;
+    }) || null;
+  }
+
+  function getBusinessName(id) {
+    const button = getBusinessButton(id);
+    return button ? button.dataset.businessName : '';
+  }
+
+  function currentQuoteBusinessId() {
+    if (selected.size) return quoteBusinessId;
+    return generalInquiryBusinessId;
+  }
+
+  function updateBusinessSummary() {
+    if (!businessSummary) return;
+
+    const button = getBusinessButton(activeBusiness);
+    if (!button || activeBusiness === 'all') {
+      businessSummary.innerHTML = '<strong>' +
+        escapeHtml(language === 'sw' ? 'Chagua biashara ya BM Group.' : 'Choose a BM Group business.') +
+        '</strong> ' +
+        escapeHtml(language === 'sw'
+          ? 'Huduma zilizopo zitaonekana hapa. Unaweza pia kutuma swali la jumla kuhusu biashara ambayo maelezo yake bado hayajakamilika.'
+          : 'Its available services will appear here. Businesses with details still to come can receive a general inquiry.');
+      if (businessInquiry) businessInquiry.hidden = true;
+      return;
+    }
+
+    const name = button.dataset.businessName || '';
+    const summary = language === 'sw'
+      ? (button.dataset.businessSummarySw || button.dataset.businessSummary || '')
+      : (button.dataset.businessSummary || '');
+    const type = language === 'sw'
+      ? (button.dataset.businessTypeSw || button.dataset.businessType || '')
+      : (button.dataset.businessType || '');
+    const hasServices = button.dataset.businessHasServices === 'true';
+    const email = button.dataset.businessEmail || '';
+    const website = button.dataset.businessWebsite || '';
+    const instagram = button.dataset.businessInstagram || '';
+    const whatsapp = (button.dataset.businessWhatsapp || '').replace(/\D/g, '');
+
+    let html = '<strong>' + escapeHtml(name) + '</strong>';
+    if (type) html += ' · ' + escapeHtml(type);
+    if (summary) html += '<br>' + escapeHtml(summary);
+    if (!hasServices) {
+      html += '<br><span>' + escapeHtml(language === 'sw'
+        ? 'Orodha ya kina ya huduma itaongezwa maelezo yatakapopatikana. Unaweza kutuma swali la jumla kwa sasa.'
+        : 'Detailed service listings will be added as information is provided. You can send a general inquiry in the meantime.') + '</span>';
+    }
+    if (whatsapp) {
+      html += '<br>' + escapeHtml(language === 'sw' ? 'Mawasiliano ya WhatsApp:' : 'WhatsApp contact:') +
+        ' <a href="https://wa.me/' + escapeHtml(whatsapp) + '" target="_blank" rel="noopener">+' + escapeHtml(whatsapp) + '</a>';
+    } else {
+      html += '<br>' + escapeHtml(language === 'sw' ? 'Mawasiliano ya jumla ya BM Group' : 'General BM Group contact');
+    }
+    if (email) {
+      html += '<br>' + escapeHtml(language === 'sw' ? 'Barua pepe:' : 'Email:') +
+        ' <a href="mailto:' + escapeHtml(email) + '">' + escapeHtml(email) + '</a>';
+    }
+    if (website) {
+      html += '<br>' + escapeHtml(language === 'sw' ? 'Tovuti:' : 'Website:') +
+        ' <a href="' + escapeHtml(website) + '" target="_blank" rel="noopener">' + escapeHtml(website.replace(/^https?:\/\//, '')) + '</a>';
+    }
+    if (instagram) {
+      html += '<br><a href="https://instagram.com/' + escapeHtml(instagram.replace(/^@/, '')) + '" target="_blank" rel="noopener">@' + escapeHtml(instagram.replace(/^@/, '')) + '</a>';
+    }
+    businessSummary.innerHTML = html;
+
+    if (businessInquiry) {
+      businessInquiry.hidden = false;
+      businessInquiry.textContent = language === 'sw'
+        ? 'Uliza kuhusu ' + name
+        : 'Ask about ' + name;
+    }
+  }
+
+  function updateQuoteBusinessLabel() {
+    if (!quoteBusinessLabel) return;
+    const id = currentQuoteBusinessId();
+    if (!id) {
+      quoteBusinessLabel.textContent = language === 'sw'
+        ? 'Bado hujachagua biashara. Anza kwa kuchagua biashara au huduma.'
+        : 'No business selected yet. Start by choosing a business or service.';
+      return;
+    }
+    quoteBusinessLabel.textContent = (language === 'sw' ? 'Ombi kwa: ' : 'Request for: ') + getBusinessName(id);
+  }
+
+  function renderSelection() {
+    if (selectedText) {
+      const entries = Array.from(selected.entries());
+      if (entries.length) {
+        const businessName = getBusinessName(quoteBusinessId);
+        const chips = entries.map(function (entry) {
+          const id = entry[0];
+          const item = entry[1];
+          const name = language === 'sw' ? (item.nameSw || item.nameEn) : item.nameEn;
+          return '<span class="selected-chip">' + escapeHtml(name) +
+            '<button class="remove-selected" type="button" data-remove="' + escapeHtml(id) +
+            '" aria-label="' + escapeHtml(language === 'sw' ? 'Ondoa ' + name : 'Remove ' + name) + '">×</button></span>';
+        }).join('');
+        selectedText.innerHTML = '<strong>' + escapeHtml(language === 'sw' ? 'Umechagua:' : 'Your selection:') +
+          '</strong> ' + escapeHtml(businessName) +
+          '<div class="selected-chips">' + chips + '</div>';
+        selectedText.querySelectorAll('[data-remove]').forEach(function (button) {
+          button.addEventListener('click', function () {
+            const id = button.dataset.remove;
+            selected.delete(id);
+            setCardButton(id, false);
+            if (!selected.size) {
+              quoteBusinessId = null;
+              generalInquiryBusinessId = null;
+            }
+            renderSelection();
+          });
+        });
+      } else if (generalInquiryBusinessId) {
+        const name = getBusinessName(generalInquiryBusinessId);
+        selectedText.innerHTML = '<strong>' +
+          escapeHtml(language === 'sw' ? 'Swali la jumla:' : 'General inquiry:') +
+          '</strong> ' + escapeHtml(name);
+      } else {
+        selectedText.innerHTML = '<strong>' +
+          escapeHtml(language === 'sw' ? 'Umechagua:' : 'Your selection:') +
+          '</strong> ' + escapeHtml(language === 'sw'
+            ? 'Bado hujachagua huduma. Chagua biashara na uongeze huduma unazohitaji, au tuma swali la jumla.'
+            : 'No services selected yet. Choose a business and add the services you need, or make a general business inquiry.');
+      }
+    }
+
+    if (fabCount) fabCount.textContent = selected.size;
+    if (fab) fab.classList.toggle('visible', selected.size > 0 || !!generalInquiryBusinessId);
+    updateQuoteBusinessLabel();
+
+    document.querySelectorAll('.add-btn').forEach(function (button) {
+      setCardButton(button.dataset.id, selected.has(button.dataset.id));
+    });
+  }
+
+  function setCardButton(id, isSelected) {
+    const button = document.querySelector('.add-btn[data-id="' + CSS.escape(id) + '"]');
+    if (!button) return;
+    button.textContent = isSelected
+      ? (language === 'sw' ? 'Imeongezwa ✓' : 'Added ✓')
+      : (language === 'sw' ? 'Ongeza kwenye ombi +' : 'Add to request +');
+    button.setAttribute('aria-pressed', String(isSelected));
+  }
+
+  function updateCount(visible) {
+    if (!count) return;
+    const total = cards.length;
+    count.textContent = language === 'sw'
+      ? 'Inaonyesha huduma ' + visible + ' kati ya ' + total
+      : 'Showing ' + visible + ' of ' + total + ' services';
+  }
+
+  function filterCards() {
+    const term = (search && search.value || '').trim().toLowerCase();
+    let visible = 0;
+
+    cards.forEach(function (card) {
+      const matchesBusiness = activeBusiness === 'all' || card.dataset.business === activeBusiness;
+      const matchesCategory = activeCategory === 'All' || card.dataset.category === activeCategory;
+      const matchesSearch = !term || (card.dataset.search || '').toLowerCase().includes(term);
+      const show = matchesBusiness && matchesCategory && matchesSearch;
+      card.hidden = !show;
+      if (show) visible += 1;
+    });
+
+    if (emptyState) {
+      emptyState.hidden = visible !== 0;
+      if (visible === 0) {
+        const activeButton = getBusinessButton(activeBusiness);
+        if (activeBusiness !== 'all' && activeButton && activeButton.dataset.businessHasServices !== 'true') {
+          emptyState.textContent = language === 'sw'
+            ? 'Orodha ya kina ya huduma za biashara hii itaongezwa maelezo yatakapopatikana. Bado unaweza kutuma swali la jumla.'
+            : 'Detailed service listings for this business will be added as information is provided. You can still send a general inquiry.';
+        } else {
+          emptyState.textContent = language === 'sw'
+            ? 'Hakuna huduma zinazolingana na utafutaji wako. Jaribu neno jingine au chagua biashara nyingine.'
+            : 'No services match your search. Try another term or choose another business.';
+        }
+      }
+    }
+    updateCount(visible);
+  }
+
+  function setActiveBusiness(id) {
+    activeBusiness = id || 'all';
+    businessButtons.forEach(function (button) {
+      button.setAttribute('aria-pressed', String(button.dataset.businessFilter === activeBusiness));
+    });
+    activeCategory = 'All';
+    categoryButtons.forEach(function (button) {
+      button.setAttribute('aria-pressed', String(button.dataset.categoryFilter === 'All'));
+    });
+    updateBusinessSummary();
+    filterCards();
+  }
+
+  function setLanguage(lang) {
+    language = lang === 'sw' ? 'sw' : 'en';
+    document.documentElement.lang = language;
+    document.body.dataset.language = language;
+
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      if (!originalTexts.has(node)) originalTexts.set(node, node.nodeValue);
+      const originalValue = originalTexts.get(node);
+      const trimmed = originalValue.trim();
+      const translated = language === 'sw' ? translations[trimmed] : null;
+      if (translated) {
+        node.nodeValue = originalValue.replace(trimmed, translated);
+      } else if (language === 'en') {
+        node.nodeValue = originalValue;
+      }
+    }
+
+    const placeholders = {
+      'e.g. Alex': 'mf. Asha',
+      'e.g. 07xx xxx xxx': 'mf. 07xx xxx xxx',
+      'name@example.com': 'jina@mfano.com',
+      'e.g. 100 chairs, 3 offices, weekly': 'mf. viti 100, ofisi 3, kila wiki',
+      'Area, town or venue': 'Eneo, mji au ukumbi',
+      'Share the requirements, preferred timing or any other details': 'Eleza mahitaji, muda unaopendelea au maelezo mengine'
+    };
+    document.querySelectorAll('input, textarea').forEach(function (element) {
+      if (!element.dataset.originalPlaceholder) element.dataset.originalPlaceholder = element.placeholder;
+      element.placeholder = language === 'sw'
+        ? (placeholders[element.dataset.originalPlaceholder] || element.dataset.originalPlaceholder)
+        : element.dataset.originalPlaceholder;
+    });
+
+    categoryButtons.forEach(function (button) {
+      const label = language === 'sw' ? button.dataset.labelSw : button.dataset.labelEn;
+      if (label) button.textContent = label;
+    });
+    const siteDescription = document.querySelector('[data-site-description-en]');
+    if (siteDescription) siteDescription.textContent = language === 'sw'
+      ? (siteDescription.dataset.siteDescriptionSw || siteDescription.dataset.siteDescriptionEn)
+      : siteDescription.dataset.siteDescriptionEn;
+
+    document.querySelectorAll('.service-card').forEach(function (card) {
+      const heading = card.querySelector('[data-service-name-en]');
+      const description = card.querySelector('[data-service-description-en]');
+      if (heading) heading.textContent = language === 'sw'
+        ? (heading.dataset.serviceNameSw || heading.dataset.serviceNameEn)
+        : heading.dataset.serviceNameEn;
+      if (description) description.textContent = language === 'sw'
+        ? (description.dataset.serviceDescriptionSw || description.dataset.serviceDescriptionEn)
+        : description.dataset.serviceDescriptionEn;
+    });
+
+    if (languageButton) languageButton.textContent = language === 'sw' ? 'EN' : 'SW';
+    updateBusinessSummary();
+    renderSelection();
+    filterCards();
+    if (search) search.setAttribute('aria-label', language === 'sw' ? 'Tafuta bidhaa na huduma' : 'Search products and services');
+    try {
+      localStorage.setItem('bm-language', language);
+    } catch (error) {
+      /* Language still works for the current page when storage is unavailable. */
+    }
+  }
+
+  const savedTheme = (function () {
+    try { return localStorage.getItem('bm-theme') || 'light'; }
+    catch (error) { return 'light'; }
+  }());
+  document.documentElement.dataset.theme = savedTheme;
+  if (themeButton) {
+    themeButton.textContent = savedTheme === 'dark' ? '☀' : '☾';
+    themeButton.setAttribute('aria-label', savedTheme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    themeButton.addEventListener('click', function () {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('bm-theme', next); } catch (error) { /* Ignore unavailable storage. */ }
+      themeButton.textContent = next === 'dark' ? '☀' : '☾';
+      themeButton.setAttribute('aria-label', next === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    });
+  }
+
+  if (menuButton && nav) {
+    menuButton.addEventListener('click', function () {
       const open = nav.classList.toggle('open');
       menuButton.setAttribute('aria-expanded', String(open));
       menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
       document.body.classList.toggle('menu-open', open);
     });
-    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-      nav.classList.remove('open');
-      menuButton.setAttribute('aria-expanded','false');
-      menuButton.setAttribute('aria-label','Open navigation');
-      document.body.classList.remove('menu-open');
-    }));
-  }
-
-  const cards = Array.from(document.querySelectorAll('.service-card'));
-  const filters = Array.from(document.querySelectorAll('.filter-btn'));
-  const search = document.querySelector('#service-search');
-  const count = document.querySelector('#service-count');
-  let activeFilter = 'All';
-
-  function filterCards(){
-    const term = (search && search.value || '').trim().toLowerCase();
-    let visible = 0;
-    cards.forEach(card => {
-      const category = card.dataset.category;
-      const text = (card.dataset.search || '').toLowerCase();
-      const show = (activeFilter === 'All' || category === activeFilter) && (!term || text.includes(term));
-      card.hidden = !show;
-      if(show) visible++;
+    nav.querySelectorAll('a').forEach(function (anchor) {
+      anchor.addEventListener('click', function () {
+        nav.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.setAttribute('aria-label', 'Open navigation');
+        document.body.classList.remove('menu-open');
+      });
     });
-    const empty = document.querySelector('.empty-state');
-    if(empty) empty.hidden = visible !== 0;
-    if(count) count.textContent = 'Showing ' + visible + ' of ' + cards.length + ' services';
   }
 
-  filters.forEach(btn => btn.addEventListener('click', () => {
-    activeFilter = btn.dataset.filter;
-    filters.forEach(item => item.setAttribute('aria-pressed', String(item === btn)));
-    filterCards();
-  }));
-  if(search) search.addEventListener('input', filterCards);
+  businessButtons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      setActiveBusiness(button.dataset.businessFilter);
+    });
+  });
 
-  const selected = new Map();
-  const selectedText = document.querySelector('#selected-items');
-  const fab = document.querySelector('.quote-fab');
-  const fabCount = document.querySelector('#quote-count');
+  categoryButtons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      activeCategory = button.dataset.categoryFilter;
+      categoryButtons.forEach(function (item) {
+        item.setAttribute('aria-pressed', String(item === button));
+      });
+      filterCards();
+    });
+  });
 
-  function escapeHtml(value){
-    return String(value).replace(/[&<>"']/g, char => ({
-      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-    }[char]));
-  }
+  if (search) search.addEventListener('input', filterCards);
 
-  function setCardButton(id, isSelected){
-    const button = Array.from(document.querySelectorAll('.add-btn')).find(item => item.dataset.id === id);
-    if(!button) return;
-    button.textContent = isSelected ? 'Added ✓' : 'Add to quote +';
-    button.setAttribute('aria-pressed', String(isSelected));
-  }
+  document.querySelectorAll('[data-select-business]').forEach(function (element) {
+    element.addEventListener('click', function () {
+      setActiveBusiness(element.dataset.selectBusiness);
+    });
+  });
 
-  function renderSelection(){
-    const entries = Array.from(selected.entries());
-    if(selectedText){
-      if(entries.length){
-        const chips = entries.map(([id,name]) =>
-          '<span class="selected-chip">' + escapeHtml(name) +
-          '<button class="remove-selected" type="button" data-remove="' + escapeHtml(id) +
-          '" aria-label="Remove ' + escapeHtml(name) + '">×</button></span>'
-        ).join('');
-        selectedText.innerHTML = '<strong>Your selection:</strong><div class="selected-chips">' + chips + '</div>';
-        selectedText.querySelectorAll('[data-remove]').forEach(button => button.addEventListener('click', () => {
-          const id = button.dataset.remove;
-          selected.delete(id);
-          setCardButton(id, false);
-          renderSelection();
-        }));
-      } else {
-        selectedText.innerHTML = '<strong>Your selection:</strong> No services selected yet. Add services above to build your request.';
+  if (businessInquiry) {
+    businessInquiry.addEventListener('click', function (event) {
+      if (activeBusiness === 'all') {
+        event.preventDefault();
+        setStatusMessage(language === 'sw'
+          ? 'Chagua biashara maalum kabla ya kutuma swali la jumla.'
+          : 'Choose a specific business before making a general inquiry.');
+        return;
       }
-    }
-    if(fabCount) fabCount.textContent = entries.length;
-    if(fab) fab.classList.toggle('visible', entries.length > 0);
+      if (selected.size && quoteBusinessId !== activeBusiness) {
+        event.preventDefault();
+        setStatusMessage(language === 'sw'
+          ? 'Ondoa huduma ulizochagua za biashara nyingine kabla ya kuendelea.'
+          : 'Remove the selected services from the other business before continuing.');
+        return;
+      }
+      generalInquiryBusinessId = activeBusiness;
+      if (!selected.size) quoteBusinessId = null;
+      renderSelection();
+    });
   }
 
-  document.querySelectorAll('.add-btn').forEach(button => {
-    button.addEventListener('click', () => {
+  document.querySelectorAll('.add-btn').forEach(function (button) {
+    button.addEventListener('click', function () {
       const id = button.dataset.id;
-      const name = button.dataset.name;
-      if(selected.has(id)) selected.delete(id);
-      else selected.set(id,name);
-      setCardButton(id, selected.has(id));
+      const businessId = button.dataset.business;
+
+      if (selected.size && quoteBusinessId && quoteBusinessId !== businessId) {
+        setStatusMessage(language === 'sw'
+          ? 'Ombi moja la bei linaweza kujumuisha huduma za biashara moja kwa wakati. Ondoa huduma ulizochagua kabla ya kuchagua biashara nyingine.'
+          : 'A quotation request can include services from one business at a time. Remove the current selections before choosing another business.');
+        return;
+      }
+
+      if (!selected.size && generalInquiryBusinessId && generalInquiryBusinessId !== businessId) {
+        generalInquiryBusinessId = null;
+      }
+
+      if (selected.has(id)) {
+        selected.delete(id);
+        if (!selected.size) {
+          quoteBusinessId = null;
+          generalInquiryBusinessId = null;
+        }
+      } else {
+        quoteBusinessId = businessId;
+        generalInquiryBusinessId = null;
+        selected.set(id, {
+          businessId: businessId,
+          businessName: button.dataset.businessName,
+          nameEn: button.dataset.nameEn,
+          nameSw: button.dataset.nameSw
+        });
+      }
+
+      setStatusMessage('');
       renderSelection();
     });
   });
 
-  if(fab) fab.addEventListener('click', () => {
-    const quote = document.querySelector('#quote');
-    if(quote) quote.scrollIntoView({behavior:'smooth'});
-  });
+  if (fab) {
+    fab.addEventListener('click', function () {
+      const quote = document.querySelector('#quote');
+      if (quote) quote.scrollIntoView({ behavior: 'smooth' });
+    });
+  }
 
-  const dateInput = document.querySelector('#event-date');
-  if(dateInput){
+  const dateInput = document.querySelector('#request-date');
+  if (dateInput) {
     const today = new Date();
-    const local = new Date(today.getTime() - today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+    const local = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
     dateInput.min = local;
   }
 
-  function buildQuoteMessage(){
-    const names = Array.from(selected.values());
-    const name = document.querySelector('#customer-name').value.trim();
-    const date = document.querySelector('#event-date').value;
-    const location = document.querySelector('#event-location').value.trim();
-    const guests = document.querySelector('#guest-count').value;
-    const notes = document.querySelector('#event-notes');
-    const extra = notes ? notes.value.trim() : '';
-    const formattedDate = date ? new Date(date + 'T12:00:00').toLocaleDateString(undefined, {
-      day:'numeric', month:'long', year:'numeric'
-    }) : 'Not specified';
+  function buildQuoteMessage(businessName) {
+    const name = (document.querySelector('#customer-name') || {}).value || '';
+    const phone = (document.querySelector('#customer-phone') || {}).value || '';
+    const email = (document.querySelector('#customer-email') || {}).value || '';
+    const date = (document.querySelector('#request-date') || {}).value || '';
+    const quantity = (document.querySelector('#request-quantity') || {}).value || '';
+    const location = (document.querySelector('#request-location') || {}).value || '';
+    const notes = (document.querySelector('#request-notes') || {}).value || '';
+    const services = Array.from(selected.values()).map(function (item) {
+      return language === 'sw' ? (item.nameSw || item.nameEn) : item.nameEn;
+    });
+    const formattedDate = date
+      ? new Date(date + 'T12:00:00').toLocaleDateString(language === 'sw' ? 'sw-TZ' : 'en-TZ', {
+          day: 'numeric', month: 'long', year: 'numeric'
+        })
+      : (language === 'sw' ? 'Haijabainishwa' : 'Not specified');
+
+    if (language === 'sw') {
+      return [
+        'Habari ' + businessName + '! Naomba bei kupitia BM Group.',
+        '',
+        'Biashara: ' + businessName,
+        'Huduma zilizoombwa:',
+        ...(services.length ? services.map(function (item) { return '• ' + item; }) : ['• Swali la jumla kuhusu biashara hii']),
+        '',
+        'Taarifa za mteja',
+        'Jina: ' + name,
+        'Simu: ' + phone,
+        'Barua pepe: ' + (email || 'Haijatolewa'),
+        'Tarehe inayohitajika: ' + formattedDate,
+        'Idadi / ukubwa / marudio: ' + (quantity || 'Haijabainishwa'),
+        'Mahali: ' + location,
+        ...(notes ? ['', 'Maelezo ya ziada:', notes] : []),
+        '',
+        'Tafadhali tujulishe upatikanaji, bei na hatua zinazofuata. Asante!'
+      ].join('\n');
+    }
 
     return [
-      'Hello Home of Jumping Castles! I would like to request a quote.',
+      'Hello ' + businessName + '! I would like to request a quotation through BM Group.',
       '',
-      '*Services requested*',
-      ...names.map(item => '• ' + item),
+      'Business: ' + businessName,
+      'Services requested:',
+      ...(services.length ? services.map(function (item) { return '• ' + item; }) : ['• General inquiry about this business']),
       '',
-      '*Event details*',
+      'Customer details',
       'Name: ' + name,
-      'Event date: ' + formattedDate,
-      'Number of kids / guests: ' + (guests || 'Not specified'),
+      'Phone: ' + phone,
+      'Email: ' + (email || 'Not provided'),
+      'Date required: ' + formattedDate,
+      'Quantity / size / frequency: ' + (quantity || 'Not specified'),
       'Location: ' + location,
-      ...(extra ? ['', '*Additional details*', extra] : []),
+      ...(notes ? ['', 'Additional details:', notes] : []),
       '',
-      'Please share availability and pricing. Thank you!'
+      'Please advise on availability, pricing and next steps. Thank you!'
     ].join('\n');
   }
 
-  const quoteForm = document.querySelector('#quote-form');
-  if(quoteForm){
-    quoteForm.addEventListener('submit', event => {
+  if (quoteForm) {
+    quoteForm.addEventListener('submit', function (event) {
       event.preventDefault();
-      const status = document.querySelector('#form-status');
-      if(!selected.size){
-        status.textContent = 'Please add at least one service from the catalogue before sending your quote request.';
+
+      const businessId = currentQuoteBusinessId();
+      if (!businessId || (!selected.size && !generalInquiryBusinessId)) {
+        if (status) status.textContent = language === 'sw'
+          ? 'Chagua angalau huduma moja au chagua biashara kwa swali la jumla.'
+          : 'Select at least one service or choose a business for a general inquiry.';
         return;
       }
 
-      const message = buildQuoteMessage();
-      const phone = (document.body.dataset.whatsapp || '').replace(/\D/g,'');
-      if(phone.length >= 8 && phone.length <= 15){
-        const whatsappUrl = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(message);
+      const businessButton = getBusinessButton(businessId);
+      const businessName = getBusinessName(businessId);
+      if (!businessButton || !businessName) {
+        if (status) status.textContent = language === 'sw'
+          ? 'Chagua biashara kabla ya kutuma ombi.'
+          : 'Choose a business before sending your request.';
+        return;
+      }
+
+      const destination = (businessButton.dataset.businessWhatsapp || document.body.dataset.whatsapp || '').replace(/\D/g, '');
+      const message = buildQuoteMessage(businessName);
+
+      if (destination.length >= 8 && destination.length <= 15) {
+        const whatsappUrl = 'https://wa.me/' + destination + '?text=' + encodeURIComponent(message);
         const chatWindow = window.open(whatsappUrl, '_blank');
-        if(chatWindow) chatWindow.opener = null;
-        else window.location.assign(whatsappUrl);
-        status.textContent = 'WhatsApp opened with your quote request. Review the message and tap Send to complete your enquiry.';
+        if (chatWindow) {
+          chatWindow.opener = null;
+          if (status) status.textContent = language === 'sw'
+            ? 'WhatsApp imefunguliwa na ombi lako. Pitia ujumbe na ubonyeze Tuma ili kukamilisha maulizo yako.'
+            : 'WhatsApp opened with your request. Review the message and tap Send to complete your inquiry.';
+        } else {
+          window.location.assign(whatsappUrl);
+        }
         return;
       }
 
-      if(navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(message).then(() => {
-          status.textContent = 'Your request was copied. To enable direct WhatsApp delivery, add BM Group’s WhatsApp number to _data/site.yml (digits only, including country code 255).';
-        }).catch(() => {
-          status.textContent = 'Direct WhatsApp is not configured yet. Add BM Group’s WhatsApp number to _data/site.yml (digits only, including country code 255).';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(message).then(function () {
+          if (status) status.textContent = language === 'sw'
+            ? 'Ombi lako limenakiliwa. Fungua WhatsApp ya biashara husika na ubandike ujumbe.'
+            : 'Your request was copied. Open WhatsApp for the selected business and paste the message.';
+        }).catch(function () {
+          if (status) status.textContent = language === 'sw'
+            ? 'Mawasiliano ya WhatsApp hayajawekwa. Ombi lako halikuweza kufunguliwa moja kwa moja.'
+            : 'The WhatsApp contact is not configured. Your request could not be opened automatically.';
         });
-      } else {
-        status.textContent = 'Direct WhatsApp is not configured yet. Add BM Group’s WhatsApp number to _data/site.yml (digits only, including country code 255).';
+      } else if (status) {
+        status.textContent = language === 'sw'
+          ? 'Mawasiliano ya WhatsApp hayajawekwa. Ombi lako halikuweza kufunguliwa moja kwa moja.'
+          : 'The WhatsApp contact is not configured. Your request could not be opened automatically.';
       }
     });
   }
 
+  const savedLanguage = (function () {
+    try { return localStorage.getItem('bm-language') || 'en'; }
+    catch (error) { return 'en'; }
+  }());
+  if (languageButton) {
+    languageButton.addEventListener('click', function () {
+      setLanguage(language === 'sw' ? 'en' : 'sw');
+    });
+  }
+  setLanguage(savedLanguage);
+
   const revealItems = document.querySelectorAll('.reveal');
-  if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-      if(entry.isIntersecting){
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      }
-    }), {threshold:.12});
-    revealItems.forEach(item => observer.observe(item));
-  } else revealItems.forEach(item => item.classList.add('is-visible'));
-})();
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealItems.forEach(function (item) { observer.observe(item); });
+  } else {
+    revealItems.forEach(function (item) { item.classList.add('is-visible'); });
+  }
+}());

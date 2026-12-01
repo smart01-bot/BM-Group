@@ -1,57 +1,189 @@
-- name: Jumping castles
+- id: mahema-tent-hire
+  business: mahema-rentals
+  name: Tent and marquee rentals
+  name_sw: Ukodishaji wa mahema
+  category: Rentals
+  category_sw: Ukodishaji
+  description: Tent and marquee hire for events, gatherings and other occasions.
+  description_sw: Ukodishaji wa mahema ya matukio, mikusanyiko na shughuli mbalimbali.
+  icon: "⛺"
+- id: jumping-castles
+  business: jumping-castles
+  name: Jumping castles
+  name_sw: Majumba ya kuruka
   category: Inflatables
-  description: Bouncy castles in several sizes and themes for birthdays, school events and celebrations.
+  category_sw: Vifaa vya kuruka
+  description: Inflatable castles for birthdays, children's parties, school events, family gatherings and celebrations.
+  description_sw: Majumba ya kuruka kwa siku za kuzaliwa, sherehe za watoto, hafla za shule, mikusanyiko ya familia na sherehe mbalimbali.
   icon: "🏰"
   image_url: "https://images.pexels.com/photos/6379672/pexels-photo-6379672.jpeg?auto=compress&dpr=1&h=750&w=1260"
   image_alt: Bright inflatable slide with colourful castle turrets
-  image_credit: Thérésa Hedges / Pexels
-  featured: true
-- name: Trampolines
+- id: trampolines
+  business: jumping-castles
+  name: Trampolines
+  name_sw: Trampolini
   category: Inflatables
-  description: Active, joyful entertainment for kids and family events.
+  category_sw: Vifaa vya kuruka
+  description: Trampoline hire for children's parties, family events and celebrations.
+  description_sw: Ukodishaji wa trampolini kwa sherehe za watoto, hafla za familia na sherehe mbalimbali.
   icon: "🤸"
   image_url: "https://images.pexels.com/photos/14899640/pexels-photo-14899640.jpeg?auto=compress&dpr=1&h=750&w=1260"
   image_alt: Children playing energetically on an outdoor trampoline
-  image_credit: David Iloba / Pexels
-- name: Go-kart moving cars
+- id: go-kart-moving-cars
+  business: jumping-castles
+  name: Go-kart moving cars
+  name_sw: Magari ya go-kart
   category: Activities
-  description: Ride-on cars that bring an extra dose of excitement to the party.
+  category_sw: Shughuli
+  description: Ride-on go-kart cars for children's events and party activities.
+  description_sw: Magari ya go-kart ya kuendeshwa kwa hafla za watoto na shughuli za sherehe.
   icon: "🏎️"
   image_url: "https://images.pexels.com/photos/7586521/pexels-photo-7586521.jpeg?auto=compress&dpr=1&h=750&w=1260"
   image_alt: Drivers racing go-karts on an outdoor track
-  image_credit: Abhishek Mehta / Pexels
-- name: Face painting
+- id: face-painting
+  business: jumping-castles
+  name: Face painting
+  name_sw: Upakaji rangi usoni
   category: Entertainment
-  description: Colourful designs and creative fun for young guests.
+  category_sw: Burudani
+  description: Face painting and colourful designs for parties and children's events.
+  description_sw: Upakaji rangi na michoro ya kuvutia kwa sherehe na hafla za watoto.
   icon: "🎨"
   image_url: "https://images.pexels.com/photos/28558735/pexels-photo-28558735/free-photo-of-face-painting-at-outdoor-family-festival.jpeg?auto=compress&dpr=1&h=750&w=1260"
   image_alt: Artist painting a child's face at an outdoor festival
-  image_credit: Prasanna clicks / Pexels
-- name: Costumed characters
+- id: costumed-characters
+  business: jumping-castles
+  name: Costumed characters
+  name_sw: Wahusika waliovalia mavazi maalum
   category: Entertainment
-  description: Character appearances including superheroes and clowns.
+  category_sw: Burudani
+  description: Costumed character appearances, including superheroes and clowns, for parties and special occasions.
+  description_sw: Wahusika waliovalia mavazi maalum, wakiwemo mashujaa na vichekesho, kwa sherehe na matukio maalum.
   icon: "🎭"
   image_url: "https://images.pexels.com/photos/28841206/pexels-photo-28841206.jpeg?auto=compress&dpr=1&h=750&w=1260"
   image_alt: Costumed character entertainers at an outdoor event
-  image_credit: Ionela Mat / Pexels
-- name: Popcorn & cotton candy
-  category: Treats
-  description: Freshly prepared party treats served at your event.
+- id: popcorn-live-kitchen
+  business: jumping-castles
+  name: Popcorn live kitchen
+  name_sw: Kituo cha popcorn
+  category: Live food stations
+  category_sw: Vituo vya vyakula
+  description: A live popcorn station for parties, school events and celebrations.
+  description_sw: Kituo cha popcorn kinachoandaa vitafunwa wakati wa sherehe, hafla za shule na matukio mbalimbali.
   icon: "🍿"
   image_url: "https://images.pexels.com/photos/7802444/pexels-photo-7802444.jpeg?auto=compress&dpr=1&h=750&w=1260"
   image_alt: Colourful party snack table with popcorn and sweet treats
-  image_credit: Kampus Production / Pexels
-- name: Ice cream
-  category: Treats
-  description: A live ice-cream treat station for your celebration.
+- id: cotton-candy-live-kitchen
+  business: jumping-castles
+  name: Cotton candy live kitchen
+  name_sw: Kituo cha peremende za pamba
+  category: Live food stations
+  category_sw: Vituo vya vyakula
+  description: A live cotton-candy station for parties and special occasions.
+  description_sw: Kituo cha peremende za pamba kwa sherehe na matukio maalum.
+  icon: "🍭"
+- id: ice-cream-live-kitchen
+  business: jumping-castles
+  name: Ice cream live kitchen
+  name_sw: Kituo cha aiskrimu
+  category: Live food stations
+  category_sw: Vituo vya vyakula
+  description: A live ice-cream station for parties and celebrations.
+  description_sw: Kituo cha aiskrimu kwa sherehe na matukio mbalimbali.
   icon: "🍦"
   image_url: "https://images.pexels.com/photos/9371719/pexels-photo-9371719.jpeg?auto=compress&dpr=1&h=750&w=1260"
   image_alt: Hands holding colourful ice cream cones
-  image_credit: Amine / Pexels
-- name: Tables, chairs & tablecloths
-  category: Event essentials
-  description: Kids' tables, seating and tablecloths to complete your setup.
+- id: tables-and-tablecloths
+  business: jumping-castles
+  name: Tables and tablecloths
+  name_sw: Meza na vitambaa vya meza
+  category: Event equipment
+  category_sw: Vifaa vya hafla
+  description: Tables and tablecloths listed in the supplied Home of Jumping Castles event catalogue.
+  description_sw: Meza na vitambaa vya meza vilivyoorodheshwa kwenye katalogi ya Home of Jumping Castles.
   icon: "🪑"
   image_url: "https://images.pexels.com/photos/265920/pexels-photo-265920.jpeg?auto=compress&dpr=1&h=750&w=1260"
   image_alt: Formal event tables arranged and decorated for guests
-  image_credit: Pixabay / Pexels
+- id: mobile-toilets
+  business: jumping-castles
+  name: Mobile toilets
+  name_sw: Vyoo vinavyohamishika
+  category: Event equipment
+  category_sw: Vifaa vya hafla
+  description: Mobile toilet hire for events and outdoor gatherings.
+  description_sw: Ukodishaji wa vyoo vinavyohamishika kwa hafla na mikusanyiko ya nje.
+  icon: "🚻"
+- id: chair-rentals
+  business: m-mobile
+  name: Chair rentals
+  name_sw: Ukodishaji wa viti
+  category: Rentals
+  category_sw: Ukodishaji
+  description: Chair rentals through M Mobile LTD.
+  description_sw: Ukodishaji wa viti kupitia M Mobile LTD.
+  icon: "🪑"
+  image_url: "https://images.pexels.com/photos/265920/pexels-photo-265920.jpeg?auto=compress&dpr=1&h=750&w=1260"
+  image_alt: Event seating arranged for guests
+- id: commercial-cleaning
+  business: gabriden-international
+  name: Commercial cleaning
+  name_sw: Usafi wa maeneo ya biashara
+  category: Cleaning and hygiene
+  category_sw: Usafi na afya ya mazingira
+  description: Cleaning services for commercial premises and workplaces.
+  description_sw: Huduma za usafi kwa majengo ya biashara na maeneo ya kazi.
+  icon: "🧹"
+- id: domestic-cleaning
+  business: gabriden-international
+  name: Domestic cleaning
+  name_sw: Usafi wa makazi
+  category: Cleaning and hygiene
+  category_sw: Usafi na afya ya mazingira
+  description: Cleaning services for homes and residential premises.
+  description_sw: Huduma za usafi kwa nyumba na maeneo ya makazi.
+  icon: "🏠"
+- id: sanitary-services
+  business: gabriden-international
+  name: Sanitary services
+  name_sw: Huduma za usafi wa vyoo
+  category: Cleaning and hygiene
+  category_sw: Usafi na afya ya mazingira
+  description: Sanitary and washroom hygiene services.
+  description_sw: Huduma za usafi wa mazingira na afya ya vyoo.
+  icon: "🧼"
+- id: pest-control
+  business: gabriden-international
+  name: Pest control
+  name_sw: Udhibiti wa wadudu
+  category: Pest control and fumigation
+  category_sw: Udhibiti wa wadudu na ufukizaji
+  description: Pest inspections, control and treatment for common pest problems.
+  description_sw: Ukaguzi, udhibiti na matibabu ya matatizo ya wadudu wa kawaida.
+  icon: "🐜"
+- id: fumigation
+  business: gabriden-international
+  name: Fumigation and residual spraying
+  name_sw: Ufukizaji na unyunyiziaji wa dawa
+  category: Pest control and fumigation
+  category_sw: Udhibiti wa wadudu na ufukizaji
+  description: Fumigation and residual-spraying services as described in the company's expression of interest.
+  description_sw: Huduma za ufukizaji na unyunyiziaji wa dawa kama zilivyoelezwa kwenye waraka wa kampuni.
+  icon: "🦟"
+- id: hygiene-supplies
+  business: gabriden-international
+  name: Cleaning and hygiene supplies
+  name_sw: Vifaa vya usafi na afya ya mazingira
+  category: Supplies
+  category_sw: Vifaa
+  description: Cleaning products and hygiene consumables, including washroom supplies.
+  description_sw: Bidhaa za usafi na vifaa vya matumizi ya afya ya mazingira, ikiwemo mahitaji ya vyoo.
+  icon: "🧴"
+- id: gardening-maintenance
+  business: gabriden-international
+  name: Gardening maintenance
+  name_sw: Utunzaji wa bustani
+  category: Facility services
+  category_sw: Huduma za majengo
+  description: Gardening maintenance is included in the company's stated expression-of-interest scope.
+  description_sw: Utunzaji wa bustani umejumuishwa kwenye wigo wa huduma uliotajwa kwenye waraka wa kampuni.
+  icon: "🌿"

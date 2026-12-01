@@ -1,0 +1,54 @@
+- id: mahema-rentals
+  name: Mahema Rentals
+  type: BM Group brand / division
+  type_sw: Chapa / kitengo cha BM Group
+  summary: "BM Group's tent-rental division, offering tent and marquee hire."
+  summary_sw: "Kitengo cha BM Group cha kukodisha mahema na mahema makubwa ya matukio."
+  whatsapp: "255653370139"
+  website: "https://www.mahemarentals.co.tz"
+  has_services: true
+- id: jumping-castles
+  name: Jumping Castles
+  display_name: Home of Jumping Castles
+  type: BM Group brand / division
+  type_sw: Chapa / kitengo cha BM Group
+  summary: "Event entertainment, children's activities, live food stations and event equipment for private, school and corporate occasions."
+  summary_sw: "Burudani za hafla, shughuli za watoto, vituo vya vyakula na vifaa vya matukio ya familia, shule na kampuni."
+  whatsapp: "255653370139"
+  website: "https://www.mahemarentals.co.tz"
+  instagram: home_of_jumping_castles
+  has_services: true
+- id: m-mobile
+  name: M Mobile LTD
+  type: BM Group brand / division
+  type_sw: Chapa / kitengo cha BM Group
+  summary: "BM Group's chair-rental division."
+  summary_sw: "Kitengo cha BM Group cha kukodisha viti."
+  whatsapp: ""
+  has_services: true
+- id: gabriden-international
+  name: Gabriden International
+  registered_name: Gabriden International Co. (T) Limited
+  type: Registered company
+  type_sw: Kampuni iliyosajiliwa
+  summary: "Cleaning, hygiene and facility-management services, including commercial and domestic cleaning, sanitary services, pest control, fumigation, hygiene supplies and gardening maintenance."
+  summary_sw: "Huduma za usafi, afya ya mazingira na usimamizi wa majengo, ikiwemo usafi wa biashara na makazi, huduma za vyoo, udhibiti wa wadudu, ufukizaji, vifaa vya usafi na utunzaji wa bustani."
+  whatsapp: "255676443197"
+  email: "Gabridentz@gmail.com"
+  has_services: true
+- id: six-stars
+  name: Six Stars Real Estate Holdings
+  type: Registered company
+  type_sw: Kampuni iliyosajiliwa
+  summary: "A real-estate holdings company in the BM Group portfolio. Detailed services and property information will be added when provided."
+  summary_sw: "Kampuni ya umiliki wa mali isiyohamishika ndani ya kwingineko ya BM Group. Maelezo ya huduma na mali yataongezwa yatakapopatikana."
+  whatsapp: ""
+  has_services: false
+- id: gi-marketing
+  name: G.I Marketing
+  type: Existing portfolio listing
+  type_sw: Orodha ya biashara iliyopo
+  summary: "Marketing services. Specific offerings will be added once further details are provided."
+  summary_sw: "Huduma za masoko. Huduma mahususi zitaongezwa baada ya kupata maelezo zaidi."
+  whatsapp: ""
+  has_services: false

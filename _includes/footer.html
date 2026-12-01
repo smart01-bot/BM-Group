@@ -5,18 +5,15 @@
         <span class="brand-mark">BM<span>.</span></span>
         <span class="brand-name">BM GROUP<small>OF COMPANIES</small></span>
       </a>
-      <p>BM Group brings together businesses across distribution, rentals, events, marketing, cleaning and facility services.</p>
+      <p>BM Group brings together businesses across rentals, events, cleaning, hygiene, facility management and other areas. Explore each business and direct your inquiry to the relevant service team.</p>
     </div>
     <div class="footer-links">
-      <a href="#catalog">Event services</a>
+      <a href="#experience">Business areas</a>
+      <a href="#catalog">Services & products</a>
       <a href="#about">Our portfolio</a>
-      <a href="#quote">Event enquiries</a>
-      {% if site.data.site.whatsapp != "" %}
-        {% assign whatsapp_number = site.data.site.whatsapp | remove: '+' | remove: ' ' | remove: '-' %}
-        <a href="https://wa.me/{{ whatsapp_number }}" target="_blank" rel="noopener">WhatsApp ↗</a>
-      {% endif %}
+      <a href="#quote">Request a quote</a>
       {% if site.data.site.instagram != "" %}<a href="https://instagram.com/{{ site.data.site.instagram }}" target="_blank" rel="noopener">Jumping Castles Instagram ↗</a>{% endif %}
     </div>
   </div>
-  <div class="footer-bottom"><span>© {{ 'now' | date: '%Y' }} BM Group of Companies</span><span>A BM Group portfolio · {{ site.data.site.location }}</span></div>
+  <div class="footer-bottom"><span>© {{ 'now' | date: '%Y' }} BM Group of Companies</span><span>One group · Multiple businesses · {{ site.data.site.location }}</span></div>
 </footer>
