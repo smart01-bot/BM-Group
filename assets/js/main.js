@@ -40,7 +40,6 @@
     "Chair rental division · Group brand":"Kitengo cha kukodisha viti · Chapa ya kundi",
     "Cleaning, hygiene, sanitary services, pest control and fumigation · Registered company":"Usafi, huduma za usafi wa mazingira, udhibiti wa wadudu na ufukizaji · Kampuni iliyosajiliwa",
     "Registered company · BM Group majority shareholding":"Kampuni iliyosajiliwa · BM Group inamiliki hisa nyingi",
-    "Marketing services":"Huduma za masoko",
     "Jumping Castles enquiries":"Maulizo ya Jumping Castles",
     "Planning an event? Let's talk.":"Unapanga hafla? Tuongee.",
     "Choose from the event services above, share a few details and send your enquiry to the existing Jumping Castles WhatsApp contact.":"Chagua huduma za hafla hapo juu, toa maelezo machache na utume maulizo yako kwa mawasiliano ya WhatsApp ya Jumping Castles.",
