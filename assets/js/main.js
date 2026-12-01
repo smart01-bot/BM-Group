@@ -100,6 +100,7 @@
     'Location / venue *': 'Mahali / eneo la tukio *',
     'Additional instructions or requirements': 'Maelekezo au mahitaji ya ziada',
     'Select a business and its services above, share your requirements, and send a focused inquiry to the relevant business contact. Requests are prepared in WhatsApp for you to review and send.': 'Chagua biashara na huduma zake hapo juu, toa mahitaji yako, kisha tuma maulizo kwa mawasiliano ya biashara husika. Ombi litaandaliwa WhatsApp ili ulipitie na kulituma.',
+    'Select a business and its services above. We’ll tailor the request details to the type of work, then prepare a clear message for the relevant team in WhatsApp.': 'Chagua biashara na huduma zake hapo juu. Tutaweka maelezo ya ombi kulingana na aina ya kazi, kisha kuandaa ujumbe ulio wazi kwa timu husika kwenye WhatsApp.',
     'No business selected yet. Start by choosing a business or service.': 'Bado hujachagua biashara. Anza kwa kuchagua biashara au huduma.',
     'Your selection:': 'Umechagua:',
     'No services selected yet. Choose a business and add the services you need, or make a general business inquiry.': 'Bado hujachagua huduma. Chagua biashara na uongeze huduma unazohitaji, au tuma swali la jumla.',
