@@ -123,7 +123,6 @@
     'Location:': 'Mahali:',
     'Additional details:': 'Maelezo ya ziada:',
     'Please advise on availability, pricing and next steps. Thank you!': 'Tafadhali tujulishe upatikanaji, bei na hatua zinazofuata. Asante!',
-    'A quotation request can include services from one business at a time. Remove the current selections before choosing another business.': 'Ombi moja la bei linaweza kujumuisha huduma za biashara moja kwa wakati. Ondoa huduma ulizochagua kabla ya kuchagua biashara nyingine.',
     'Choose a specific business before making a general inquiry.': 'Chagua biashara maalum kabla ya kutuma swali la jumla.',
     'Select at least one service or choose a business for a general inquiry.': 'Chagua angalau huduma moja au chagua biashara kwa swali la jumla.',
     'WhatsApp opened with your request. Review the message and tap Send to complete your inquiry.': 'WhatsApp imefunguliwa na ombi lako. Pitia ujumbe na ubonyeze Tuma ili kukamilisha maulizo yako.',
