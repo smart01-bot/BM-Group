@@ -92,6 +92,8 @@
     'Describe what you need (optional)': 'Eleza unachohitaji (hiari)',
     'Send quotation request on WhatsApp': 'Tuma ombi la bei WhatsApp',
     'Your request': 'Ombi lako',
+    'BM Group brings together businesses across rentals, events, cleaning, hygiene, facility management and other areas. Explore each business and direct your inquiry to the relevant service team.': 'BM Group inajumuisha biashara za ukodishaji, hafla, usafi, afya ya mazingira, usimamizi wa majengo na maeneo mengine. Chunguza kila biashara na elekeza swali lako kwa timu husika.',
+    'One group · Multiple businesses · Tanzania': 'Kundi moja · Biashara nyingi · Tanzania',
     'Business:': 'Biashara:',
     'Selected services:': 'Huduma zilizochaguliwa:',
     'General inquiry': 'Swali la jumla',
@@ -378,6 +380,11 @@
       const label = language === 'sw' ? button.dataset.labelSw : button.dataset.labelEn;
       if (label) button.textContent = label;
     });
+    const siteDescription = document.querySelector('[data-site-description-en]');
+    if (siteDescription) siteDescription.textContent = language === 'sw'
+      ? (siteDescription.dataset.siteDescriptionSw || siteDescription.dataset.siteDescriptionEn)
+      : siteDescription.dataset.siteDescriptionEn;
+
     document.querySelectorAll('.service-card').forEach(function (card) {
       const heading = card.querySelector('[data-service-name-en]');
       const description = card.querySelector('[data-service-description-en]');
