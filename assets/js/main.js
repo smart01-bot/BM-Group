@@ -19,6 +19,7 @@
   const fabCount = document.querySelector('#quote-count');
   const quoteForm = document.querySelector('#quote-form');
   const status = document.querySelector('#form-status');
+  const catalogStatus = document.querySelector('#catalog-status');
 
   const translations = {
     'Skip to content': 'Ruka hadi kwenye maudhui',
@@ -137,6 +138,11 @@
         "'": '&#39;'
       }[character];
     });
+  }
+
+  function setStatusMessage(message) {
+    if (status) status.textContent = message;
+    if (catalogStatus) catalogStatus.textContent = message;
   }
 
   function getBusinessButton(id) {
@@ -470,16 +476,16 @@
     businessInquiry.addEventListener('click', function (event) {
       if (activeBusiness === 'all') {
         event.preventDefault();
-        if (status) status.textContent = language === 'sw'
+        setStatusMessage(language === 'sw'
           ? 'Chagua biashara maalum kabla ya kutuma swali la jumla.'
-          : 'Choose a specific business before making a general inquiry.';
+          : 'Choose a specific business before making a general inquiry.');
         return;
       }
       if (selected.size && quoteBusinessId !== activeBusiness) {
         event.preventDefault();
-        if (status) status.textContent = language === 'sw'
+        setStatusMessage(language === 'sw'
           ? 'Ondoa huduma ulizochagua za biashara nyingine kabla ya kuendelea.'
-          : 'Remove the selected services from the other business before continuing.';
+          : 'Remove the selected services from the other business before continuing.');
         return;
       }
       generalInquiryBusinessId = activeBusiness;
@@ -494,9 +500,9 @@
       const businessId = button.dataset.business;
 
       if (selected.size && quoteBusinessId && quoteBusinessId !== businessId) {
-        if (status) status.textContent = language === 'sw'
+        setStatusMessage(language === 'sw'
           ? 'Ombi moja la bei linaweza kujumuisha huduma za biashara moja kwa wakati. Ondoa huduma ulizochagua kabla ya kuchagua biashara nyingine.'
-          : 'A quotation request can include services from one business at a time. Remove the current selections before choosing another business.';
+          : 'A quotation request can include services from one business at a time. Remove the current selections before choosing another business.');
         return;
       }
 
@@ -521,7 +527,7 @@
         });
       }
 
-      if (status) status.textContent = '';
+      setStatusMessage('');
       renderSelection();
     });
   });
