@@ -320,3 +320,20 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.045em;line-height:1.08}
 :root[data-theme="dark"] .form-section-title{color:var(--ink)}
 @media(max-width:520px){.form-section-title{margin-top:13px}.quote-form-note{font-size:10px}}
 
+
+/* Individually tailored quote requirements */
+.service-requirements{grid-column:1/-1;display:grid;gap:12px;min-width:0}
+.service-requirements-empty{margin:0;padding:16px 18px;border:1px dashed var(--line);border-radius:13px;color:var(--muted);font-size:12px;line-height:1.6}
+.service-question-group{grid-column:1/-1;min-width:0;padding:17px;border:1px solid var(--line);border-radius:15px;background:#fbfaf6}
+.service-question-group h3{margin:0 0 14px;color:var(--navy);font:800 13px Manrope,sans-serif}
+.service-question-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.service-question-grid .field{min-width:0}
+.service-question-grid input,.service-question-grid textarea{width:100%;min-width:0}
+.service-question-grid .field label{line-height:1.45}
+:root[data-theme="dark"] .service-question-group{background:#142239;border-color:var(--line)}
+:root[data-theme="dark"] .service-question-group h3{color:var(--ink)}
+:root[data-theme="dark"] .service-requirements-empty{border-color:var(--line);background:#17243a}
+@media(max-width:520px){
+ .service-question-group{padding:14px}
+ .service-question-grid{grid-template-columns:1fr;gap:12px}
+}
