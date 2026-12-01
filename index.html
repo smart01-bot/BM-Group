@@ -71,44 +71,49 @@ description: Explore the businesses and services within BM Group's portfolio and
       <p>Choose a business to explore its current services. Add the services you need to a request, or make a general inquiry about that business.</p>
     </div>
 
-    <div class="catalog-tools reveal">
-      <div class="filters" role="group" aria-label="Filter services by business">
-        <button class="filter-btn" type="button" data-business-filter="all" data-label-en="All businesses" data-label-sw="Biashara zote" aria-pressed="true">All businesses</button>
-        {% for business in site.data.businesses %}
-        <button class="filter-btn" type="button"
-          data-business-filter="{{ business.id | escape }}"
-          data-business-name="{{ business.name | escape }}"
-          data-business-summary="{{ business.summary | escape }}"
-          data-business-summary-sw="{{ business.summary_sw | escape }}"
-          data-business-type="{{ business.type | escape }}"
-          data-business-type-sw="{{ business.type_sw | escape }}"
-          data-business-whatsapp="{{ business.whatsapp | escape }}"
-          data-business-email="{{ business.email | escape }}"
-          data-business-website="{{ business.website | escape }}"
-          data-business-instagram="{{ business.instagram | escape }}"
-          data-business-has-services="{{ business.has_services }}"
-          aria-pressed="false">{{ business.name }}</button>
-        {% endfor %}
-      </div>
+    <div class="directory-controls reveal">
+      <label class="directory-field">
+        <span class="directory-label">Business</span>
+        <select class="directory-select" id="business-filter" aria-label="Choose a BM Group business">
+          <option value="all" data-business-filter="all" data-label-en="All businesses" data-label-sw="Biashara zote">All businesses</option>
+          {% for business in site.data.businesses %}
+          <option value="{{ business.id | escape }}"
+            data-business-filter="{{ business.id | escape }}"
+            data-business-name="{{ business.name | escape }}"
+            data-business-summary="{{ business.summary | escape }}"
+            data-business-summary-sw="{{ business.summary_sw | escape }}"
+            data-business-type="{{ business.type | escape }}"
+            data-business-type-sw="{{ business.type_sw | escape }}"
+            data-business-whatsapp="{{ business.whatsapp | escape }}"
+            data-business-email="{{ business.email | escape }}"
+            data-business-website="{{ business.website | escape }}"
+            data-business-instagram="{{ business.instagram | escape }}"
+            data-business-has-services="{{ business.has_services }}">{{ business.name }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label class="directory-field">
+        <span class="directory-label">Service category</span>
+        <select class="directory-select" id="category-filter" aria-label="Filter by service category">
+          <option value="All" data-category-filter="All" data-label-en="All categories" data-label-sw="Makundi yote">All categories</option>
+          {% assign categories = site.data.services | map: "category" | uniq %}
+          {% for category in categories %}
+            {% assign category_item = site.data.services | where: "category", category | first %}
+            <option value="{{ category | escape }}" data-category-filter="{{ category | escape }}" data-label-en="{{ category | escape }}" data-label-sw="{{ category_item.category_sw | escape }}">{{ category }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label class="directory-field directory-search">
+        <span class="directory-label">Search</span>
+        <span class="search-box"><span class="sr-only">Search products and services</span><input id="service-search" type="search" placeholder="Search products and services…" autocomplete="off"></span>
+      </label>
     </div>
 
-    <div class="quote-selected business-summary reveal" id="business-summary" aria-live="polite">
-      <strong>Choose a BM Group business.</strong> Its available services will appear here. Businesses with details still to come can receive a general inquiry.
+    <div class="business-details" id="business-details" hidden>
+      <div class="quote-selected business-summary" id="business-summary" aria-live="polite"></div>
+      <a class="button" id="business-inquiry" href="#quote" hidden>Ask about this business <span aria-hidden="true">↘</span></a>
     </div>
     <p class="service-count" id="catalog-status" role="status" aria-live="polite"></p>
-    <a class="button" id="business-inquiry" href="#quote" hidden>Ask about this business <span aria-hidden="true">↘</span></a>
-
-    <div class="catalog-tools reveal">
-      <div class="filters" role="group" aria-label="Filter services by category">
-        <button class="filter-btn" type="button" data-category-filter="All" data-label-en="All categories" data-label-sw="Makundi yote" aria-pressed="true">All categories</button>
-        {% assign categories = site.data.services | map: "category" | uniq %}
-        {% for category in categories %}
-          {% assign category_item = site.data.services | where: "category", category | first %}
-          <button class="filter-btn" type="button" data-category-filter="{{ category | escape }}" data-label-en="{{ category | escape }}" data-label-sw="{{ category_item.category_sw | escape }}" aria-pressed="false">{{ category }}</button>
-        {% endfor %}
-      </div>
-      <label class="search-box"><span class="sr-only">Search products and services</span><input id="service-search" type="search" placeholder="Search products and services…" autocomplete="off"></label>
-    </div>
 
     <p class="service-count" id="service-count" aria-live="polite">Showing {{ site.data.services.size }} services</p>
     <p class="photo-note">Photos are illustrative. Services, equipment and availability should be confirmed with the selected business.</p>
