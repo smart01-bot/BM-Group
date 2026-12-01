@@ -9,14 +9,9 @@
     <div class="site-preferences" aria-label="Display preferences"><button type="button" id="theme-toggle" aria-label="Switch to dark theme" title="Switch theme">☾</button><button type="button" id="language-toggle" aria-label="Switch language">SW</button></div>
     <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
       <a href="#experience">Business areas</a>
-      <a href="#catalog">Event services</a>
+      <a href="#catalog">Services & products</a>
       <a href="#about">About BM Group</a>
-      {% assign whatsapp_number = site.data.site.whatsapp | remove: '+' | remove: ' ' | remove: '-' %}
-      {% if whatsapp_number != "" %}
-        <a class="nav-cta" href="https://wa.me/{{ whatsapp_number }}?text={{ 'Hello Home of Jumping Castles, I would like to request a quote.' | url_encode }}" target="_blank" rel="noopener">Event enquiries <span aria-hidden="true">↗</span></a>
-      {% else %}
-        <a class="nav-cta" href="#quote">Event enquiries <span aria-hidden="true">↗</span></a>
-      {% endif %}
+      <a class="nav-cta" href="#quote">Request a quote <span aria-hidden="true">↘</span></a>
     </nav>
   </div>
 </header>
