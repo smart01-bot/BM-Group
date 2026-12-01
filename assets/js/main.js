@@ -617,7 +617,7 @@
 
       if (destination.length >= 8 && destination.length <= 15) {
         const whatsappUrl = 'https://wa.me/' + destination + '?text=' + encodeURIComponent(message);
-        const chatWindow = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        const chatWindow = window.open(whatsappUrl, '_blank');
         if (chatWindow) {
           chatWindow.opener = null;
           if (status) status.textContent = language === 'sw'
