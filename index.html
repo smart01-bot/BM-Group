@@ -147,6 +147,8 @@ description: Explore the businesses and services within BM Group's portfolio and
                 data-business-name="{{ service_business.name | escape }}"
                 data-name-en="{{ service.name | escape }}"
                 data-name-sw="{{ service.name_sw | escape }}"
+                data-category-en="{{ service.category | escape }}"
+                data-category-sw="{{ service.category_sw | escape }}"
                 aria-pressed="false">Add to request +</button>
             </div>
           </div>
@@ -181,22 +183,32 @@ description: Explore the businesses and services within BM Group's portfolio and
     <div class="quote-intro reveal">
       <span class="section-kicker">BM Group enquiries</span>
       <h2>Tell us what you need.</h2>
-      <p>Select a business and its services above, share your requirements, and send a focused inquiry to the relevant business contact. Requests are prepared in WhatsApp for you to review and send.</p>
+      <p>Select a business and its services above. We’ll tailor the request details to the type of work, then prepare a clear message for the relevant team in WhatsApp.</p>
       <p id="quote-business-label">No business selected yet. Start by choosing a business or service.</p>
     </div>
     <div class="quote-panel reveal">
       <div class="quote-selected" id="selected-items" aria-live="polite"><strong>Your selection:</strong> No services selected yet. Choose a business and add the services you need, or make a general business inquiry.</div>
       <form class="quote-form" id="quote-form">
         <div class="form-grid">
+          <div class="form-section-title full">Your contact details</div>
           <div class="field"><label for="customer-name">Your name *</label><input id="customer-name" name="name" autocomplete="name" placeholder="e.g. Alex" required></div>
           <div class="field"><label for="customer-phone">Your phone number *</label><input id="customer-phone" name="phone" type="tel" autocomplete="tel" placeholder="e.g. 07xx xxx xxx" required></div>
-          <div class="field"><label for="customer-email">Email address</label><input id="customer-email" name="email" type="email" autocomplete="email" placeholder="name@example.com"></div>
-          <div class="field"><label for="request-date">Date required (optional)</label><input id="request-date" name="date" type="date"></div>
-          <div class="field"><label for="request-quantity">Quantity, size or frequency</label><input id="request-quantity" name="quantity" placeholder="e.g. 100 chairs, 3 offices, weekly"></div>
-          <div class="field"><label for="request-location">Location *</label><input id="request-location" name="location" autocomplete="street-address" placeholder="Area, town or venue" required></div>
-          <div class="field full"><label for="request-notes">Describe what you need (optional)</label><textarea id="request-notes" name="notes" placeholder="Share the requirements, preferred timing or any other details"></textarea></div>
+          <div class="field full"><label for="customer-email">Email address</label><input id="customer-email" name="email" type="email" autocomplete="email" placeholder="name@example.com"></div>
+
+          <div class="form-section-title full">Request details</div>
+          <div class="field full" id="request-context-field">
+            <label id="request-context-label" for="request-context">Project / event type</label>
+            <input id="request-context" name="context" placeholder="e.g. birthday, office cleaning, pest issue or product type">
+            <span class="field-hint" id="request-context-hint">This helps the team understand the type of request.</span>
+          </div>
+          <div class="field"><label id="request-date-label" for="request-date">Date required (optional)</label><input id="request-date" name="date" type="date"></div>
+          <div class="field"><label id="request-quantity-label" for="request-quantity">Quantity, size or scope</label><input id="request-quantity" name="quantity" placeholder="e.g. 100 chairs, 3 offices, 500 m²"></div>
+          <div class="field"><label id="request-frequency-label" for="request-frequency">Duration or frequency</label><input id="request-frequency" name="frequency" placeholder="e.g. one day, weekly, monthly or ongoing"></div>
+          <div class="field"><label for="request-location">Location / venue *</label><input id="request-location" name="location" autocomplete="street-address" placeholder="Area, town or venue" required></div>
+          <div class="field full"><label for="request-notes">Additional instructions or requirements</label><textarea id="request-notes" name="notes" placeholder="Add measurements, preferred setup, access details, specific products, issues or anything else the team should know"></textarea></div>
         </div>
-        <button class="button quote-submit" id="send-quote" type="submit">Send quotation request on WhatsApp <span aria-hidden="true">↗</span></button>
+        <button class="button quote-submit" id="send-quote" type="submit">Prepare request in WhatsApp <span aria-hidden="true">↗</span></button>
+        <p class="quote-form-note">WhatsApp will open with your request ready to review. Check the details and tap Send to submit it to the business.</p>
         <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
       </form>
     </div>
