@@ -1,6 +1,6 @@
 # BM Group of Companies
 
-Modern Jekyll website for BM Group of Companies, with Home of Jumping Castles as the primary customer-facing experience.
+BM Group's company website, presenting the parent company and its business portfolio while retaining the existing Home of Jumping Castles event-services catalogue and WhatsApp enquiry flow.
 
 ## Stack
 - Jekyll / GitHub Pages
@@ -9,29 +9,18 @@ Modern Jekyll website for BM Group of Companies, with Home of Jumping Castles as
 - Vanilla JavaScript
 
 ## Content updates
-- Edit `_data/services.yml` to add or update catalogue services. Use `image` for a locally hosted image or `image_url` for a remote image, and provide descriptive `image_alt` text.
-- Edit `_data/site.yml` to configure the brand description, WhatsApp number, email, Instagram account and homepage photo URLs.
+- Edit `_data/services.yml` to add or update the Home of Jumping Castles event catalogue. Use `image` for a locally hosted image or `image_url` for a remote image, and provide descriptive `image_alt` text.
+- Edit `_data/site.yml` to configure BM Group's description, WhatsApp contact, email, Instagram account and homepage photo URLs.
+- Edit `index.html` to update the company introduction and portfolio descriptions.
 - Add approved company photography under `assets/images/` and reference it from the service data or page using the Jekyll `relative_url` filter.
 
-## Photography
-The homepage hero, feature section and service catalogue now use photos from the latest supplied photo set. The images are served from Pexels' image CDN.
+## Company information
+The website presents BM Group as the parent company, established in 2013 as a distribution company and diversified into a broader portfolio. The portfolio content distinguishes group brands and divisions from registered companies where that status is stated in the supplied company information.
 
-Photo credits:
-- Thérésa Hedges — inflatable slide
-- David Iloba — trampoline activity
-- Abhishek Mehta — go-karts
-- Prasanna clicks — face painting
-- Ionela Mat — costumed characters
-- Kampus Production — party snacks
-- Amine — ice cream
-- Pixabay — event table setup
+The event-services catalogue is based on the Home of Jumping Castles catalogue. Photos are illustrative and should not be treated as a guarantee of the exact equipment, character costumes or service styles available for a booking.
 
-Photos are illustrative. They should not be treated as a guarantee of the exact equipment, character costumes or service styles available for a booking.
-
-## WhatsApp quote requests
-Set `whatsapp` in `_data/site.yml` to BM Group's WhatsApp number in international format using digits only, including the country code (for Tanzania, start with `255`; do not include a plus sign or spaces).
-
-The quote builder collects selected services, customer name, event date, guest count, location and optional notes, then opens a prefilled `wa.me` chat. The customer reviews the draft and taps **Send** in WhatsApp. Until a real number is configured, the form copies the request text when browser clipboard access is available.
+## WhatsApp event enquiries
+The event quote builder collects selected catalogue services, customer name, event date, guest count, location and optional notes, then opens a prefilled WhatsApp chat. The customer reviews the draft and taps **Send** in WhatsApp. The current configured number is retained in `_data/site.yml`; change it only when the correct receiving contact has been confirmed.
 
 ## Deploy
 In GitHub, open **Settings → Pages** and select **Deploy from a branch**, branch `main`, folder `/ (root)`. GitHub Pages will build the Jekyll site automatically.
