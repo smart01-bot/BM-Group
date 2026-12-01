@@ -84,6 +84,8 @@ description: Explore the businesses and services within BM Group's portfolio and
           data-business-type-sw="{{ business.type_sw | escape }}"
           data-business-whatsapp="{{ business.whatsapp | escape }}"
           data-business-email="{{ business.email | escape }}"
+          data-business-website="{{ business.website | escape }}"
+          data-business-instagram="{{ business.instagram | escape }}"
           data-business-has-services="{{ business.has_services }}"
           aria-pressed="false">{{ business.name }}</button>
         {% endfor %}
