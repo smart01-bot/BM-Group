@@ -9,9 +9,9 @@ BM Group's website is a central directory for the group's businesses, services a
 - Vanilla JavaScript
 
 ## Business directory and service catalogue
-- Edit \`_data/businesses.yml\` to add a business, its public summary, portfolio status and inquiry contact.
-- Edit \`_data/services.yml\` to add or update services. Every service must include a \`business\` value matching a business \`id\` in \`businesses.yml\`.
-- A business with \`has_services: false\` remains visible in the portfolio and can receive a general inquiry while its detailed service list is being prepared.
+- Edit `_data/businesses.yml` to add a business, its public summary, portfolio status and inquiry contact.
+- Edit `_data/services.yml` to add or update services. Every service must include a `business` value matching a business `id` in `businesses.yml`.
+- A business with `has_services: false` remains visible in the portfolio and can receive a general inquiry while its detailed service list is being prepared.
 - Keep service descriptions grounded in information supplied by BM Group. Do not invent services for portfolio entries whose details have not yet been provided.
 - New service entries can be added to the YAML data files without changing the page template or stylesheet.
 
@@ -25,7 +25,7 @@ Six Stars Real Estate Holdings and G.I Marketing are shown as portfolio entries 
 ## Inquiry and quotation flow
 - Customers choose one BM Group business, select its listed services, then provide contact details, location, timing and requirements.
 - A request is kept within one business at a time so it is sent to the relevant contact. Customers can submit separate inquiries for different businesses.
-- Each business can specify its own WhatsApp destination in \`_data/businesses.yml\`. If no business-specific number is available, the existing BM Group WhatsApp number in \`_data/site.yml\` is used as the general contact.
+- Each business can specify its own WhatsApp destination in `_data/businesses.yml`. If no business-specific number is available, the existing BM Group WhatsApp number in `_data/site.yml` is used as the general contact.
 - The website prepares a WhatsApp message containing the selected business, requested services and customer requirements. The customer reviews and sends the message; the website does not calculate prices or claim that a request has been submitted until the customer sends it.
 
 ## Contacts currently used
@@ -37,4 +37,4 @@ Six Stars Real Estate Holdings and G.I Marketing are shown as portfolio entries 
 The existing stylesheet, layout classes, responsive breakpoints, typography, colours, spacing, animations, theme toggle and English/Swahili control are retained. The page content and inquiry logic use the existing visual system; no new CSS is required for additional businesses or services.
 
 ## Deploy
-In GitHub, open **Settings → Pages** and select **Deploy from a branch**, branch \`main\`, folder \`/ (root)\`. GitHub Pages will build the Jekyll site automatically.
+In GitHub, open **Settings → Pages** and select **Deploy from a branch**, branch `main`, folder `/ (root)`. GitHub Pages will build the Jekyll site automatically.
