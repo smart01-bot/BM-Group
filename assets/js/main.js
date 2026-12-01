@@ -452,7 +452,18 @@
 
   if (businessSelect) {
     businessSelect.addEventListener('change', function () {
-      setActiveBusiness(businessSelect.value);
+      const nextBusiness = businessSelect.value;
+      if (selected.size && quoteBusinessId && quoteBusinessId !== nextBusiness) {
+        businessSelect.value = activeBusiness;
+        setStatusMessage(language === 'sw'
+          ? 'Ondoa huduma ulizochagua kabla ya kubadilisha biashara ya ombi hili.'
+          : 'Remove the selected services before changing the business for this request.');
+        return;
+      }
+      generalInquiryBusinessId = null;
+      setActiveBusiness(nextBusiness);
+      setStatusMessage('');
+      renderSelection();
     });
   }
 
@@ -524,6 +535,7 @@
           nameEn: button.dataset.nameEn,
           nameSw: button.dataset.nameSw
         });
+        setActiveBusiness(businessId);
       }
 
       setStatusMessage('');
