@@ -9,7 +9,6 @@
   icon: "⛺"
   image: assets/images/bm-group-assets-2/BM%20GROUP%20ASSET%202/pexels-jonathanborba-37958066.jpg
   image_alt: Illustrative tent and marquee rental photograph from the BM Group image library.
-  image_alt: Illustrative tent and marquee rental photograph from the BM Group image library.
 
 - id: jumping-castles
   business: jumping-castles
@@ -22,7 +21,6 @@
   icon: "🏰"
   image_url: "https://images.pexels.com/photos/6379672/pexels-photo-6379672.jpeg?auto=compress&dpr=1&h=750&w=1260"
   image_alt: Bright inflatable slide with colourful castle turrets.
-  image_alt: Bright inflatable slide with colourful castle turrets.
 
 - id: trampolines
   business: jumping-castles
@@ -34,7 +32,6 @@
   description_sw: Ukodishaji wa trampolini kwa sherehe za watoto, hafla za familia na sherehe mbalimbali.
   icon: "🤸"
   image_url: "https://images.pexels.com/photos/14899640/pexels-photo-14899640.jpeg?auto=compress&dpr=1&h=750&w=1260"
-  image_alt: Children playing energetically on an outdoor trampoline.
   image_alt: Children playing energetically on an outdoor trampoline.
 
 - id: go-kart-moving-cars
