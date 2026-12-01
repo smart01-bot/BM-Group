@@ -172,8 +172,14 @@
     return button ? button.dataset.businessName : '';
   }
 
+  function getSelectedBusinessIds() {
+    return Array.from(new Set(Array.from(selected.values()).map(function (item) {
+      return item.businessId;
+    })));
+  }
+
   function currentQuoteBusinessId() {
-    if (selected.size) return quoteBusinessId;
+    if (selected.size) return getSelectedBusinessIds()[0] || quoteBusinessId;
     return generalInquiryBusinessId;
   }
 
@@ -238,21 +244,23 @@
 
   function updateQuoteBusinessLabel() {
     if (!quoteBusinessLabel) return;
-    const id = currentQuoteBusinessId();
-    if (!id) {
+    const ids = selected.size ? getSelectedBusinessIds() : (generalInquiryBusinessId ? [generalInquiryBusinessId] : []);
+    if (!ids.length) {
       quoteBusinessLabel.textContent = language === 'sw'
         ? 'Bado hujachagua biashara. Anza kwa kuchagua biashara au huduma.'
         : 'No business selected yet. Start by choosing a business or service.';
       return;
     }
-    quoteBusinessLabel.textContent = (language === 'sw' ? 'Ombi kwa: ' : 'Request for: ') + getBusinessName(id);
+    const names = ids.map(getBusinessName).filter(Boolean);
+    quoteBusinessLabel.textContent = (language === 'sw' ? 'Ombi kwa biashara: ' : 'Request across: ') + names.join(' · ');
   }
 
   function renderSelection() {
     if (selectedText) {
       const entries = Array.from(selected.entries());
       if (entries.length) {
-        const businessName = getBusinessName(quoteBusinessId);
+        const businessNames = getSelectedBusinessIds().map(getBusinessName).filter(Boolean);
+        const businessSummary = businessNames.join(' · ');
         const chips = entries.map(function (entry) {
           const id = entry[0];
           const item = entry[1];
@@ -264,17 +272,15 @@
             '" aria-label="' + escapeHtml(language === 'sw' ? 'Ondoa ' + name : 'Remove ' + name) + '">×</button></span>';
         }).join('');
         selectedText.innerHTML = '<strong>' + escapeHtml(language === 'sw' ? 'Umechagua:' : 'Your selection:') +
-          '</strong> ' + escapeHtml(businessName) +
+          '</strong> ' + escapeHtml(businessSummary) +
           '<div class="selected-chips">' + chips + '</div>';
         selectedText.querySelectorAll('[data-remove]').forEach(function (button) {
           button.addEventListener('click', function () {
             const id = button.dataset.remove;
             selected.delete(id);
             setCardButton(id, false);
-            if (!selected.size) {
-              quoteBusinessId = null;
-              generalInquiryBusinessId = null;
-            }
+            quoteBusinessId = selected.size ? getSelectedBusinessIds()[0] : null;
+            if (!selected.size) generalInquiryBusinessId = null;
             renderSelection();
           });
         });
@@ -468,13 +474,7 @@
   if (businessSelect) {
     businessSelect.addEventListener('change', function () {
       const nextBusiness = businessSelect.value;
-      if (selected.size && quoteBusinessId && quoteBusinessId !== nextBusiness) {
-        businessSelect.value = activeBusiness;
-        setStatusMessage(language === 'sw'
-          ? 'Ondoa huduma ulizochagua kabla ya kubadilisha biashara ya ombi hili.'
-          : 'Remove the selected services before changing the business for this request.');
-        return;
-      }
+      // Directory filtering must not reset an in-progress multi-business request.
       generalInquiryBusinessId = null;
       setActiveBusiness(nextBusiness);
       setStatusMessage('');
@@ -506,11 +506,11 @@
           : 'Choose a specific business before making a general inquiry.');
         return;
       }
-      if (selected.size && quoteBusinessId !== activeBusiness) {
+      if (selected.size) {
         event.preventDefault();
         setStatusMessage(language === 'sw'
-          ? 'Ondoa huduma ulizochagua za biashara nyingine kabla ya kuendelea.'
-          : 'Remove the selected services from the other business before continuing.');
+          ? 'Tayari umechagua huduma maalum. Unaweza kuongeza huduma nyingine kutoka biashara yoyote, au ondoa huduma zote kabla ya swali la jumla.'
+          : 'You already have specific services in this request. You can add services from any business, or remove them all before starting a general inquiry.');
         return;
       }
       generalInquiryBusinessId = activeBusiness;
@@ -524,13 +524,8 @@
       const id = button.dataset.id;
       const businessId = button.dataset.business;
 
-      if (selected.size && quoteBusinessId && quoteBusinessId !== businessId) {
-        setStatusMessage(language === 'sw'
-          ? 'Ombi moja la bei linaweza kujumuisha huduma za biashara moja kwa wakati. Ondoa huduma ulizochagua kabla ya kuchagua biashara nyingine.'
-          : 'A quotation request can include services from one business at a time. Remove the current selections before choosing another business.');
-        return;
-      }
-
+      // Services can be combined across BM Group businesses and categories.
+      // The final WhatsApp message groups their requirements by service.
       if (!selected.size && generalInquiryBusinessId && generalInquiryBusinessId !== businessId) {
         generalInquiryBusinessId = null;
       }
@@ -542,7 +537,6 @@
           generalInquiryBusinessId = null;
         }
       } else {
-        quoteBusinessId = businessId;
         generalInquiryBusinessId = null;
         selected.set(id, {
           serviceId: id,
@@ -553,6 +547,7 @@
           categoryEn: button.dataset.categoryEn || '',
           categorySw: button.dataset.categorySw || ''
         });
+        quoteBusinessId = getSelectedBusinessIds()[0] || businessId;
         if (activeBusiness !== businessId) setActiveBusiness(businessId);
       }
 
@@ -838,7 +833,8 @@
       requirementSections = items.map(function (item) {
         const answers = groups.get('service:' + item.serviceId) || [];
         const title = language === 'sw' ? (item.nameSw || item.nameEn) : item.nameEn;
-        return '*' + title + '*' + (answers.length
+        const serviceBusiness = getBusinessName(item.businessId);
+        return '*' + serviceBusiness + ' — ' + title + '*' + (answers.length
           ? '\n' + answers.map(function (answer) { return '• ' + answer; }).join('\n')
           : '\n' + (language === 'sw' ? '• Maelezo ya ziada hayajaongezwa.' : '• No extra details added yet.'));
       });
@@ -859,8 +855,13 @@
         '',
         'Habari ' + businessName + '! Naomba bei kupitia BM Group.',
         '',
-        '*Biashara inayohusika:* ' + businessName,
-        ...(routedThroughGroup ? ['*Uelekezaji:* Tafadhali elekeza ombi hili kwa timu ya ' + businessName + '. Ujumbe umetumwa kupitia mawasiliano ya jumla ya BM Group.'] : []),
+        '*Biashara zinazohusika:*',
+        ...(getSelectedBusinessIds().length
+          ? getSelectedBusinessIds().map(function (id) { return '• ' + getBusinessName(id); })
+          : ['• ' + businessName]),
+        ...(routedThroughGroup ? [getSelectedBusinessIds().length > 1
+          ? '*Uelekezaji:* Ombi hili linahusisha biashara kadhaa za BM Group. Tafadhali elekeza kila huduma na maelezo yake kwa timu husika na uratibu majibu.'
+          : '*Uelekezaji:* Tafadhali elekeza ombi hili kwa timu ya ' + businessName + '. Ujumbe umetumwa kupitia mawasiliano ya jumla ya BM Group.'] : []),
         '',
         '*Huduma zilizoombwa:*',
         ...(items.length ? items.map(function (item) { return '• ' + (item.nameSw || item.nameEn); }) : ['• Swali la jumla kuhusu biashara hii']),
@@ -886,8 +887,13 @@
       '',
       'Hello ' + businessName + '! I would like to request a quotation through BM Group.',
       '',
-      '*Business / team:* ' + businessName,
-      ...(routedThroughGroup ? ['*Routing note:* Please direct this request to the ' + businessName + ' team. It has been sent through BM Group’s general contact.'] : []),
+      '*Businesses / teams involved:*',
+      ...(getSelectedBusinessIds().length
+        ? getSelectedBusinessIds().map(function (id) { return '• ' + getBusinessName(id); })
+        : ['• ' + businessName]),
+      ...(routedThroughGroup ? [getSelectedBusinessIds().length > 1
+        ? '*Routing note:* This request covers multiple BM Group businesses. Please forward each service and its requirements to the relevant team and coordinate the response.'
+        : '*Routing note:* Please direct this request to the ' + businessName + ' team. It has been sent through BM Group’s general contact.'] : []),
       '',
       '*Services requested:*',
       ...(items.length ? items.map(function (item) { return '• ' + item.nameEn; }) : ['• General inquiry about this business']),
@@ -911,29 +917,36 @@
     quoteForm.addEventListener('submit', function (event) {
       event.preventDefault();
 
-      const businessId = currentQuoteBusinessId();
-      if (!businessId || (!selected.size && !generalInquiryBusinessId)) {
+      const businessIds = selected.size ? getSelectedBusinessIds() : (generalInquiryBusinessId ? [generalInquiryBusinessId] : []);
+      if (!businessIds.length) {
         if (status) status.textContent = language === 'sw'
           ? 'Chagua angalau huduma moja au chagua biashara kwa swali la jumla.'
           : 'Select at least one service or choose a business for a general inquiry.';
         return;
       }
 
-      const businessButton = getBusinessButton(businessId);
-      const businessName = getBusinessName(businessId);
-      if (!businessButton || !businessName) {
+      const businessNames = businessIds.map(getBusinessName);
+      if (businessNames.some(function (name) { return !name; })) {
         if (status) status.textContent = language === 'sw'
           ? 'Chagua biashara kabla ya kutuma ombi.'
           : 'Choose a business before sending your request.';
         return;
       }
 
-      const businessDestination = (businessButton.dataset.businessWhatsapp || '').replace(/\D/g, '');
       const groupDestination = (document.body.dataset.whatsapp || '').replace(/\D/g, '');
       const isValidNumber = function (number) { return number.length >= 8 && number.length <= 15; };
-      const hasBusinessDestination = isValidNumber(businessDestination);
-      const destination = hasBusinessDestination ? businessDestination : groupDestination;
-      const routedThroughGroup = !hasBusinessDestination && isValidNumber(groupDestination);
+      const businessDestinations = businessIds.map(function (id) {
+        const button = getBusinessButton(id);
+        return button ? (button.dataset.businessWhatsapp || '').replace(/\D/g, '') : '';
+      });
+      const uniqueDestinations = Array.from(new Set(businessDestinations.filter(isValidNumber)));
+      const oneBusiness = businessIds.length === 1;
+      const hasDirectBusinessDestination = oneBusiness && uniqueDestinations.length === 1;
+      // A combined request always goes to BM Group central contact for internal routing.
+      const useGroupContact = !hasDirectBusinessDestination;
+      const destination = hasDirectBusinessDestination ? uniqueDestinations[0] : groupDestination;
+      const routedThroughGroup = useGroupContact && isValidNumber(groupDestination);
+      const businessName = businessNames.join(' · ');
       const message = buildQuoteMessage(businessName, routedThroughGroup);
 
       if (isValidNumber(destination)) {
