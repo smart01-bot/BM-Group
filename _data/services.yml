@@ -169,6 +169,8 @@
   description: Fumigation and residual-spraying services as described in the company's expression of interest.
   description_sw: Huduma za ufukizaji na unyunyiziaji wa dawa kama zilivyoelezwa kwenye waraka wa kampuni.
   icon: "🦟"
+  image: assets/images/bm-group-assets/pexels-garda-pest-23779072-16851694.jpg
+  image_alt: A pest-control technician carrying out residual spraying with protective equipment.
 - id: hygiene-supplies
   business: gabriden-international
   name: Cleaning and hygiene supplies
