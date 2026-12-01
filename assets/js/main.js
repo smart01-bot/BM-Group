@@ -261,8 +261,10 @@
           const id = entry[0];
           const item = entry[1];
           const name = language === 'sw' ? (item.nameSw || item.nameEn) : item.nameEn;
-          return '<span class="selected-chip">' + escapeHtml(name) +
-            '<button class="remove-selected" type="button" data-remove="' + escapeHtml(id) +
+          const category = language === 'sw' ? (item.categorySw || item.categoryEn) : item.categoryEn;
+          return '<span class="selected-chip"><span>' + escapeHtml(name) +
+            (category ? ' <small class="selected-category">· ' + escapeHtml(category) + '</small>' : '') +
+            '</span><button class="remove-selected" type="button" data-remove="' + escapeHtml(id) +
             '" aria-label="' + escapeHtml(language === 'sw' ? 'Ondoa ' + name : 'Remove ' + name) + '">×</button></span>';
         }).join('');
         selectedText.innerHTML = '<strong>' + escapeHtml(language === 'sw' ? 'Umechagua:' : 'Your selection:') +
@@ -778,10 +780,6 @@
       const element = document.querySelector(id);
       return element ? String(element.value || '').trim() : '';
     }
-    function fallback(text) {
-      return language === 'sw' ? text[1] : text[0];
-    }
-
     const name = value('#customer-name');
     const phone = value('#customer-phone');
     const email = value('#customer-email');
