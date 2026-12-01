@@ -89,6 +89,8 @@
     'Tell us what you need.': 'Tuambie unachohitaji.',
     'Your contact details': 'Taarifa zako za mawasiliano',
     'Request details': 'Maelezo ya ombi',
+    'Service-specific requirements': 'Mahitaji mahususi ya huduma',
+    'Additional information (optional)': 'Maelezo ya ziada (hiari)',
     'Prepare request in WhatsApp': 'Andaa ombi kwenye WhatsApp',
     'WhatsApp will open with your request ready to review. Check the details and tap Send to submit it to the business.': 'WhatsApp itafunguka na ombi lako tayari kwa ukaguzi. Hakiki maelezo kisha bonyeza Tuma ili kulifikisha kwa biashara husika.',
     'Location / venue *': 'Mahali / eneo la tukio *',
@@ -382,7 +384,8 @@
       'name@example.com': 'jina@mfano.com',
       'e.g. 100 chairs, 3 offices, weekly': 'mf. viti 100, ofisi 3, kila wiki',
       'Area, town or venue': 'Eneo, mji au ukumbi',
-      'Share the requirements, preferred timing or any other details': 'Eleza mahitaji, muda unaopendelea au maelezo mengine'
+      'Share the requirements, preferred timing or any other details': 'Eleza mahitaji, muda unaopendelea au maelezo mengine',
+      'Any other instructions or details the team should know': 'Maelekezo au maelezo mengine ambayo timu inapaswa kufahamu'
     };
     document.querySelectorAll('input, textarea').forEach(function (element) {
       if (!element.dataset.originalPlaceholder) element.dataset.originalPlaceholder = element.placeholder;
