@@ -8,7 +8,7 @@ description: Explore the businesses and services within BM Group's portfolio and
     <div class="reveal">
       <span class="eyebrow">Established 2013</span>
       <h1>One group.<br><em>Many businesses.</em><br>One place to connect.</h1>
-      <p class="hero-copy">{{ site.data.site.description }}</p>
+      <p class="hero-copy" data-site-description-en="{{ site.data.site.description | escape }}" data-site-description-sw="{{ site.data.site.description_sw | escape }}">{{ site.data.site.description }}</p>
       <div class="hero-actions">
         <a class="button" href="#about">Explore the portfolio <span aria-hidden="true">↘</span></a>
         <a class="button button-outline" href="#catalog">Browse services & products <span aria-hidden="true">↘</span></a>
