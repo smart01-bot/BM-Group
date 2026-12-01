@@ -23,6 +23,13 @@
   const quoteForm = document.querySelector('#quote-form');
   const status = document.querySelector('#form-status');
   const catalogStatus = document.querySelector('#catalog-status');
+  const requestContext = document.querySelector('#request-context');
+  const requestContextLabel = document.querySelector('#request-context-label');
+  const requestContextHint = document.querySelector('#request-context-hint');
+  const requestDateLabel = document.querySelector('#request-date-label');
+  const requestQuantityLabel = document.querySelector('#request-quantity-label');
+  const requestFrequencyLabel = document.querySelector('#request-frequency-label');
+  const requestFrequency = document.querySelector('#request-frequency');
 
   const translations = {
     'Skip to content': 'Ruka hadi kwenye maudhui',
@@ -86,6 +93,12 @@
     'Existing portfolio listing': 'Orodha ya biashara iliyopo',
     'BM Group enquiries': 'Maulizo ya BM Group',
     'Tell us what you need.': 'Tuambie unachohitaji.',
+    'Your contact details': 'Taarifa zako za mawasiliano',
+    'Request details': 'Maelezo ya ombi',
+    'Prepare request in WhatsApp': 'Andaa ombi kwenye WhatsApp',
+    'WhatsApp will open with your request ready to review. Check the details and tap Send to submit it to the business.': 'WhatsApp itafunguka na ombi lako tayari kwa ukaguzi. Hakiki maelezo kisha bonyeza Tuma ili kulifikisha kwa biashara husika.',
+    'Location / venue *': 'Mahali / eneo la tukio *',
+    'Additional instructions or requirements': 'Maelekezo au mahitaji ya ziada',
     'Select a business and its services above, share your requirements, and send a focused inquiry to the relevant business contact. Requests are prepared in WhatsApp for you to review and send.': 'Chagua biashara na huduma zake hapo juu, toa mahitaji yako, kisha tuma maulizo kwa mawasiliano ya biashara husika. Ombi litaandaliwa WhatsApp ili ulipitie na kulituma.',
     'No business selected yet. Start by choosing a business or service.': 'Bado hujachagua biashara. Anza kwa kuchagua biashara au huduma.',
     'Your selection:': 'Umechagua:',
@@ -283,6 +296,7 @@
     if (fabCount) fabCount.textContent = selected.size;
     if (fab) fab.classList.toggle('visible', selected.size > 0 || !!generalInquiryBusinessId);
     updateQuoteBusinessLabel();
+    updateQuoteFormProfile();
 
     document.querySelectorAll('.add-btn').forEach(function (button) {
       setCardButton(button.dataset.id, selected.has(button.dataset.id));
@@ -408,6 +422,7 @@
     updateBusinessSummary();
     renderSelection();
     filterCards();
+    updateQuoteFormProfile();
     if (search) search.setAttribute('aria-label', language === 'sw' ? 'Tafuta bidhaa na huduma' : 'Search products and services');
     try {
       localStorage.setItem('bm-language', language);
@@ -530,10 +545,13 @@
         quoteBusinessId = businessId;
         generalInquiryBusinessId = null;
         selected.set(id, {
+          serviceId: id,
           businessId: businessId,
           businessName: button.dataset.businessName,
           nameEn: button.dataset.nameEn,
-          nameSw: button.dataset.nameSw
+          nameSw: button.dataset.nameSw,
+          categoryEn: button.dataset.categoryEn || '',
+          categorySw: button.dataset.categorySw || ''
         });
         if (activeBusiness !== businessId) setActiveBusiness(businessId);
       }
@@ -557,61 +575,296 @@
     dateInput.min = local;
   }
 
-  function buildQuoteMessage(businessName) {
-    const name = (document.querySelector('#customer-name') || {}).value || '';
-    const phone = (document.querySelector('#customer-phone') || {}).value || '';
-    const email = (document.querySelector('#customer-email') || {}).value || '';
-    const date = (document.querySelector('#request-date') || {}).value || '';
-    const quantity = (document.querySelector('#request-quantity') || {}).value || '';
-    const location = (document.querySelector('#request-location') || {}).value || '';
-    const notes = (document.querySelector('#request-notes') || {}).value || '';
+  const quoteProfiles = {
+    general: {
+      contextLabel: ['Project / premises type', 'Aina ya mradi / eneo'],
+      contextPlaceholder: ['e.g. event, office, home, property or campaign', 'mf. hafla, ofisi, nyumba, mali au kampeni'],
+      contextHint: ['Tell the team what the request is for.', 'Eleza ombi lako linahusu nini.'],
+      dateLabel: ['Preferred date (optional)', 'Tarehe unayopendelea (hiari)'],
+      quantityLabel: ['Quantity, size or scope', 'Idadi, ukubwa au wigo wa kazi'],
+      quantityPlaceholder: ['e.g. 100 items, 3 rooms, 500 m²', 'mf. bidhaa 100, vyumba 3, mita za mraba 500'],
+      frequencyLabel: ['Timing, duration or frequency', 'Muda, kipindi au marudio'],
+      frequencyPlaceholder: ['e.g. one day, weekly, monthly or ongoing', 'mf. siku moja, kila wiki, kila mwezi au endelevu'],
+      notesPlaceholder: ['Add measurements, access details, preferred setup or anything else the team should know.', 'Ongeza vipimo, maelezo ya kufika eneo, mpangilio unaopendelea au taarifa nyingine muhimu.']
+    },
+    event: {
+      contextLabel: ['Event / occasion', 'Hafla / tukio'],
+      contextPlaceholder: ['e.g. birthday, school function, family day or corporate event', 'mf. siku ya kuzaliwa, hafla ya shule, siku ya familia au tukio la kampuni'],
+      contextHint: ['Include the occasion and, where relevant, the age group or type of guests.', 'Taja aina ya tukio na, inapohusika, umri au aina ya wageni.'],
+      dateLabel: ['Event date (optional)', 'Tarehe ya tukio (hiari)'],
+      quantityLabel: ['Expected guests / equipment quantities', 'Idadi ya wageni / vifaa vinavyohitajika'],
+      quantityPlaceholder: ['e.g. 80 guests, 2 castles, 1 trampoline', 'mf. wageni 80, majumba 2 ya kuruka, trampoline 1'],
+      frequencyLabel: ['Event duration / setup time', 'Muda wa tukio / muda wa maandalizi'],
+      frequencyPlaceholder: ['e.g. 4 hours; setup needed by 9:00 AM', 'mf. saa 4; maandalizi yahitajike kufikia saa 3 asubuhi'],
+      notesPlaceholder: ['List the activities, food stations, characters, equipment or setup requirements you need.', 'Orodhesha michezo, vituo vya vyakula, wahusika, vifaa au mahitaji ya maandalizi.']
+    },
+    tent: {
+      contextLabel: ['Event / site type', 'Aina ya tukio / eneo'],
+      contextPlaceholder: ['e.g. wedding, outdoor event, market or conference', 'mf. harusi, tukio la nje, soko au mkutano'],
+      contextHint: ['Tell us what the tent or marquee will be used for.', 'Eleza matumizi ya hema au marquee.'],
+      dateLabel: ['Event / hire date (optional)', 'Tarehe ya tukio / kukodisha (hiari)'],
+      quantityLabel: ['Tent size / guest capacity', 'Ukubwa wa hema / uwezo wa wageni'],
+      quantityPlaceholder: ['e.g. 10 × 20 m, 150 guests or required coverage', 'mf. mita 10 × 20, wageni 150 au eneo linalohitajika'],
+      frequencyLabel: ['Hire period / setup timing', 'Kipindi cha kukodisha / muda wa maandalizi'],
+      frequencyPlaceholder: ['e.g. one day, weekend; setup the previous evening', 'mf. siku moja, wikendi; maandalizi jioni iliyotangulia'],
+      notesPlaceholder: ['Mention ground conditions, access for delivery, side covers, flooring or other setup needs.', 'Taja hali ya eneo, njia ya kuingiza vifaa, kuta za hema, sakafu au mahitaji mengine ya maandalizi.']
+    },
+    seating: {
+      contextLabel: ['Event / venue type', 'Aina ya tukio / ukumbi'],
+      contextPlaceholder: ['e.g. wedding, meeting, conference or outdoor gathering', 'mf. harusi, kikao, mkutano au mkusanyiko wa nje'],
+      contextHint: ['Tell us the type of event and how the seating will be arranged.', 'Eleza aina ya tukio na mpangilio wa viti unaohitajika.'],
+      dateLabel: ['Event / delivery date (optional)', 'Tarehe ya tukio / kupeleka vifaa (hiari)'],
+      quantityLabel: ['Chair / table quantities or capacity', 'Idadi ya viti / meza au uwezo'],
+      quantityPlaceholder: ['e.g. 120 chairs, 10 tables, 8 tablecloths', 'mf. viti 120, meza 10, vitambaa 8'],
+      frequencyLabel: ['Hire period / setup requirements', 'Kipindi cha kukodisha / maandalizi'],
+      frequencyPlaceholder: ['e.g. one day; deliver by 7:00 AM and collect next day', 'mf. siku moja; peleka saa 1 asubuhi na chukua kesho'],
+      notesPlaceholder: ['Include preferred chair or table arrangement, delivery access and collection instructions.', 'Taja mpangilio wa viti au meza, njia ya kupeleka vifaa na maelekezo ya kuvichukua.']
+    },
+    toilets: {
+      contextLabel: ['Event / site type', 'Aina ya tukio / eneo'],
+      contextPlaceholder: ['e.g. outdoor event, construction site or public gathering', 'mf. tukio la nje, eneo la ujenzi au mkusanyiko wa umma'],
+      contextHint: ['Tell us where the mobile toilets will be placed and the type of use.', 'Eleza mahali vyoo vinavyohamishika vitawekwa na matumizi yake.'],
+      dateLabel: ['Required delivery date (optional)', 'Tarehe ya kuhitaji kupelekewa (hiari)'],
+      quantityLabel: ['Number of units / expected users', 'Idadi ya vyoo / watumiaji wanaotarajiwa'],
+      quantityPlaceholder: ['e.g. 2 units for 150 guests', 'mf. vyoo 2 kwa wageni 150'],
+      frequencyLabel: ['Hire period / servicing needs', 'Kipindi cha kukodisha / mahitaji ya usafi'],
+      frequencyPlaceholder: ['e.g. 2 days; daily cleaning or servicing required', 'mf. siku 2; usafi au huduma ya kila siku inahitajika'],
+      notesPlaceholder: ['Mention site access, placement area, water or servicing arrangements and any special requirements.', 'Taja njia ya kufika eneo, mahali pa kuweka vyoo, maji au mpango wa usafi na mahitaji maalum.']
+    },
+    cleaning: {
+      contextLabel: ['Premises type / facility', 'Aina ya jengo / eneo'],
+      contextPlaceholder: ['e.g. office, home, hotel, school, washroom or warehouse', 'mf. ofisi, nyumba, hoteli, shule, choo au ghala'],
+      contextHint: ['Describe the premises and the areas that need cleaning or hygiene support.', 'Eleza jengo na maeneo yanayohitaji usafi au huduma za afya ya mazingira.'],
+      dateLabel: ['Preferred service start date (optional)', 'Tarehe unayopendelea kuanza huduma (hiari)'],
+      quantityLabel: ['Approx. floor area / rooms', 'Ukubwa wa eneo / idadi ya vyumba'],
+      quantityPlaceholder: ['e.g. 500 m², 12 rooms, 3 floors', 'mf. mita za mraba 500, vyumba 12, ghorofa 3'],
+      frequencyLabel: ['Cleaning frequency / service schedule', 'Marudio ya usafi / ratiba ya huduma'],
+      frequencyPlaceholder: ['e.g. one-off, daily, 3 times weekly or monthly', 'mf. mara moja, kila siku, mara 3 kwa wiki au kila mwezi'],
+      notesPlaceholder: ['Mention the areas involved, current condition, waste or washroom needs, preferred service hours and access arrangements.', 'Taja maeneo husika, hali yake, mahitaji ya taka au vyoo, muda unaopendelea na utaratibu wa kufika.']
+    },
+    pest: {
+      contextLabel: ['Pest / issue to address', 'Mdudu / tatizo linalohitaji kushughulikiwa'],
+      contextPlaceholder: ['e.g. termites, cockroaches, rodents, mosquitoes or unknown pests', 'mf. mchwa, mende, panya, mbu au wadudu wasiojulikana'],
+      contextHint: ['Tell the team what you have noticed and where the problem occurs.', 'Eleza ulichoona na mahali tatizo linapotokea.'],
+      dateLabel: ['Preferred inspection / treatment date (optional)', 'Tarehe unayopendelea ya ukaguzi / tiba (hiari)'],
+      quantityLabel: ['Affected area / premises size', 'Eneo lililoathirika / ukubwa wa jengo'],
+      quantityPlaceholder: ['e.g. 4 rooms, 800 m², indoor and outdoor areas', 'mf. vyumba 4, mita za mraba 800, ndani na nje'],
+      frequencyLabel: ['Treatment timing / urgency', 'Muda wa tiba / uharaka'],
+      frequencyPlaceholder: ['e.g. urgent, this week, after inspection or periodic treatment', 'mf. haraka, wiki hii, baada ya ukaguzi au tiba ya mara kwa mara'],
+      notesPlaceholder: ['Describe signs of the pest, affected rooms or outdoor areas, previous treatment and any safety or access considerations.', 'Eleza dalili za wadudu, vyumba au maeneo ya nje yaliyoathirika, tiba zilizofanyika na masuala ya usalama au kufika eneo.']
+    },
+    supplies: {
+      contextLabel: ['Products / supplies needed', 'Bidhaa / vifaa vinavyohitajika'],
+      contextPlaceholder: ['e.g. tissue, soap, disinfectant, bin liners or cleaning chemicals', 'mf. tissue, sabuni, dawa ya kuua vijidudu, mifuko ya taka au kemikali za usafi'],
+      contextHint: ['List the product types, brands or specifications where known.', 'Orodhesha aina za bidhaa, chapa au vipimo unapovijua.'],
+      dateLabel: ['First delivery date (optional)', 'Tarehe ya kwanza ya kupeleka bidhaa (hiari)'],
+      quantityLabel: ['Quantity / pack size', 'Idadi / ukubwa wa kifungashio'],
+      quantityPlaceholder: ['e.g. 20 cartons, 50 litres, 100 packs', 'mf. katoni 20, lita 50, pakiti 100'],
+      frequencyLabel: ['Delivery / replenishment schedule', 'Ratiba ya kupeleka / kujaza bidhaa'],
+      frequencyPlaceholder: ['e.g. one delivery, weekly, monthly or on demand', 'mf. mzigo mmoja, kila wiki, kila mwezi au kwa mahitaji'],
+      notesPlaceholder: ['Include preferred brands, specifications, packaging, delivery instructions or any product requirements.', 'Taja chapa unazopendelea, vipimo, vifungashio, maelekezo ya kupeleka au mahitaji ya bidhaa.']
+    },
+    garden: {
+      contextLabel: ['Site / garden type', 'Aina ya eneo / bustani'],
+      contextPlaceholder: ['e.g. office grounds, residential garden, hotel or compound', 'mf. eneo la ofisi, bustani ya makazi, hoteli au kiwanja'],
+      contextHint: ['Describe the grounds and the kind of maintenance required.', 'Eleza eneo na aina ya utunzaji unaohitajika.'],
+      dateLabel: ['Preferred maintenance start date (optional)', 'Tarehe unayopendelea kuanza utunzaji (hiari)'],
+      quantityLabel: ['Approx. garden / grounds area', 'Ukubwa wa bustani / eneo'],
+      quantityPlaceholder: ['e.g. 300 m², front and back garden, full compound', 'mf. mita za mraba 300, bustani ya mbele na nyuma, kiwanja kizima'],
+      frequencyLabel: ['Maintenance frequency', 'Marudio ya utunzaji'],
+      frequencyPlaceholder: ['e.g. weekly, twice monthly or seasonal', 'mf. kila wiki, mara mbili kwa mwezi au kwa msimu'],
+      notesPlaceholder: ['Mention lawn care, pruning, planting, waste removal, irrigation or other requested work.', 'Taja utunzaji wa nyasi, kupogoa, kupanda, kuondoa taka, umwagiliaji au kazi nyingine.']
+    },
+    property: {
+      contextLabel: ['Property / enquiry type', 'Aina ya mali / swali'],
+      contextPlaceholder: ['e.g. property purchase, sale, lease or management enquiry', 'mf. kununua, kuuza, kukodisha au kusimamia mali'],
+      contextHint: ['Briefly describe the property or real-estate enquiry.', 'Eleza kwa kifupi mali au swali lako la masuala ya mali isiyohamishika.'],
+      dateLabel: ['Preferred contact / viewing date (optional)', 'Tarehe ya mawasiliano / kutembelea (hiari)'],
+      quantityLabel: ['Property size / units', 'Ukubwa wa mali / idadi ya nyumba au vitengo'],
+      quantityPlaceholder: ['e.g. plot size, number of units or property location', 'mf. ukubwa wa kiwanja, idadi ya nyumba au eneo la mali'],
+      frequencyLabel: ['Preferred timeline', 'Muda unaopendelea'],
+      frequencyPlaceholder: ['e.g. immediately, within 3 months or flexible', 'mf. mara moja, ndani ya miezi 3 au muda wowote'],
+      notesPlaceholder: ['Share the property location, budget range, required features or other details relevant to the enquiry.', 'Taja eneo la mali, kiwango cha bajeti, sifa zinazohitajika au maelezo mengine ya swali lako.']
+    },
+    marketing: {
+      contextLabel: ['Marketing / campaign need', 'Hitaji la masoko / kampeni'],
+      contextPlaceholder: ['e.g. brand awareness, social media, promotion or campaign', 'mf. utambulisho wa chapa, mitandao ya kijamii, matangazo au kampeni'],
+      contextHint: ['Describe the outcome or audience you want to reach.', 'Eleza matokeo au hadhira unayotaka kufikia.'],
+      dateLabel: ['Campaign start date (optional)', 'Tarehe ya kuanza kampeni (hiari)'],
+      quantityLabel: ['Audience / campaign scale', 'Ukubwa wa hadhira / kampeni'],
+      quantityPlaceholder: ['e.g. target audience, platforms or number of locations', 'mf. hadhira lengwa, majukwaa au idadi ya maeneo'],
+      frequencyLabel: ['Campaign period / deadline', 'Kipindi cha kampeni / tarehe ya mwisho'],
+      frequencyPlaceholder: ['e.g. 2 weeks, 1 month or fixed launch date', 'mf. wiki 2, mwezi 1 au tarehe maalum ya uzinduzi'],
+      notesPlaceholder: ['Share your brand, target audience, budget range, platforms and expected deliverables.', 'Taja chapa, hadhira lengwa, kiwango cha bajeti, majukwaa na matokeo unayotarajia.']
+    },
+    mixed: {
+      contextLabel: ['Project / premises type', 'Aina ya mradi / jengo'],
+      contextPlaceholder: ['e.g. event, office, home, commercial premises or outdoor site', 'mf. hafla, ofisi, nyumba, eneo la biashara au eneo la nje'],
+      contextHint: ['You selected services with different requirements. Briefly describe the overall project.', 'Umechagua huduma zenye mahitaji tofauti. Eleza kwa kifupi mradi mzima.'],
+      dateLabel: ['Preferred date / start date (optional)', 'Tarehe unayopendelea / kuanza (hiari)'],
+      quantityLabel: ['Scope, quantities, capacity or area', 'Wigo, idadi, uwezo au ukubwa wa eneo'],
+      quantityPlaceholder: ['Add quantities or measurements for each selected service.', 'Ongeza idadi au vipimo kwa kila huduma uliyochagua.'],
+      frequencyLabel: ['Duration, schedule or frequency', 'Muda, ratiba au marudio'],
+      frequencyPlaceholder: ['Include rental periods, service frequency or deadlines.', 'Taja vipindi vya kukodisha, marudio ya huduma au tarehe za mwisho.'],
+      notesPlaceholder: ['Add any service-by-service requirements, measurements, access details or special instructions.', 'Ongeza mahitaji ya kila huduma, vipimo, maelezo ya kufika eneo au maelekezo maalum.']
+    }
+  };
+
+  const serviceQuoteProfiles = {
+    'mahema-tent-hire': 'tent',
+    'jumping-castles': 'event',
+    'trampolines': 'event',
+    'go-kart-moving-cars': 'event',
+    'face-painting': 'event',
+    'costumed-characters': 'event',
+    'popcorn-live-kitchen': 'event',
+    'cotton-candy-live-kitchen': 'event',
+    'ice-cream-live-kitchen': 'event',
+    'tables-and-tablecloths': 'seating',
+    'mobile-toilets': 'toilets',
+    'chair-rentals': 'seating',
+    'commercial-cleaning': 'cleaning',
+    'domestic-cleaning': 'cleaning',
+    'sanitary-services': 'cleaning',
+    'pest-control': 'pest',
+    'fumigation': 'pest',
+    'hygiene-supplies': 'supplies',
+    'gardening-maintenance': 'garden'
+  };
+
+  function getQuoteProfile() {
+    const items = Array.from(selected.values());
+    if (items.length) {
+      const profiles = Array.from(new Set(items.map(function (item) {
+        return serviceQuoteProfiles[item.serviceId] || 'general';
+      })));
+      return quoteProfiles[profiles.length === 1 ? profiles[0] : 'mixed'];
+    }
+    const businessProfiles = {
+      'mahema-rentals': 'tent',
+      'jumping-castles': 'event',
+      'm-mobile': 'seating',
+      'gabriden-international': 'mixed',
+      'six-stars': 'property',
+      'gi-marketing': 'marketing'
+    };
+    return quoteProfiles[businessProfiles[generalInquiryBusinessId || activeBusiness] || 'general'];
+  }
+
+  function updateQuoteFormProfile() {
+    const profile = getQuoteProfile();
+    if (!profile) return;
+    const languageIndex = language === 'sw' ? 1 : 0;
+    function setText(element, value) {
+      if (element && value) element.textContent = value[languageIndex];
+    }
+    function setPlaceholder(element, value) {
+      if (element && value) element.placeholder = value[languageIndex];
+    }
+    setText(requestContextLabel, profile.contextLabel);
+    setText(requestContextHint, profile.contextHint);
+    setText(requestDateLabel, profile.dateLabel);
+    setText(requestQuantityLabel, profile.quantityLabel);
+    setText(requestFrequencyLabel, profile.frequencyLabel);
+    setPlaceholder(requestContext, profile.contextPlaceholder);
+    setPlaceholder(requestFrequency, profile.frequencyPlaceholder);
+    setPlaceholder(document.querySelector('#request-quantity'), profile.quantityPlaceholder);
+    setPlaceholder(document.querySelector('#request-notes'), profile.notesPlaceholder);
+  }
+
+  function buildQuoteMessage(businessName, routedThroughGroup) {
+    function value(id) {
+      const element = document.querySelector(id);
+      return element ? String(element.value || '').trim() : '';
+    }
+    function fallback(text) {
+      return language === 'sw' ? text[1] : text[0];
+    }
+
+    const name = value('#customer-name');
+    const phone = value('#customer-phone');
+    const email = value('#customer-email');
+    const date = value('#request-date');
+    const context = value('#request-context');
+    const quantity = value('#request-quantity');
+    const frequency = value('#request-frequency');
+    const location = value('#request-location');
+    const notes = value('#request-notes');
+    const profile = getQuoteProfile();
+    const languageIndex = language === 'sw' ? 1 : 0;
     const services = Array.from(selected.values()).map(function (item) {
-      return language === 'sw' ? (item.nameSw || item.nameEn) : item.nameEn;
+      const serviceName = language === 'sw' ? (item.nameSw || item.nameEn) : item.nameEn;
+      const category = language === 'sw' ? (item.categorySw || item.categoryEn) : item.categoryEn;
+      return '• ' + serviceName + (category ? ' — ' + category : '');
     });
     const formattedDate = date
       ? new Date(date + 'T12:00:00').toLocaleDateString(language === 'sw' ? 'sw-TZ' : 'en-TZ', {
           day: 'numeric', month: 'long', year: 'numeric'
         })
       : (language === 'sw' ? 'Haijabainishwa' : 'Not specified');
+    const notProvided = language === 'sw' ? 'Haijabainishwa' : 'Not specified';
+    const noEmail = language === 'sw' ? 'Haijatolewa' : 'Not provided';
+    const contextLabel = profile.contextLabel[languageIndex];
+    const dateLabel = profile.dateLabel[languageIndex].replace(/ \(hiari\)| \(optional\)/, '');
+    const quantityLabel = profile.quantityLabel[languageIndex];
+    const frequencyLabel = profile.frequencyLabel[languageIndex];
 
     if (language === 'sw') {
       return [
+        '*BM GROUP OF COMPANIES*',
+        '*OMBI LA BEI / HUDUMA*',
+        '',
         'Habari ' + businessName + '! Naomba bei kupitia BM Group.',
         '',
-        'Biashara: ' + businessName,
-        'Huduma zilizoombwa:',
-        ...(services.length ? services.map(function (item) { return '• ' + item; }) : ['• Swali la jumla kuhusu biashara hii']),
+        '*Biashara inayohusika:* ' + businessName,
+        ...(routedThroughGroup ? ['*Uelekezaji:* Tafadhali elekeza ombi hili kwa timu ya ' + businessName + '. Ujumbe umetumwa kupitia mawasiliano ya jumla ya BM Group.'] : []),
         '',
-        'Taarifa za mteja',
+        '*Huduma zilizoombwa:*',
+        ...(services.length ? services : ['• Swali la jumla kuhusu biashara hii']),
+        '',
+        '*Maelezo ya mahitaji:*',
+        contextLabel + ': ' + (context || notProvided),
+        dateLabel + ': ' + formattedDate,
+        quantityLabel + ': ' + (quantity || notProvided),
+        frequencyLabel + ': ' + (frequency || notProvided),
+        'Mahali / eneo: ' + (location || notProvided),
+        ...(notes ? ['', '*Maelekezo ya ziada:*', notes] : []),
+        '',
+        '*Mawasiliano ya mteja:*',
         'Jina: ' + name,
         'Simu: ' + phone,
-        'Barua pepe: ' + (email || 'Haijatolewa'),
-        'Tarehe inayohitajika: ' + formattedDate,
-        'Idadi / ukubwa / marudio: ' + (quantity || 'Haijabainishwa'),
-        'Mahali: ' + location,
-        ...(notes ? ['', 'Maelezo ya ziada:', notes] : []),
+        'Barua pepe: ' + (email || noEmail),
         '',
-        'Tafadhali tujulishe upatikanaji, bei na hatua zinazofuata. Asante!'
+        'Tafadhali thibitisha upatikanaji, gharama, wigo wa huduma na hatua zinazofuata. Asante!'
       ].join('\n');
     }
 
     return [
+      '*BM GROUP OF COMPANIES*',
+      '*QUOTATION / SERVICE REQUEST*',
+      '',
       'Hello ' + businessName + '! I would like to request a quotation through BM Group.',
       '',
-      'Business: ' + businessName,
-      'Services requested:',
-      ...(services.length ? services.map(function (item) { return '• ' + item; }) : ['• General inquiry about this business']),
+      '*Business / team:* ' + businessName,
+      ...(routedThroughGroup ? ['*Routing note:* Please direct this request to the ' + businessName + ' team. It has been sent through BM Group’s general contact.'] : []),
       '',
-      'Customer details',
+      '*Services requested:*',
+      ...(services.length ? services : ['• General inquiry about this business']),
+      '',
+      '*Requirements:*',
+      contextLabel + ': ' + (context || notProvided),
+      dateLabel + ': ' + formattedDate,
+      quantityLabel + ': ' + (quantity || notProvided),
+      frequencyLabel + ': ' + (frequency || notProvided),
+      'Location / venue: ' + (location || notProvided),
+      ...(notes ? ['', '*Additional instructions:*', notes] : []),
+      '',
+      '*Customer contact:*',
       'Name: ' + name,
       'Phone: ' + phone,
-      'Email: ' + (email || 'Not provided'),
-      'Date required: ' + formattedDate,
-      'Quantity / size / frequency: ' + (quantity || 'Not specified'),
-      'Location: ' + location,
-      ...(notes ? ['', 'Additional details:', notes] : []),
+      'Email: ' + (email || noEmail),
       '',
-      'Please advise on availability, pricing and next steps. Thank you!'
+      'Please confirm availability, pricing, scope and the next steps. Thank you!'
     ].join('\n');
   }
 
@@ -636,10 +889,15 @@
         return;
       }
 
-      const destination = (businessButton.dataset.businessWhatsapp || document.body.dataset.whatsapp || '').replace(/\D/g, '');
-      const message = buildQuoteMessage(businessName);
+      const businessDestination = (businessButton.dataset.businessWhatsapp || '').replace(/\D/g, '');
+      const groupDestination = (document.body.dataset.whatsapp || '').replace(/\D/g, '');
+      const isValidNumber = function (number) { return number.length >= 8 && number.length <= 15; };
+      const hasBusinessDestination = isValidNumber(businessDestination);
+      const destination = hasBusinessDestination ? businessDestination : groupDestination;
+      const routedThroughGroup = !hasBusinessDestination && isValidNumber(groupDestination);
+      const message = buildQuoteMessage(businessName, routedThroughGroup);
 
-      if (destination.length >= 8 && destination.length <= 15) {
+      if (isValidNumber(destination)) {
         const whatsappUrl = 'https://wa.me/' + destination + '?text=' + encodeURIComponent(message);
         const chatWindow = window.open(whatsappUrl, '_blank');
         if (chatWindow) {
