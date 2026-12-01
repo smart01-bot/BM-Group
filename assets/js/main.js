@@ -5,8 +5,11 @@
   const languageButton = document.querySelector('#language-toggle');
   const menuButton = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.primary-nav');
-  const businessButtons = Array.from(document.querySelectorAll('[data-business-filter]'));
-  const categoryButtons = Array.from(document.querySelectorAll('[data-category-filter]'));
+  const businessSelect = document.querySelector('#business-filter');
+  const categorySelect = document.querySelector('#category-filter');
+  const businessButtons = Array.from(document.querySelectorAll('option[data-business-filter]'));
+  const categoryButtons = Array.from(document.querySelectorAll('option[data-category-filter]'));
+  const businessDetails = document.querySelector('#business-details');
   const cards = Array.from(document.querySelectorAll('.service-card'));
   const search = document.querySelector('#service-search');
   const count = document.querySelector('#service-count');
@@ -57,6 +60,9 @@
     'BM Group service directory': 'Orodha ya huduma za BM Group',
     'Find the service you need.': 'Pata huduma unayohitaji.',
     'Choose a business to explore its current services. Add the services you need to a request, or make a general inquiry about that business.': 'Chagua biashara ili kuona huduma zake zilizopo. Ongeza huduma unazohitaji kwenye ombi, au tuma swali la jumla kuhusu biashara hiyo.',
+    'Business': 'Biashara',
+    'Service category': 'Aina ya huduma',
+    'Search': 'Tafuta',
     'All businesses': 'Biashara zote',
     'Choose a BM Group business.': 'Chagua biashara ya BM Group.',
     'Its available services will appear here. Businesses with details still to come can receive a general inquiry.': 'Huduma zilizopo zitaonekana hapa. Unaweza pia kutuma swali la jumla kuhusu biashara ambayo maelezo yake bado hayajakamilika.',
@@ -166,15 +172,11 @@
 
     const button = getBusinessButton(activeBusiness);
     if (!button || activeBusiness === 'all') {
-      businessSummary.innerHTML = '<strong>' +
-        escapeHtml(language === 'sw' ? 'Chagua biashara ya BM Group.' : 'Choose a BM Group business.') +
-        '</strong> ' +
-        escapeHtml(language === 'sw'
-          ? 'Huduma zilizopo zitaonekana hapa. Unaweza pia kutuma swali la jumla kuhusu biashara ambayo maelezo yake bado hayajakamilika.'
-          : 'Its available services will appear here. Businesses with details still to come can receive a general inquiry.');
+      if (businessDetails) businessDetails.hidden = true;
       if (businessInquiry) businessInquiry.hidden = true;
       return;
     }
+    if (businessDetails) businessDetails.hidden = false;
 
     const name = button.dataset.businessName || '';
     const summary = language === 'sw'
@@ -337,13 +339,9 @@
 
   function setActiveBusiness(id) {
     activeBusiness = id || 'all';
-    businessButtons.forEach(function (button) {
-      button.setAttribute('aria-pressed', String(button.dataset.businessFilter === activeBusiness));
-    });
+    if (businessSelect) businessSelect.value = activeBusiness;
     activeCategory = 'All';
-    categoryButtons.forEach(function (button) {
-      button.setAttribute('aria-pressed', String(button.dataset.categoryFilter === 'All'));
-    });
+    if (categorySelect) categorySelect.value = 'All';
     updateBusinessSummary();
     filterCards();
   }
@@ -382,9 +380,13 @@
         : element.dataset.originalPlaceholder;
     });
 
-    categoryButtons.forEach(function (button) {
-      const label = language === 'sw' ? button.dataset.labelSw : button.dataset.labelEn;
-      if (label) button.textContent = label;
+    businessButtons.forEach(function (option) {
+      const label = language === 'sw' ? option.dataset.labelSw : option.dataset.labelEn;
+      if (label) option.textContent = label;
+    });
+    categoryButtons.forEach(function (option) {
+      const label = language === 'sw' ? option.dataset.labelSw : option.dataset.labelEn;
+      if (label) option.textContent = label;
     });
     const siteDescription = document.querySelector('[data-site-description-en]');
     if (siteDescription) siteDescription.textContent = language === 'sw'
@@ -448,21 +450,18 @@
     });
   }
 
-  businessButtons.forEach(function (button) {
-    button.addEventListener('click', function () {
-      setActiveBusiness(button.dataset.businessFilter);
+  if (businessSelect) {
+    businessSelect.addEventListener('change', function () {
+      setActiveBusiness(businessSelect.value);
     });
-  });
+  }
 
-  categoryButtons.forEach(function (button) {
-    button.addEventListener('click', function () {
-      activeCategory = button.dataset.categoryFilter;
-      categoryButtons.forEach(function (item) {
-        item.setAttribute('aria-pressed', String(item === button));
-      });
+  if (categorySelect) {
+    categorySelect.addEventListener('change', function () {
+      activeCategory = categorySelect.value || 'All';
       filterCards();
     });
-  });
+  }
 
   if (search) search.addEventListener('input', filterCards);
 
