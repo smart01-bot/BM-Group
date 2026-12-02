@@ -797,12 +797,16 @@
   function calendarDurationText(minutes) {
     const copy = calendarLanguage();
     if (minutes <= 0) return '';
-    const hours = minutes / 60;
-    const rounded = Math.round(hours * 10) / 10;
-    const whole = Math.floor(rounded);
-    const fraction = Math.round((rounded - whole) * 10);
-    if (fraction) return whole + '.5 ' + copy.hours;
-    return whole + ' ' + (whole === 1 ? copy.hour : copy.hours);
+    const hours = Math.floor(minutes / 60);
+    const remainder = minutes % 60;
+    if (language === 'sw') {
+      return (hours ? hours + ' saa' : '') +
+        (hours && remainder ? ' ' : '') +
+        (remainder ? remainder + ' dakika' : '');
+    }
+    if (!remainder) return hours + ' ' + (hours === 1 ? copy.hour : copy.hours);
+    if (remainder === 30) return hours + '.5 ' + copy.hours;
+    return (hours ? hours + 'h ' : '') + remainder + 'm';
   }
 
   function renderQuestionField(questionItem, groupType, groupId, fieldIndex) {
@@ -830,8 +834,9 @@
             '<input type="time" id="' + escapeHtml(inputId) + '-finish" data-calendar-end-time></div>' +
           '</div>'
         : '';
+      const hiddenAttributes = attributes.replace('id="' + escapeHtml(inputId) + '" ', '');
       control = '<div class="smart-calendar" data-calendar-root data-calendar-type="' + type + '">' +
-        '<input type="hidden" ' + attributes + ' data-quote-type="' + type + '">' +
+        '<input type="hidden" ' + hiddenAttributes + ' data-quote-type="' + type + '">' +
         '<div class="calendar-selection-row">' +
           '<button type="button" class="calendar-trigger" id="' + escapeHtml(inputId) + '" data-calendar-toggle aria-expanded="false">' +
             '<span class="calendar-trigger-icon" aria-hidden="true">▦</span>' +
@@ -1116,7 +1121,7 @@
       if (quoteType === 'date') return formatCalendarDate(values.start);
       if (quoteType === 'date-range') {
         if (!values.start) return '';
-        if (!values.end) return formatCalendarDate(values.start) + ' (end date not selected)';
+        if (!values.end) return formatCalendarDate(values.start) + ' (' + calendarLanguage().chooseEnd.toLowerCase() + ')';
         const first = parseLocalDate(values.start);
         const last = parseLocalDate(values.end);
         const days = Math.round((last.getTime() - first.getTime()) / 86400000) + 1;
