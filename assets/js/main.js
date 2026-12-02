@@ -1254,6 +1254,77 @@
     ].join('\n');
   }
 
+  function buildOrderRegisterPayload(businessIds, message) {
+    const customer = {
+      name: (document.querySelector('#customer-name') || {}).value || '',
+      phone: (document.querySelector('#customer-phone') || {}).value || '',
+      email: (document.querySelector('#customer-email') || {}).value || ''
+    };
+    const services = Array.from(selected.values()).map(function (item) {
+      return {
+        business: getBusinessName(item.businessId),
+        name: language === 'sw' ? (item.nameSw || item.nameEn) : item.nameEn,
+        category: language === 'sw' ? (item.categorySw || item.categoryEn) : item.categoryEn
+      };
+    });
+    const requirements = serviceRequirements
+      ? Array.from(serviceRequirements.querySelectorAll('[data-quote-field]')).map(function (field) {
+          const item = field.dataset.quoteGroupType === 'service'
+            ? selected.get(field.dataset.quoteGroupId)
+            : null;
+          const answer = formatRequirementValue(field);
+          if (!answer) return null;
+          return {
+            business: item ? getBusinessName(item.businessId) : getBusinessName(generalInquiryBusinessId),
+            service: item ? (language === 'sw' ? (item.nameSw || item.nameEn) : item.nameEn) : 'General inquiry',
+            label: field.dataset.quoteLabel || '',
+            value: answer,
+            type: field.dataset.quoteType || field.type || 'text'
+          };
+        }).filter(Boolean)
+      : [];
+    return {
+      customer: customer,
+      businesses: businessIds.map(getBusinessName),
+      services: services,
+      requirements: requirements,
+      location: (document.querySelector('#request-location') || {}).value || '',
+      additionalNotes: (document.querySelector('#request-notes') || {}).value || '',
+      language: language,
+      whatsappMessage: message,
+      whatsappHandoff: 'Prepared — customer must still tap Send in WhatsApp',
+      website: (document.querySelector('#company-website') || {}).value || ''
+    };
+  }
+
+  function sendOrderRegisterRecord(payload) {
+    const endpoint = String(document.body.dataset.orderRegisterUrl || '').trim();
+    if (!endpoint) return false;
+    if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec(?:\?.*)?$/.test(endpoint)) return false;
+
+    try {
+      const body = JSON.stringify(payload);
+      const data = new Blob([body], { type: 'text/plain;charset=UTF-8' });
+      if (navigator.sendBeacon && navigator.sendBeacon(endpoint, data)) return true;
+
+      if (window.fetch) {
+        window.fetch(endpoint, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+          body: body,
+          keepalive: true
+        }).catch(function () {
+          /* WhatsApp remains available even if the optional register cannot be reached. */
+        });
+        return true;
+      }
+    } catch (error) {
+      /* The optional register must never prevent the quotation from opening. */
+    }
+    return false;
+  }
+
   if (quoteForm) {
     quoteForm.addEventListener('submit', function (event) {
       event.preventDefault();
@@ -1289,6 +1360,7 @@
       const routedThroughGroup = useGroupContact && isValidNumber(groupDestination);
       const businessName = businessNames.join(' · ');
       const message = buildQuoteMessage(businessName, routedThroughGroup);
+      sendOrderRegisterRecord(buildOrderRegisterPayload(businessIds, message));
 
       if (isValidNumber(destination)) {
         const whatsappUrl = 'https://wa.me/' + destination + '?text=' + encodeURIComponent(message);
