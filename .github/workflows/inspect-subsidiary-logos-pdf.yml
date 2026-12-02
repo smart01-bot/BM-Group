@@ -1,0 +1,58 @@
+name: Inspect subsidiary logos PDF
+
+on:
+  push:
+    branches:
+      - inspect-subsidiary-logos-pdf
+
+permissions:
+  contents: read
+
+jobs:
+  extract-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Install PDF tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+          python -m pip install --quiet pillow
+      - name: Render and extract PDF assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          PDF="Document from Raymond LOGOS UGLY BUT LOGOS.pdf"
+          mkdir -p review/pages review/embedded
+          pdfinfo "$PDF" | tee review/pdfinfo.txt
+          pdftotext -layout "$PDF" review/extracted-text.txt || true
+          pdfimages -list "$PDF" > review/embedded-image-list.txt
+          pdfimages -all "$PDF" review/embedded/image
+          pdftoppm -jpeg -jpegopt quality=88 -r 130 "$PDF" review/pages/page
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image, ImageOps, ImageDraw
+          files = sorted(Path("review/pages").glob("page-*.jpg"))
+          thumbs = []
+          for p in files:
+              im = Image.open(p).convert("RGB")
+              im.thumbnail((360, 460))
+              tile = Image.new("RGB", (380, 500), "white")
+              tile.paste(im, ((380-im.width)//2, 25))
+              ImageDraw.Draw(tile).text((12, 6), p.stem, fill="black")
+              thumbs.append(tile)
+          cols = 3
+          rows = (len(thumbs)+cols-1)//cols
+          sheet = Image.new("RGB", (cols*380, rows*500), "#dddddd")
+          for i, tile in enumerate(thumbs):
+              sheet.paste(tile, ((i%cols)*380, (i//cols)*500))
+          sheet.save("review/contact-sheet.jpg", quality=88)
+          print(f"Rendered {len(files)} page(s)")
+          PY
+      - name: Upload inspection previews
+        uses: actions/upload-artifact@v4
+        with:
+          name: subsidiary-logos-pdf-review
+          path: review/
+          retention-days: 1
