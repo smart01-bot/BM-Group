@@ -131,9 +131,8 @@
   description: Chair rentals through M Mobile LTD.
   description_sw: Ukodishaji wa viti kupitia M Mobile LTD.
   icon: "🪑"
-  image: assets/images/bm-group-assets-2/BM%20GROUP%20ASSET%202/pexels-michelangelo-buonarroti-4176367.jpg
-  image_alt: Illustrative venue photograph from the BM Group image library.
-  image_alt: Event seating arranged for guests
+  image: assets/images/pexels-otc_lens-1093389120-20680125.jpg
+  image_alt: Chairs arranged for an event.
 - id: commercial-cleaning
   business: gabriden-international
   name: Commercial cleaning
