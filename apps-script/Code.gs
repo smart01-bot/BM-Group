@@ -19,6 +19,7 @@ function setupOrderRegister() {
     throw new Error('Open Apps Script from the BM Group Google Sheet (Extensions > Apps Script).');
   }
   spreadsheet.setSpreadsheetTimeZone('Africa/Dar_es_Salaam');
+  PropertiesService.getScriptProperties().setProperty('SPREADSHEET_ID', spreadsheet.getId());
   const sheet = getOrCreateRequestsSheet_(spreadsheet);
   sheet.setFrozenRows(1);
   sheet.getRange(1, 1, 1, REQUEST_HEADERS.length)
@@ -91,8 +92,9 @@ function doPost(e) {
     }).filter(Boolean);
 
     lock.waitLock(10000);
-    const spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
-    if (!spreadsheet) throw new Error('The Apps Script must be bound to the BM Group register sheet.');
+    const spreadsheetId = PropertiesService.getScriptProperties().getProperty('SPREADSHEET_ID');
+    if (!spreadsheetId) throw new Error('Run setupOrderRegister() once from the bound Sheet first.');
+    const spreadsheet = SpreadsheetApp.openById(spreadsheetId);
     const sheet = getOrCreateRequestsSheet_(spreadsheet);
 
     const cache = CacheService.getScriptCache();
