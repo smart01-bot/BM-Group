@@ -93,6 +93,7 @@
     'Additional information (optional)': 'Maelezo ya ziada (hiari)',
     'Prepare request in WhatsApp': 'Andaa ombi kwenye WhatsApp',
     'WhatsApp will open with your request ready to review. Check the details and tap Send to submit it to the business.': 'WhatsApp itafunguka na ombi lako tayari kwa ukaguzi. Hakiki maelezo kisha bonyeza Tuma ili kulifikisha kwa biashara husika.',
+    'Your contact and request details are used by BM Group to respond to your enquiry and prepare a quotation.': 'Taarifa zako za mawasiliano na ombi zitatumiwa na BM Group kujibu maulizo yako na kuandaa bei.',
     'Location / venue *': 'Mahali / eneo la tukio *',
     'Additional instructions or requirements': 'Maelekezo au mahitaji ya ziada',
     'Select a business and its services above, share your requirements, and send a focused inquiry to the relevant business contact. Requests are prepared in WhatsApp for you to review and send.': 'Chagua biashara na huduma zake hapo juu, toa mahitaji yako, kisha tuma maulizo kwa mawasiliano ya biashara husika. Ombi litaandaliwa WhatsApp ili ulipitie na kulituma.',
