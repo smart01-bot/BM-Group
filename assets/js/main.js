@@ -755,7 +755,7 @@
       clear: 'Futa',
       close: 'Funga kalenda',
       open: 'Fungua kalenda',
-      weekdays: ['Jt', 'Jn', 'Jt', 'Al', 'Ij', 'Jm', 'Jp']
+      weekdays: ['Jmt', 'Jnn', 'Jtn', 'Alh', 'Iju', 'Jms', 'Jpl']
     }
   };
 
