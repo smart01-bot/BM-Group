@@ -573,64 +573,61 @@
     'mahema-tent-hire': [
       Q(['What is the tent or marquee for?', 'Hema / marquee itatumika kwa shughuli gani?'], ['e.g. wedding, market or conference', 'mf. harusi, soko au mkutano']),
       Q(['Required size or guest capacity', 'Ukubwa au uwezo wa wageni'], ['e.g. 10 × 20 m or 150 guests', 'mf. mita 10 × 20 au wageni 150']),
-      Q(['Hire period', 'Kipindi cha kukodisha'], ['e.g. one day, weekend or one week', 'mf. siku moja, wikendi au wiki moja']),
+      Q(['Hire period', 'Kipindi cha kukodisha'], ['Choose the first and last hire dates', 'Chagua tarehe ya kuanza na kumaliza kukodisha'], 'date-range'),
       Q(['Setup / delivery timing', 'Muda wa maandalizi / kupeleka'], ['e.g. setup the evening before', 'mf. maandalizi jioni iliyotangulia'])
     ],
     'jumping-castles': [
       Q(['What is the occasion?', 'Tukio ni la aina gani?'], ['e.g. birthday, school fun day or family event', 'mf. siku ya kuzaliwa, hafla ya shule au familia']),
       Q(['Expected number of children', 'Idadi ya watoto wanaotarajiwa'], ['Approximate number', 'Idadi kwa makadirio'], 'number'),
-      Q(['Event date and duration', 'Tarehe na muda wa tukio'], ['e.g. 14 June, 4 hours', 'mf. tarehe 14 Juni, saa 4'])
+      Q(['Event date and duration', 'Tarehe na muda wa tukio'], ['Choose the date and event start / finish times', 'Chagua tarehe na muda wa kuanza / kumaliza tukio'], 'event')
     ],
     'trampolines': [
       Q(['What is the occasion?', 'Tukio ni la aina gani?'], ['e.g. birthday, school event or family day', 'mf. siku ya kuzaliwa, hafla ya shule au siku ya familia']),
       Q(['Age group / expected users', 'Umri / idadi ya watakaotumia'], ['e.g. children aged 6–12; about 20 users', 'mf. watoto wa miaka 6–12; takriban watu 20']),
-      Q(['Event date', 'Tarehe ya tukio'], ['', ''], 'date'),
+      Q(['Event date and duration', 'Tarehe na muda wa tukio'], ['Choose the date and event start / finish times', 'Chagua tarehe na muda wa kuanza / kumaliza tukio'], 'event'),
     ],
     'go-kart-moving-cars': [
       Q(['What is the occasion?', 'Tukio ni la aina gani?'], ['e.g. birthday, school event or family day', 'mf. siku ya kuzaliwa, hafla ya shule au siku ya familia']),
       Q(['Participants and age group', 'Washiriki na umri wao'], ['e.g. 15 children aged 7–12', 'mf. watoto 15 wenye miaka 7–12']),
-      Q(['Event date', 'Tarehe ya tukio'], ['', ''], 'date'),
+      Q(['Event date and duration', 'Tarehe na muda wa tukio'], ['Choose the date and service start / finish times', 'Chagua tarehe na muda wa kuanza / kumaliza huduma'], 'event'),
     ],
     'face-painting': [
       Q(['Approximate number of children', 'Idadi ya watoto kwa makadirio'], ['Number expected to participate', 'Idadi inayotarajiwa'], 'number'),
       Q(['Age group', 'Umri wa watoto'], ['e.g. under 5, 5–10 or mixed', 'mf. chini ya miaka 5, miaka 5–10 au umri tofauti']),
-      Q(['Event date and service hours', 'Tarehe na muda wa huduma'], ['e.g. 10 AM–2 PM', 'mf. saa 4 asubuhi–10 alasiri']),
+      Q(['Event date and service hours', 'Tarehe na muda wa huduma'], ['Choose the date and service start / finish times', 'Chagua tarehe na muda wa kuanza / kumaliza huduma'], 'event'),
     ],
     'costumed-characters': [
       Q(['Which character or costume would you prefer?', 'Unapendelea mhusika au vazi gani?'], ['e.g. superhero, clown or a specific character', 'mf. shujaa, mcheshi au mhusika maalum']),
       Q(['Age group of the audience', 'Umri wa hadhira'], ['e.g. toddlers, school children or mixed', 'mf. watoto wadogo, wa shule au umri tofauti']),
-      Q(['Event date and appearance time', 'Tarehe ya tukio na muda wa kuonekana'], ['e.g. 2:00 PM', 'mf. saa 8 alasiri']),
+      Q(['Event date and appearance time', 'Tarehe ya tukio na muda wa kuonekana'], ['Choose the date and appearance start / finish times', 'Chagua tarehe na muda wa kuanza / kumaliza'], 'event'),
     ],
     'popcorn-live-kitchen': [
       Q(['Expected servings', 'Idadi ya mgao unaotarajiwa'], ['Approximate number of servings', 'Idadi ya mgao kwa makadirio'], 'number'),
-      Q(['Event date', 'Tarehe ya tukio'], ['', ''], 'date'),
-      Q(['Serving hours / duration', 'Muda wa kutoa huduma'], ['e.g. 11 AM–4 PM', 'mf. saa 5 asubuhi–10 alasiri']),
+      Q(['Event date and serving hours', 'Tarehe ya tukio na muda wa kutoa huduma'], ['Choose the date and service start / finish times', 'Chagua tarehe na muda wa kuanza / kumaliza huduma'], 'event'),
     ],
     'cotton-candy-live-kitchen': [
       Q(['Expected servings', 'Idadi ya mgao unaotarajiwa'], ['Approximate number of servings', 'Idadi ya mgao kwa makadirio'], 'number'),
-      Q(['Event date', 'Tarehe ya tukio'], ['', ''], 'date'),
-      Q(['Serving hours / duration', 'Muda wa kutoa huduma'], ['e.g. 2 hours in the afternoon', 'mf. saa 2 wakati wa alasiri']),
+      Q(['Event date and serving hours', 'Tarehe ya tukio na muda wa kutoa huduma'], ['Choose the date and service start / finish times', 'Chagua tarehe na muda wa kuanza / kumaliza huduma'], 'event'),
     ],
     'ice-cream-live-kitchen': [
       Q(['Expected servings', 'Idadi ya mgao unaotarajiwa'], ['Approximate number of servings', 'Idadi ya mgao kwa makadirio'], 'number'),
-      Q(['Event date', 'Tarehe ya tukio'], ['', ''], 'date'),
-      Q(['Serving hours / duration', 'Muda wa kutoa huduma'], ['e.g. 1 PM–5 PM', 'mf. saa 7 mchana–11 jioni']),
+      Q(['Event date and serving hours', 'Tarehe ya tukio na muda wa kutoa huduma'], ['Choose the date and service start / finish times', 'Chagua tarehe na muda wa kuanza / kumaliza huduma'], 'event'),
     ],
     'tables-and-tablecloths': [
       Q(['Number of tables required', 'Idadi ya meza zinazohitajika'], ['Approximate quantity', 'Idadi kwa makadirio'], 'number'),
       Q(['Table sizes or preferred arrangement', 'Ukubwa wa meza au mpangilio unaopendelea'], ['e.g. round tables or banquet style', 'mf. meza za duara au mpangilio wa karamu']),
-      Q(['Event / delivery date', 'Tarehe ya tukio / kupeleka vifaa'], ['', ''], 'date'),
+      Q(['Event / delivery and collection dates', 'Tarehe za tukio / kupeleka na kuchukua vifaa'], ['Choose the first and last dates needed', 'Chagua tarehe ya kwanza na ya mwisho ya matumizi'], 'date-range'),
     ],
     'mobile-toilets': [
       Q(['Number of toilet units required', 'Idadi ya vyoo vinavyohitajika'], ['Approximate quantity', 'Idadi kwa makadirio'], 'number'),
       Q(['Expected number of users', 'Idadi ya watumiaji wanaotarajiwa'], ['Approximate attendance / users', 'Idadi ya watumiaji kwa makadirio'], 'number'),
-      Q(['Delivery date and hire period', 'Tarehe ya kupeleka na kipindi cha kukodisha'], ['e.g. 20 June for 3 days', 'mf. tarehe 20 Juni kwa siku 3']),
+      Q(['Delivery date and hire period', 'Tarehe ya kupeleka na kipindi cha kukodisha'], ['Choose the delivery date and final hire date', 'Chagua tarehe ya kupeleka na tarehe ya mwisho ya kukodisha'], 'date-range'),
       Q(['Cleaning / servicing frequency', 'Marudio ya usafi / huduma'], ['e.g. daily, twice daily or not sure', 'mf. kila siku, mara mbili kwa siku au sijui'])
     ],
     'chair-rentals': [
       Q(['Number of chairs required', 'Idadi ya viti vinavyohitajika'], ['Approximate quantity', 'Idadi kwa makadirio'], 'number'),
       Q(['Event type / seating arrangement', 'Aina ya tukio / mpangilio wa viti'], ['e.g. theatre, classroom or banquet', 'mf. ukumbi wa maonyesho, darasa au karamu']),
-      Q(['Delivery / event date', 'Tarehe ya kupeleka vifaa / tukio'], ['', ''], 'date'),
+      Q(['Delivery / collection dates', 'Tarehe za kupeleka / kuchukua vifaa'], ['Choose the first and last dates needed', 'Chagua tarehe za kuanza na kumaliza matumizi'], 'date-range'),
     ],
     'commercial-cleaning': [
       Q(['Type of commercial premises', 'Aina ya jengo la biashara'], ['e.g. office, hotel, school, shop or warehouse', 'mf. ofisi, hoteli, shule, duka au ghala']),
@@ -686,7 +683,7 @@
     'mahema-rentals': [
       Q(['What would you like to rent?', 'Ungependa kukodisha nini?'], ['Describe the tent or event setup', 'Eleza hema au mpangilio wa tukio']),
       Q(['Approximate size / capacity', 'Ukubwa / uwezo kwa makadirio'], ['e.g. guest count or covered area', 'mf. idadi ya wageni au eneo la kufunika']),
-      Q(['Preferred date / hire period', 'Tarehe / kipindi cha kukodisha'], ['Share date and number of days', 'Taja tarehe na idadi ya siku'])
+      Q(['Preferred date / hire period', 'Tarehe / kipindi cha kukodisha'], ['Choose the first and last hire dates', 'Chagua tarehe ya kuanza na kumaliza kukodisha'], 'date-range')
     ],
     'jumping-castles': [
       Q(['What kind of event are you planning?', 'Unaandaa tukio la aina gani?'], ['e.g. birthday, school event or family day', 'mf. siku ya kuzaliwa, hafla ya shule au familia']),
@@ -696,7 +693,7 @@
     'm-mobile': [
       Q(['What is the event or seating need?', 'Tukio au hitaji la viti ni lipi?'], ['e.g. wedding, meeting or ceremony', 'mf. harusi, kikao au sherehe']),
       Q(['Approximate number of chairs', 'Idadi ya viti kwa makadirio'], ['Number required', 'Idadi inayohitajika'], 'number'),
-      Q(['Event date / hire period', 'Tarehe ya tukio / kipindi cha kukodisha'], ['Share date and duration', 'Taja tarehe na muda'])
+      Q(['Event date / hire period', 'Tarehe ya tukio / kipindi cha kukodisha'], ['Choose the first and last hire dates', 'Chagua tarehe ya kuanza na kumaliza kukodisha'], 'date-range')
     ],
     'gabriden-international': [
       Q(['What service or support do you need?', 'Unahitaji huduma au msaada gani?'], ['e.g. cleaning, hygiene, pest control or gardening', 'mf. usafi, afya ya mazingira, udhibiti wa wadudu au bustani']),
@@ -719,6 +716,95 @@
     return String(value || '').replace(/[^a-zA-Z0-9_-]/g, '-');
   }
 
+  const calendarCopy = {
+    en: {
+      chooseDate: 'Choose a date',
+      chooseRange: 'Choose a start and end date',
+      chooseEnd: 'Now choose the end date',
+      pickEvent: 'Choose your event date',
+      smart: 'SMART CALENDAR',
+      today: 'Today',
+      start: 'Start time',
+      finish: 'Finish time',
+      pickTimes: 'Choose start and finish times to calculate the duration',
+      duration: 'Duration',
+      day: 'day',
+      days: 'days',
+      hour: 'hour',
+      hours: 'hours',
+      clear: 'Clear',
+      close: 'Close calendar',
+      open: 'Open calendar',
+      weekdays: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su']
+    },
+    sw: {
+      chooseDate: 'Chagua tarehe',
+      chooseRange: 'Chagua tarehe ya kuanza na kumaliza',
+      chooseEnd: 'Sasa chagua tarehe ya mwisho',
+      pickEvent: 'Chagua tarehe ya tukio',
+      smart: 'KALENDA MAHIRI',
+      today: 'Leo',
+      start: 'Muda wa kuanza',
+      finish: 'Muda wa kumaliza',
+      pickTimes: 'Chagua muda wa kuanza na kumaliza ili kuhesabu muda wa huduma',
+      duration: 'Muda',
+      day: 'siku',
+      days: 'siku',
+      hour: 'saa',
+      hours: 'saa',
+      clear: 'Futa',
+      close: 'Funga kalenda',
+      open: 'Fungua kalenda',
+      weekdays: ['Jt', 'Jn', 'Jt', 'Al', 'Ij', 'Jm', 'Jp']
+    }
+  };
+
+  function calendarLanguage() {
+    return calendarCopy[language === 'sw' ? 'sw' : 'en'];
+  }
+
+  function localDateISO(date) {
+    return date.getFullYear() + '-' +
+      String(date.getMonth() + 1).padStart(2, '0') + '-' +
+      String(date.getDate()).padStart(2, '0');
+  }
+
+  function parseLocalDate(iso) {
+    if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
+    const parts = iso.split('-').map(Number);
+    return new Date(parts[0], parts[1] - 1, parts[2], 12, 0, 0, 0);
+  }
+
+  function formatCalendarDate(iso) {
+    const date = parseLocalDate(iso);
+    if (!date) return '';
+    return date.toLocaleDateString(language === 'sw' ? 'sw-TZ' : 'en-TZ', {
+      day: 'numeric', month: 'short', year: 'numeric'
+    });
+  }
+
+  function parseCalendarValue(value, type) {
+    const parts = String(value || '').split('|');
+    if (type === 'date-range') {
+      return { start: parts[0] || '', end: parts[1] || '', startTime: '', endTime: '' };
+    }
+    if (type === 'event') {
+      return { start: parts[0] || '', end: '', startTime: parts[1] || '', endTime: parts[2] || '' };
+    }
+    return { start: parts[0] || '', end: '', startTime: '', endTime: '' };
+  }
+
+  function calendarDurationText(minutes) {
+    const copy = calendarLanguage();
+    if (minutes <= 0) return '';
+    const hours = minutes / 60;
+    const rounded = Math.round(hours * 10) / 10;
+    const whole = Math.floor(rounded);
+    const fraction = Math.round((rounded - whole) * 10);
+    if (fraction) return whole + '.5 ' + copy.hours;
+    return whole + ' ' + (whole === 1 ? copy.hour : copy.hours);
+  }
+
   function renderQuestionField(questionItem, groupType, groupId, fieldIndex) {
     const languageIndex = language === 'sw' ? 1 : 0;
     const fieldKey = groupId + ':' + fieldIndex;
@@ -732,13 +818,242 @@
     let control;
     if (questionItem.type === 'textarea') {
       control = '<textarea ' + attributes + ' rows="2"></textarea>';
+    } else if (questionItem.type === 'date' || questionItem.type === 'date-range' || questionItem.type === 'event') {
+      const type = questionItem.type;
+      const copy = calendarLanguage();
+      const initialLabel = type === 'date-range' ? copy.chooseRange : (type === 'event' ? copy.pickEvent : copy.chooseDate);
+      const timeControls = type === 'event'
+        ? '<div class="calendar-time-grid">' +
+            '<div><label for="' + escapeHtml(inputId) + '-start">' + escapeHtml(copy.start) + '</label>' +
+            '<input type="time" id="' + escapeHtml(inputId) + '-start" data-calendar-start-time></div>' +
+            '<div><label for="' + escapeHtml(inputId) + '-finish">' + escapeHtml(copy.finish) + '</label>' +
+            '<input type="time" id="' + escapeHtml(inputId) + '-finish" data-calendar-end-time></div>' +
+          '</div>'
+        : '';
+      control = '<div class="smart-calendar" data-calendar-root data-calendar-type="' + type + '">' +
+        '<input type="hidden" ' + attributes + ' data-quote-type="' + type + '">' +
+        '<div class="calendar-selection-row">' +
+          '<button type="button" class="calendar-trigger" id="' + escapeHtml(inputId) + '" data-calendar-toggle aria-expanded="false">' +
+            '<span class="calendar-trigger-icon" aria-hidden="true">▦</span>' +
+            '<span class="calendar-trigger-copy"><strong data-calendar-summary>' + escapeHtml(initialLabel) + '</strong>' +
+            '<small data-calendar-subtitle>' + escapeHtml(copy.smart) + '</small></span>' +
+            '<span class="calendar-trigger-arrow" aria-hidden="true">⌄</span>' +
+          '</button>' +
+          '<button type="button" class="calendar-clear" data-calendar-clear>' + escapeHtml(copy.clear) + '</button>' +
+        '</div>' +
+        '<div class="calendar-panel" data-calendar-panel hidden>' +
+          '<div class="calendar-panel-heading"><span>' + escapeHtml(copy.smart) + '</span>' +
+            '<div class="calendar-month-nav"><button type="button" data-calendar-prev aria-label="Previous month">‹</button>' +
+            '<strong data-calendar-month-label></strong>' +
+            '<button type="button" data-calendar-next aria-label="Next month">›</button></div>' +
+          '</div>' +
+          '<div class="calendar-weekdays" data-calendar-weekdays></div>' +
+          '<div class="calendar-days" data-calendar-days></div>' +
+          '<p class="calendar-instruction" data-calendar-instruction></p>' +
+        '</div>' +
+        timeControls +
+        '<div class="calendar-duration" data-calendar-duration aria-live="polite"></div>' +
+      '</div>';
     } else {
-      const inputType = questionItem.type === 'date' ? 'date' : (questionItem.type === 'number' ? 'number' : 'text');
+      const inputType = questionItem.type === 'number' ? 'number' : 'text';
       control = '<input type="' + inputType + '" ' + attributes +
         (inputType === 'number' ? ' min="0" step="1" inputmode="numeric"' : '') + '>';
     }
     return '<div class="field"><label for="' + escapeHtml(inputId) + '">' +
       escapeHtml(label) + '</label>' + control + '</div>';
+  }
+
+  function updateCalendarSummary(widget) {
+    const type = widget.dataset.calendarType;
+    const hidden = widget.querySelector('[data-quote-field]');
+    const values = parseCalendarValue(hidden.value, type);
+    const copy = calendarLanguage();
+    const summary = widget.querySelector('[data-calendar-summary]');
+    const subtitle = widget.querySelector('[data-calendar-subtitle]');
+    const duration = widget.querySelector('[data-calendar-duration]');
+    const instruction = widget.querySelector('[data-calendar-instruction]');
+    const startTime = widget.querySelector('[data-calendar-start-time]');
+    const endTime = widget.querySelector('[data-calendar-end-time]');
+
+    if (startTime) startTime.value = values.startTime;
+    if (endTime) endTime.value = values.endTime;
+
+    if (type === 'date-range') {
+      summary.textContent = values.start
+        ? (formatCalendarDate(values.start) + (values.end ? ' – ' + formatCalendarDate(values.end) : ''))
+        : copy.chooseRange;
+      subtitle.textContent = values.end ? copy.smart : (values.start ? copy.chooseEnd : copy.smart);
+      if (instruction) instruction.textContent = values.end ? '' : (values.start ? copy.chooseEnd : copy.chooseRange);
+      if (duration) {
+        if (values.start && values.end) {
+          const first = parseLocalDate(values.start);
+          const last = parseLocalDate(values.end);
+          const days = Math.round((last.getTime() - first.getTime()) / 86400000) + 1;
+          duration.textContent = copy.duration + ': ' + days + ' ' + (days === 1 ? copy.day : copy.days);
+        } else {
+          duration.textContent = values.start ? copy.chooseEnd : '';
+        }
+      }
+    } else if (type === 'event') {
+      summary.textContent = values.start ? formatCalendarDate(values.start) : copy.pickEvent;
+      subtitle.textContent = values.start ? copy.smart : copy.smart;
+      if (instruction) instruction.textContent = values.start ? '' : copy.pickEvent;
+      if (duration) {
+        if (values.startTime && values.endTime) {
+          const startParts = values.startTime.split(':').map(Number);
+          const endParts = values.endTime.split(':').map(Number);
+          let minutes = (endParts[0] * 60 + endParts[1]) - (startParts[0] * 60 + startParts[1]);
+          if (minutes <= 0) minutes += 1440;
+          duration.textContent = copy.duration + ': ' + calendarDurationText(minutes);
+        } else {
+          duration.textContent = copy.pickTimes;
+        }
+      }
+    } else {
+      summary.textContent = values.start ? formatCalendarDate(values.start) : copy.chooseDate;
+      subtitle.textContent = values.start ? copy.smart : copy.smart;
+      if (instruction) instruction.textContent = values.start ? '' : copy.chooseDate;
+      if (duration) duration.textContent = '';
+    }
+  }
+
+  function renderCalendarMonth(widget) {
+    const type = widget.dataset.calendarType;
+    const hidden = widget.querySelector('[data-quote-field]');
+    const values = parseCalendarValue(hidden.value, type);
+    const copy = calendarLanguage();
+    const monthLabel = widget.querySelector('[data-calendar-month-label]');
+    const weekdays = widget.querySelector('[data-calendar-weekdays]');
+    const daysGrid = widget.querySelector('[data-calendar-days]');
+    const monthParts = (widget.dataset.calendarMonth || localDateISO(new Date()).slice(0, 7)).split('-').map(Number);
+    const year = monthParts[0];
+    const month = monthParts[1] - 1;
+    const firstDay = new Date(year, month, 1).getDay();
+    const offset = (firstDay + 6) % 7;
+    const dayCount = new Date(year, month + 1, 0).getDate();
+    const today = localDateISO(new Date());
+    const currentMonth = today.slice(0, 7);
+
+    monthLabel.textContent = new Date(year, month, 1).toLocaleDateString(language === 'sw' ? 'sw-TZ' : 'en-TZ', {
+      month: 'long', year: 'numeric'
+    });
+    weekdays.innerHTML = copy.weekdays.map(function (day) {
+      return '<span>' + escapeHtml(day) + '</span>';
+    }).join('');
+
+    let markup = '';
+    for (let blank = 0; blank < offset; blank += 1) markup += '<span class="calendar-day-spacer" aria-hidden="true"></span>';
+    for (let day = 1; day <= dayCount; day += 1) {
+      const date = localDateISO(new Date(year, month, day));
+      const disabled = date < today;
+      const isStart = date === values.start;
+      const isEnd = date === values.end;
+      const inRange = type === 'date-range' && values.start && values.end && date > values.start && date < values.end;
+      const classes = ['calendar-day'];
+      if (isStart) classes.push('is-start');
+      if (isEnd) classes.push('is-end');
+      if (inRange) classes.push('is-in-range');
+      if (date === today) classes.push('is-today');
+      markup += '<button type="button" class="' + classes.join(' ') + '" data-calendar-day="' + date + '"' +
+        (disabled ? ' disabled' : '') + ' aria-pressed="' + String(isStart || isEnd) + '">' + day + '</button>';
+    }
+    daysGrid.innerHTML = markup;
+
+    const previous = widget.querySelector('[data-calendar-prev]');
+    previous.disabled = (year + '-' + String(month + 1).padStart(2, '0')) <= currentMonth;
+  }
+
+  function initializeSmartCalendar(widget) {
+    if (!widget || widget.dataset.calendarInitialized === 'true') return;
+    widget.dataset.calendarInitialized = 'true';
+    const type = widget.dataset.calendarType;
+    const hidden = widget.querySelector('[data-quote-field]');
+    const copy = calendarLanguage();
+    const values = parseCalendarValue(hidden.value, type);
+    widget.dataset.calendarMonth = (values.start || localDateISO(new Date())).slice(0, 7);
+
+    const toggle = widget.querySelector('[data-calendar-toggle]');
+    const panel = widget.querySelector('[data-calendar-panel]');
+    const startTime = widget.querySelector('[data-calendar-start-time]');
+    const endTime = widget.querySelector('[data-calendar-end-time]');
+
+    toggle.addEventListener('click', function () {
+      const opening = panel.hidden;
+      panel.hidden = !opening;
+      toggle.setAttribute('aria-expanded', String(opening));
+      renderCalendarMonth(widget);
+    });
+
+    widget.querySelector('[data-calendar-prev]').addEventListener('click', function () {
+      const parts = widget.dataset.calendarMonth.split('-').map(Number);
+      const date = new Date(parts[0], parts[1] - 2, 1);
+      widget.dataset.calendarMonth = localDateISO(date).slice(0, 7);
+      renderCalendarMonth(widget);
+    });
+    widget.querySelector('[data-calendar-next]').addEventListener('click', function () {
+      const parts = widget.dataset.calendarMonth.split('-').map(Number);
+      const date = new Date(parts[0], parts[1], 1);
+      widget.dataset.calendarMonth = localDateISO(date).slice(0, 7);
+      renderCalendarMonth(widget);
+    });
+
+    widget.querySelector('[data-calendar-days]').addEventListener('click', function (event) {
+      const dayButton = event.target.closest('[data-calendar-day]');
+      if (!dayButton || dayButton.disabled) return;
+      const selectedDate = dayButton.dataset.calendarDay;
+      const values = parseCalendarValue(hidden.value, type);
+
+      if (type === 'date-range') {
+        if (!values.start || values.end) {
+          values.start = selectedDate;
+          values.end = '';
+        } else if (selectedDate < values.start) {
+          values.start = selectedDate;
+          values.end = '';
+        } else {
+          values.end = selectedDate;
+        }
+        hidden.value = values.start + '|' + values.end;
+        if (values.end) {
+          panel.hidden = true;
+          toggle.setAttribute('aria-expanded', 'false');
+        }
+      } else if (type === 'event') {
+        values.start = selectedDate;
+        hidden.value = values.start + '|' + (values.startTime || '') + '|' + (values.endTime || '');
+        panel.hidden = true;
+        toggle.setAttribute('aria-expanded', 'false');
+      } else {
+        hidden.value = selectedDate;
+        panel.hidden = true;
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+      widget.dataset.calendarMonth = selectedDate.slice(0, 7);
+      renderCalendarMonth(widget);
+      updateCalendarSummary(widget);
+    });
+
+    widget.querySelector('[data-calendar-clear]').addEventListener('click', function () {
+      hidden.value = '';
+      if (startTime) startTime.value = '';
+      if (endTime) endTime.value = '';
+      widget.dataset.calendarMonth = localDateISO(new Date()).slice(0, 7);
+      renderCalendarMonth(widget);
+      updateCalendarSummary(widget);
+    });
+
+    [startTime, endTime].filter(Boolean).forEach(function (input) {
+      input.addEventListener('change', function () {
+        const values = parseCalendarValue(hidden.value, type);
+        hidden.value = (values.start || '') + '|' +
+          (startTime ? startTime.value : '') + '|' +
+          (endTime ? endTime.value : '');
+        updateCalendarSummary(widget);
+      });
+    });
+
+    renderCalendarMonth(widget);
+    updateCalendarSummary(widget);
   }
 
   function renderServiceRequirementFields() {
@@ -789,19 +1104,40 @@
         field.min = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
       }
     });
+    serviceRequirements.querySelectorAll('[data-calendar-root]').forEach(initializeSmartCalendar);
   }
 
   function formatRequirementValue(field) {
     const raw = String(field.value || '').trim();
     if (!raw) return '';
-    if (field.type === 'date') {
-      const date = new Date(raw + 'T12:00:00');
-      if (!Number.isNaN(date.getTime())) {
-        return date.toLocaleDateString(language === 'sw' ? 'sw-TZ' : 'en-TZ', {
-          day: 'numeric', month: 'long', year: 'numeric'
-        });
+    const quoteType = field.dataset.quoteType;
+    if (quoteType === 'date' || quoteType === 'date-range' || quoteType === 'event') {
+      const values = parseCalendarValue(raw, quoteType);
+      if (quoteType === 'date') return formatCalendarDate(values.start);
+      if (quoteType === 'date-range') {
+        if (!values.start) return '';
+        if (!values.end) return formatCalendarDate(values.start) + ' (end date not selected)';
+        const first = parseLocalDate(values.start);
+        const last = parseLocalDate(values.end);
+        const days = Math.round((last.getTime() - first.getTime()) / 86400000) + 1;
+        return formatCalendarDate(values.start) + ' – ' + formatCalendarDate(values.end) +
+          ' (' + days + ' ' + (days === 1 ? calendarLanguage().day : calendarLanguage().days) + ')';
       }
+      if (!values.start) return '';
+      let result = formatCalendarDate(values.start);
+      if (values.startTime || values.endTime) {
+        result += ' · ' + (values.startTime || '—') + '–' + (values.endTime || '—');
+        if (values.startTime && values.endTime) {
+          const a = values.startTime.split(':').map(Number);
+          const b = values.endTime.split(':').map(Number);
+          let minutes = (b[0] * 60 + b[1]) - (a[0] * 60 + a[1]);
+          if (minutes <= 0) minutes += 1440;
+          result += ' (' + calendarDurationText(minutes) + ')';
+        }
+      }
+      return result;
     }
+    if (field.type === 'date') return formatCalendarDate(raw);
     return raw;
   }
 
