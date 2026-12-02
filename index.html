@@ -189,6 +189,7 @@ description: Explore the businesses and services within BM Group's portfolio and
     <div class="quote-panel reveal">
       <div class="quote-selected" id="selected-items" aria-live="polite"><strong>Your selection:</strong> No services selected yet. Choose a business and add the services you need, or make a general business inquiry.</div>
       <form class="quote-form" id="quote-form">
+        <div class="quote-honeypot" aria-hidden="true"><label for="company-website">Leave this field empty</label><input id="company-website" name="company-website" type="text" tabindex="-1" autocomplete="off"></div>
         <div class="form-grid">
           <div class="form-section-title full">Your contact details</div>
           <div class="field"><label for="customer-name">Your name *</label><input id="customer-name" name="name" autocomplete="name" placeholder="e.g. Alex" required></div>
@@ -210,6 +211,7 @@ description: Explore the businesses and services within BM Group's portfolio and
         </div>
         <button class="button quote-submit" id="send-quote" type="submit">Prepare request in WhatsApp <span aria-hidden="true">↗</span></button>
         <p class="quote-form-note">WhatsApp will open with your request ready to review. Check the details and tap Send to submit it to the business.</p>
+        <p class="quote-form-privacy">Your contact and request details are used by BM Group to respond to your enquiry and prepare a quotation.</p>
         <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
       </form>
     </div>
