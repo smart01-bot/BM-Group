@@ -4,6 +4,7 @@ tagline: One group. Many businesses. One place to connect.
 description: Established in 2013 as a distribution company, BM Group has diversified into a portfolio of businesses. Explore each business, browse the services currently outlined and send a focused inquiry or quotation request.
 description_sw: Ilianzishwa mwaka 2013 kama kampuni ya usambazaji, BM Group imepanuka na kuwa kwingineko ya biashara mbalimbali. Chunguza kila biashara, angalia huduma zilizoainishwa na utume swali au ombi la bei kwa biashara husika.
 whatsapp: "255710964117"
+order_register_endpoint: "" # Set after deploying apps-script/Code.gs
 email: ""
 instagram: home_of_jumping_castles
 location: Tanzania
