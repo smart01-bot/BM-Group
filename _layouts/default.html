@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
   <script>document.documentElement.classList.add('js');</script>
 </head>
-<body data-whatsapp="{{ site.data.site.whatsapp | escape }}">
+<body data-whatsapp="{{ site.data.site.whatsapp | escape }}" data-order-register-url="{{ site.data.site.order_register_endpoint | escape }}">
   {% include header.html %}
   <main id="main-content">{{ content }}</main>
   {% include footer.html %}
