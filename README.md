@@ -38,3 +38,18 @@ The existing stylesheet, layout classes, responsive breakpoints, typography, col
 
 ## Deploy
 In GitHub, open **Settings → Pages** and select **Deploy from a branch**, branch `main`, folder `/ (root)`. GitHub Pages will build the Jekyll site automatically.
+
+  
+## Lightweight order register (optional)
+The website can save a copy of each prepared quotation request to a private Google Sheet using Google Apps Script. This is an optional, low-cost register; the public site remains static and WhatsApp remains the customer-facing enquiry channel.
+
+- The Apps Script source and setup instructions are in the apps-script folder.
+- Create the Google Sheet under a BM Group-controlled Google account, open Extensions → Apps Script, and add the supplied Code.gs.
+- Run setupOrderRegister() once to create the Requests sheet and authorize the script.
+- Deploy the script as a web app that executes as the deploying owner and permits public submissions. Copy the deployed /exec URL into order_register_endpoint in _data/site.yml.
+- Keep the spreadsheet private and share it only with staff who need to manage requests. Never publish the sheet or give customers access to it.
+- A row is created when a customer prepares a quotation for WhatsApp. It is marked as a new request with WhatsApp sending unverified; staff must confirm the customer actually sent the message before treating it as a confirmed order.
+- The browser sends the register copy separately from WhatsApp. The static site cannot verify that Google accepted the write, and it cannot verify that the customer pressed Send in WhatsApp. Staff should reconcile new rows against incoming WhatsApp conversations.
+- The Apps Script endpoint is public by design. The supplied script validates fields, includes a honeypot and suppresses rapid duplicate submissions, but it is not a substitute for a high-security authenticated API.
+
+If the order register is not configured, the existing WhatsApp quotation flow continues to work unchanged.
