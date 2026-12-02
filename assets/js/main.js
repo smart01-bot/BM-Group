@@ -688,7 +688,8 @@
     'jumping-castles': [
       Q(['What kind of event are you planning?', 'Unaandaa tukio la aina gani?'], ['e.g. birthday, school event or family day', 'mf. siku ya kuzaliwa, hafla ya shule au familia']),
       Q(['Which activities or services interest you?', 'Ni michezo au huduma zipi zinakuvutia?'], ['List the activities you have in mind', 'Orodhesha shughuli unazofikiria']),
-      Q(['Event date and expected guests', 'Tarehe ya tukio na wageni wanaotarajiwa'], ['Share date and approximate attendance', 'Taja tarehe na idadi ya wageni kwa makadirio'])
+      Q(['Event date', 'Tarehe ya tukio'], ['Choose the event date', 'Chagua tarehe ya tukio'], 'date'),
+      Q(['Expected number of guests', 'Idadi ya wageni wanaotarajiwa'], ['Approximate attendance', 'Idadi ya wageni kwa makadirio'], 'number')
     ],
     'm-mobile': [
       Q(['What is the event or seating need?', 'Tukio au hitaji la viti ni lipi?'], ['e.g. wedding, meeting or ceremony', 'mf. harusi, kikao au sherehe']),
