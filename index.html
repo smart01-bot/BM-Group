@@ -31,7 +31,7 @@ description: Explore the businesses and services within BM Group's portfolio and
 
 <div class="trust-strip"><div class="container trust-inner">
   <strong>Explore the BM Group portfolio</strong>
-  <div class="trust-items"><span>✳ Rentals & events</span><span>✳ Cleaning & facilities</span><span>✳ Marketing & more</span></div>
+  <div class="trust-items"><span><span aria-hidden="true">✳</span> Rentals & events</span><span><span aria-hidden="true">✳</span> Cleaning & facilities</span><span><span aria-hidden="true">✳</span> Marketing & more</span></div>
 </div></div>
 
 <section class="section experience">
@@ -170,7 +170,7 @@ description: Explore the businesses and services within BM Group's portfolio and
         {% for business in site.data.businesses %}
         <a class="brand-tile" href="#catalog" data-select-business="{{ business.id | escape }}">
           <strong>{{ business.name }}</strong>
-          <span>{{ business.type }} · {{ business.summary }}</span>
+          <span data-text-en="{{ business.type | escape }} · {{ business.summary | escape }}" data-text-sw="{{ business.type_sw | default: business.type | escape }} · {{ business.summary_sw | default: business.summary | escape }}">{{ business.type }} · {{ business.summary }}</span>
         </a>
         {% endfor %}
       </div>

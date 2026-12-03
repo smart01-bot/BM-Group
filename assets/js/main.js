@@ -133,7 +133,10 @@
     'No services match your search. Try another term or choose another business.': 'Hakuna huduma zinazolingana na utafutaji wako. Jaribu neno jingine au chagua biashara nyingine.',
     'WhatsApp contact:': 'Mawasiliano ya WhatsApp:',
     'Website:': 'Tovuti:',
-    'General BM Group contact': 'Mawasiliano ya jumla ya BM Group'
+    'General BM Group contact': 'Mawasiliano ya jumla ya BM Group',
+    'Our portfolio': 'Kwingineko yetu',
+    'Jumping Castles Instagram ↗': 'Instagram ya Jumping Castles ↗',
+    'Leave this field empty': 'Acha sehemu hii wazi'
   };
 
   const originalTexts = new WeakMap();
@@ -407,6 +410,11 @@
     categoryButtons.forEach(function (option) {
       const label = language === 'sw' ? option.dataset.labelSw : option.dataset.labelEn;
       if (label) option.textContent = label;
+    });
+    document.querySelectorAll('[data-text-en]').forEach(function (element) {
+      element.textContent = language === 'sw'
+        ? (element.dataset.textSw || element.dataset.textEn)
+        : element.dataset.textEn;
     });
     const siteDescription = document.querySelector('[data-site-description-en]');
     if (siteDescription) siteDescription.textContent = language === 'sw'
