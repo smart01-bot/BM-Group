@@ -15,6 +15,12 @@ BM Group's website is a central directory for the group's businesses, services a
 - Keep service descriptions grounded in information supplied by BM Group. Do not invent services for portfolio entries whose details have not yet been provided.
 - New service entries can be added to the YAML data files without changing the page template or stylesheet.
 
+## Photos
+- Service photos live in `assets/images/services/` as WebP, about 1200 px on the long side (most are 30–180 KB). Point a service at one with `image: assets/images/services/<name>.webp` in `_data/services.yml`.
+- Resize camera or stock originals before adding them; full-size photos (often 5–7 MB each) make the page very slow on phones.
+- Keep source zips, logo PDFs and other working files out of this repository: everything in it is published on the website.
+- The `apps-script` folder is kept for staff but excluded from the published site in `_config.yml`.
+
 ## Current portfolio information
 The current directory includes Mahema Rentals, Jumping Castles, M Mobile LTD, Gabriden International, Six Stars Real Estate Holdings and the existing G.I Marketing portfolio entry.
 

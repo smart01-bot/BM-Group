@@ -7,7 +7,7 @@
   description: Tent and marquee hire for events, gatherings and other occasions.
   description_sw: Ukodishaji wa mahema ya matukio, mikusanyiko na shughuli mbalimbali.
   icon: "⛺"
-  image: assets/images/bm-group-assets-2/BM%20GROUP%20ASSET%202/pexels-jonathanborba-37958066.jpg
+  image: assets/images/services/tent-marquee.webp
   image_alt: Illustrative tent and marquee rental photograph from the BM Group image library.
 
 - id: jumping-castles
@@ -87,7 +87,7 @@
   description: A live cotton-candy station for parties and special occasions.
   description_sw: Kituo cha peremende za pamba kwa sherehe na matukio maalum.
   icon: "🍭"
-  image: assets/images/bm-group-assets-2/BM%20GROUP%20ASSET%202/pexels-vladimirsrajber-20322544.jpg
+  image: assets/images/services/cotton-candy.webp
   image_alt: Cotton candy machine for live event food service.
 - id: ice-cream-live-kitchen
   business: jumping-castles
@@ -120,7 +120,7 @@
   description: Mobile toilet hire for events and outdoor gatherings.
   description_sw: Ukodishaji wa vyoo vinavyohamishika kwa hafla na mikusanyiko ya nje.
   icon: "🚻"
-  image: assets/images/bm-group-assets/pexels-caleboquendo-34585129.jpg
+  image: assets/images/services/mobile-toilets.webp
   image_alt: Portable toilet facilities for outdoor events.
 - id: chair-rentals
   business: m-mobile
@@ -131,7 +131,7 @@
   description: Chair rentals through M Mobile LTD.
   description_sw: Ukodishaji wa viti kupitia M Mobile LTD.
   icon: "🪑"
-  image: assets/images/pexels-otc_lens-1093389120-20680125.jpg
+  image: assets/images/services/chair-rentals.webp
   image_alt: Chairs arranged for an event.
 - id: commercial-cleaning
   business: gabriden-international
@@ -142,7 +142,7 @@
   description: Cleaning services for commercial premises and workplaces.
   description_sw: Huduma za usafi kwa majengo ya biashara na maeneo ya kazi.
   icon: "🧹"
-  image: assets/images/bm-group-assets-2/BM%20GROUP%20ASSET%202/pexels-ninobur-17651101.jpg
+  image: assets/images/services/commercial-cleaning.webp
   image_alt: Professional cleaning equipment and supplies arranged on a janitorial trolley.
 - id: domestic-cleaning
   business: gabriden-international
@@ -153,7 +153,7 @@
   description: Cleaning services for homes and residential premises.
   description_sw: Huduma za usafi kwa nyumba na maeneo ya makazi.
   icon: "🏠"
-  image: assets/images/bm-group-assets/pexels-gustavo-fring-3867607.jpg
+  image: assets/images/services/domestic-cleaning.webp
   image_alt: A cleaner using a sponge and protective gloves to clean a bathroom fixture.
 - id: sanitary-services
   business: gabriden-international
@@ -164,7 +164,7 @@
   description: Sanitary and washroom hygiene services.
   description_sw: Huduma za usafi wa mazingira na afya ya vyoo.
   icon: "🧼"
-  image: assets/images/bm-group-assets-2/BM%20GROUP%20ASSET%202/pexels-karola-g-4239036.jpg
+  image: assets/images/services/sanitary-services.webp
   image_alt: A gloved cleaner scrubbing a toilet with a sponge.
 - id: pest-control
   business: gabriden-international
@@ -175,7 +175,7 @@
   description: Pest inspections, control and treatment for common pest problems.
   description_sw: Ukaguzi, udhibiti na matibabu ya matatizo ya wadudu wa kawaida.
   icon: "🐜"
-  image: assets/images/bm-group-assets/pexels-garda-pest-23779072-16851694.jpg
+  image: assets/images/services/pest-control.webp
   image_alt: A pest-control technician applying treatment with a backpack sprayer.
 - id: fumigation
   business: gabriden-international
@@ -186,7 +186,7 @@
   description: Fumigation and residual-spraying services as described in the company's expression of interest.
   description_sw: Huduma za ufukizaji na unyunyiziaji wa dawa kama zilivyoelezwa kwenye waraka wa kampuni.
   icon: "🦟"
-  image: assets/images/bm-group-assets/pexels-garda-pest-23779072-16851694.jpg
+  image: assets/images/services/pest-control.webp
   image_alt: A pest-control technician carrying out residual spraying with protective equipment.
 - id: hygiene-supplies
   business: gabriden-international
@@ -197,7 +197,7 @@
   description: Cleaning products and hygiene consumables, including washroom supplies.
   description_sw: Bidhaa za usafi na vifaa vya matumizi ya afya ya mazingira, ikiwemo mahitaji ya vyoo.
   icon: "🧴"
-  image: assets/images/bm-group-assets/pexels-ellie-burgin-1661546-3177257.jpg
+  image: assets/images/services/hygiene-supplies.webp
   image_alt: A bucket containing household and professional cleaning supplies.
 - id: gardening-maintenance
   business: gabriden-international
@@ -208,5 +208,5 @@
   description: Gardening maintenance is included in the company's stated expression-of-interest scope.
   description_sw: Utunzaji wa bustani umejumuishwa kwenye wigo wa huduma uliotajwa kwenye waraka wa kampuni.
   icon: "🌿"
-  image: assets/images/bm-group-assets/pexels-hartonosbg-34533639.jpg
+  image: assets/images/services/gardening.webp
   image_alt: Plants and garden preparation materials for landscaping and maintenance.
