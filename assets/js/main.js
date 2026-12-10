@@ -337,6 +337,29 @@
       ? (language === 'sw' ? 'Imeongezwa ✓' : 'Added ✓')
       : (language === 'sw' ? 'Ongeza kwenye ombi +' : 'Add to request +');
     button.setAttribute('aria-pressed', String(isSelected));
+
+    // Show the verified business logo on this service card only while selected.
+    const card = button.closest('.service-card');
+    if (!card) return;
+    let logoBadge = card.querySelector('.service-selected-logo');
+    const logoUrl = button.dataset.businessLogo || '';
+    if (isSelected && logoUrl) {
+      if (!logoBadge) {
+        logoBadge = document.createElement('span');
+        logoBadge.className = 'service-selected-logo';
+        const image = document.createElement('img');
+        image.src = logoUrl;
+        image.alt = (button.dataset.businessName || 'Business') + ' logo';
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        logoBadge.appendChild(image);
+        const content = card.querySelector('.service-content');
+        const bottom = card.querySelector('.service-bottom');
+        if (content && bottom) content.insertBefore(logoBadge, bottom);
+      }
+    } else if (logoBadge) {
+      logoBadge.remove();
+    }
   }
 
   function updateCount(visible) {

@@ -434,3 +434,30 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.045em;line-height:1.08}
   background:#fff;
   border-color:#d6dce7;
 }
+
+
+/* Display a supplied subsidiary logo on the exact service card the customer selects. */
+.service-selected-logo{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  width:100%;
+  min-height:54px;
+  margin:12px 0 2px;
+  padding:7px 10px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:#fff;
+}
+.service-selected-logo img{
+  display:block;
+  width:auto;
+  height:auto;
+  max-width:min(190px, 72%);
+  max-height:48px;
+  object-fit:contain;
+}
+:root[data-theme="dark"] .service-selected-logo{
+  background:#fff;
+  border-color:#d6dce7;
+}
