@@ -264,6 +264,24 @@
       if (entries.length) {
         const businessNames = getSelectedBusinessIds().map(getBusinessName).filter(Boolean);
         const businessSummary = businessNames.join(' · ');
+        const seenLogoBusinesses = new Set();
+        const businessLogos = [];
+        entries.forEach(function (entry) {
+          const item = entry[1];
+          if (seenLogoBusinesses.has(item.businessId)) return;
+          seenLogoBusinesses.add(item.businessId);
+          if (!item.businessLogo) return;
+          const logoName = item.businessName || getBusinessName(item.businessId);
+          businessLogos.push(
+            '<span class="selected-business-logo"><img src="' + escapeHtml(item.businessLogo) +
+            '" alt="' + escapeHtml(logoName + ' logo') + '" loading="lazy" decoding="async"></span>'
+          );
+        });
+        const businessLogoMarkup = businessLogos.length
+          ? '<div class="selected-business-logos" aria-label="' +
+            escapeHtml(language === 'sw' ? 'Nembo za biashara zilizochaguliwa' : 'Selected business logos') +
+            '">' + businessLogos.join('') + '</div>'
+          : '';
         const chips = entries.map(function (entry) {
           const id = entry[0];
           const item = entry[1];
@@ -276,6 +294,7 @@
         }).join('');
         selectedText.innerHTML = '<strong>' + escapeHtml(language === 'sw' ? 'Umechagua:' : 'Your selection:') +
           '</strong> ' + escapeHtml(businessSummary) +
+          businessLogoMarkup +
           '<div class="selected-chips">' + chips + '</div>';
         selectedText.querySelectorAll('[data-remove]').forEach(function (button) {
           button.addEventListener('click', function () {
@@ -553,7 +572,8 @@
           nameEn: button.dataset.nameEn,
           nameSw: button.dataset.nameSw,
           categoryEn: button.dataset.categoryEn || '',
-          categorySw: button.dataset.categorySw || ''
+          categorySw: button.dataset.categorySw || '',
+          businessLogo: button.dataset.businessLogo || ''
         });
         quoteBusinessId = getSelectedBusinessIds()[0] || businessId;
         if (activeBusiness !== businessId) setActiveBusiness(businessId);

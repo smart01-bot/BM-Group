@@ -10,6 +10,7 @@
 - id: jumping-castles
   name: Jumping Castles
   display_name: Home of Jumping Castles
+  logo: assets/images/logos/home-of-jumping-castles.webp
   type: BM Group brand / division
   type_sw: Chapa / kitengo cha BM Group
   summary: "Event entertainment, children's activities, live food stations and event equipment for private, school and corporate occasions."
@@ -28,6 +29,7 @@
   has_services: true
 - id: gabriden-international
   name: Gabriden International
+  logo: assets/images/logos/gabriden-international.webp
   registered_name: Gabriden International Co. (T) Limited
   type: Registered company
   type_sw: Kampuni iliyosajiliwa

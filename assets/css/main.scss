@@ -399,3 +399,38 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.045em;line-height:1.08}
 /* Order register honeypot and data-use note */
 .quote-honeypot{position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important}
 .quote-form-privacy{margin:8px 0 0;color:var(--muted);font-size:10px;line-height:1.55}
+
+
+/* Verified client-supplied business logos — shown only for selected quote services */
+.selected-business-logos{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:12px;
+}
+.selected-business-logo{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:86px;
+  max-width:206px;
+  min-height:58px;
+  padding:6px 9px;
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:#fff;
+}
+.selected-business-logo img{
+  display:block;
+  width:auto;
+  height:auto;
+  max-width:186px;
+  max-height:44px;
+  object-fit:contain;
+}
+:root[data-theme="dark"] .selected-business-logo{
+  background:#fff;
+  border-color:#d6dce7;
+}

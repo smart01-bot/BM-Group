@@ -149,6 +149,7 @@ description: Explore the businesses and services within BM Group's portfolio and
                 data-name-sw="{{ service.name_sw | escape }}"
                 data-category-en="{{ service.category | escape }}"
                 data-category-sw="{{ service.category_sw | escape }}"
+                data-business-logo="{% if service_business.logo %}{{ service_business.logo | relative_url | escape }}{% endif %}"
                 aria-pressed="false">Add to request +</button>
             </div>
           </div>

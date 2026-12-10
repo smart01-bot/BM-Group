@@ -16,6 +16,8 @@ BM Group's website is a central directory for the group's businesses, services a
 - New service entries can be added to the YAML data files without changing the page template or stylesheet.
 
 ## Photos
+- Verified client-supplied business marks are stored in `assets/images/logos/` and shown in the quotation summary only after a customer selects a service belonging to that business.
+- The current verified marks are Home of Jumping Castles and Gabriden International. No substitute or AI-generated marks are used for businesses whose approved logos have not been supplied.
 - Service photos live in `assets/images/services/` as WebP, about 1200 px on the long side (most are 30–180 KB). Point a service at one with `image: assets/images/services/<name>.webp` in `_data/services.yml`.
 - Resize camera or stock originals before adding them; full-size photos (often 5–7 MB each) make the page very slow on phones.
 - Keep source zips, logo PDFs and other working files out of this repository: everything in it is published on the website.
