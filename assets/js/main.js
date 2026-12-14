@@ -487,20 +487,38 @@
     }
   }
 
-  const savedTheme = (function () {
-    try { return localStorage.getItem('bm-theme') || 'light'; }
-    catch (error) { return 'light'; }
-  }());
-  document.documentElement.dataset.theme = savedTheme;
+  function applyTheme(theme, persist) {
+    const nextTheme = theme === 'dark' ? 'dark' : 'light';
+    const root = document.documentElement;
+    root.dataset.theme = nextTheme;
+    root.style.colorScheme = nextTheme;
+
+    if (themeButton) {
+      const isDark = nextTheme === 'dark';
+      themeButton.textContent = isDark ? '☀' : '☾';
+      themeButton.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+      themeButton.setAttribute('title', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+      themeButton.setAttribute('aria-pressed', String(isDark));
+    }
+
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) themeColor.setAttribute('content', nextTheme === 'dark' ? '#0b1424' : '#101d3b');
+
+    if (persist) {
+      try {
+        localStorage.setItem('bm-theme', nextTheme);
+      } catch (error) {
+        /* The theme still applies for this visit when storage is unavailable. */
+      }
+    }
+  }
+
+  const initialTheme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+  applyTheme(initialTheme, false);
   if (themeButton) {
-    themeButton.textContent = savedTheme === 'dark' ? '☀' : '☾';
-    themeButton.setAttribute('aria-label', savedTheme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
     themeButton.addEventListener('click', function () {
-      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-      document.documentElement.dataset.theme = next;
-      try { localStorage.setItem('bm-theme', next); } catch (error) { /* Ignore unavailable storage. */ }
-      themeButton.textContent = next === 'dark' ? '☀' : '☾';
-      themeButton.setAttribute('aria-label', next === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+      const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(nextTheme, true);
     });
   }
 
