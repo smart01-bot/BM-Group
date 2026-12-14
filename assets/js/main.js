@@ -502,7 +502,7 @@
     }
 
     const themeColor = document.querySelector('meta[name="theme-color"]');
-    if (themeColor) themeColor.setAttribute('content', nextTheme === 'dark' ? '#0b1424' : '#101d3b');
+    if (themeColor) themeColor.setAttribute('content', nextTheme === 'dark' ? '#0b1424' : '#fffefa');
 
     if (persist) {
       try {
