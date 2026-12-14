@@ -1,5 +1,6 @@
 - id: mahema-rentals
   name: Mahema Rentals
+  logo: assets/images/logos/mahema-rentals.jpg
   type: BM Group brand / division
   type_sw: Chapa / kitengo cha BM Group
   summary: "BM Group's tent-rental division, offering tent and marquee hire."
@@ -21,6 +22,7 @@
   has_services: true
 - id: m-mobile
   name: M Mobile LTD
+  logo: assets/images/logos/m-mobile.jpg
   type: BM Group brand / division
   type_sw: Chapa / kitengo cha BM Group
   summary: "BM Group's chair-rental division."
@@ -40,6 +42,7 @@
   has_services: true
 - id: six-stars
   name: Six Stars Real Estate Holdings
+  logo: assets/images/logos/six-stars-real-estate.jpg
   type: Registered company
   type_sw: Kampuni iliyosajiliwa
   summary: "A real-estate holdings company in the BM Group portfolio. Detailed services and property information will be added when provided."
@@ -48,6 +51,7 @@
   has_services: false
 - id: gi-marketing
   name: G.I Marketing
+  logo: assets/images/logos/gi-marketing.webp
   type: Existing portfolio listing
   type_sw: Orodha ya biashara iliyopo
   summary: "Marketing services. Specific offerings will be added once further details are provided."
