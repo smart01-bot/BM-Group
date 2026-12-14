@@ -117,10 +117,15 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.045em;line-height:1.08}
 .about-copy{color:var(--muted);font-size:15px}
 .brand-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
 .brand-tile{
-  position:relative;isolation:isolate;display:flex;align-items:center;min-height:132px;
+  position:relative;isolation:isolate;display:flex;align-items:center;gap:18px;min-height:132px;
   padding:22px;overflow:hidden;border:1px solid var(--line);border-radius:15px;
   background:var(--paper);color:var(--ink);text-decoration:none;
   transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease,background-color .24s ease
+}
+.brand-tile-logo{
+  position:relative;z-index:2;display:block;flex:0 0 112px;width:112px;height:86px;
+  object-fit:contain;border:1px solid rgba(16,47,91,.10);border-radius:10px;
+  background:#fff;padding:8px
 }
 .brand-tile::after{
   content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
@@ -187,7 +192,7 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.045em;line-height:1.08}
  .quote-panel{padding:20px}.footer-inner{width:calc(100% - 36px);flex-direction:column}.footer-bottom{width:calc(100% - 36px);flex-direction:column}
  .quote-fab{right:14px;bottom:14px}
 }
-@media(max-width:390px){.service-grid{grid-template-columns:1fr}.service-visual{height:145px}.experience-side{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.brand-list{grid-template-columns:1fr}}
+@media(max-width:640px){.brand-tile{gap:12px;padding:16px;min-height:116px}.brand-tile-logo{flex-basis:84px;width:84px;height:72px}}\n@media(max-width:390px){.service-grid{grid-template-columns:1fr}.service-visual{height:145px}.experience-side{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.brand-list{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.js .reveal{opacity:1;transform:none}}
 
 
