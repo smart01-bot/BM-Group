@@ -127,14 +127,15 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.045em;line-height:1.08}
   background:linear-gradient(100deg,rgba(255,255,255,.82) 0%,rgba(255,255,255,.68) 100%)
 }
 .brand-tile-watermark{
-  position:absolute;z-index:1;left:50%;right:auto;top:50%;width:76%;height:82%;max-height:112px;
-  object-fit:contain;object-position:center;opacity:.15;transform:translate(-50%,-50%) scale(.96);
+  position:absolute;z-index:1;inset:0;width:76%;height:82%;max-width:none;max-height:112px;
+  margin:auto;object-fit:contain;object-position:50% 50%;opacity:.15;transform:none;
   filter:saturate(.82);pointer-events:none;
   transition:opacity .28s ease,transform .28s ease
 }
 .brand-tile-watermark-text{
-  left:50%;right:auto;width:auto;height:auto;top:50%;font:900 clamp(76px,9vw,112px)/.8 Manrope,sans-serif;
-  letter-spacing:-.12em;color:rgba(20,43,73,.20);opacity:1;transform:translate(-50%,-50%);
+  inset:0;width:max-content;height:max-content;max-width:none;max-height:none;margin:auto;
+  font:900 clamp(76px,9vw,112px)/.8 Manrope,sans-serif;
+  letter-spacing:-.12em;color:rgba(20,43,73,.20);opacity:1;transform:none;
   text-shadow:none
 }
 .brand-tile-content{position:relative;z-index:2;display:grid;gap:8px;max-width:100%}
@@ -150,7 +151,7 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.045em;line-height:1.08}
 }
 .brand-tile:hover .brand-tile-watermark:not(.brand-tile-watermark-text),
 .brand-tile:focus-visible .brand-tile-watermark:not(.brand-tile-watermark-text){
-  opacity:.30;transform:translate(-50%,-50%) scale(1.04)
+  opacity:.30;transform:scale(1.04)
 }
 .brand-tile.featured:hover .brand-tile-watermark-text,
 .brand-tile.featured:focus-visible .brand-tile-watermark-text{color:rgba(20,43,73,.34)}
