@@ -543,7 +543,12 @@
 
   document.querySelectorAll('[data-select-business]').forEach(function (element) {
     element.addEventListener('click', function () {
-      setActiveBusiness(element.dataset.selectBusiness);
+      const selectedBusinessId = element.dataset.selectBusiness;
+      document.querySelectorAll('[data-select-business].is-active').forEach(function (card) {
+        card.classList.toggle('is-active', card.dataset.selectBusiness === selectedBusinessId);
+      });
+      element.classList.add('is-active');
+      setActiveBusiness(selectedBusinessId);
     });
   });
 

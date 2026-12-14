@@ -168,7 +168,7 @@ description: Explore the businesses and services within BM Group's portfolio and
       <p class="about-copy">Select any business below to view the services currently listed. Additional service details can be added as the group provides them.</p>
       <div class="brand-list">
         <div class="brand-tile featured">
-          <img class="brand-tile-logo" src="{{ '/assets/images/logos/bm-group.webp' | relative_url }}" alt="BM Group logo" loading="lazy" decoding="async">
+          <img class="brand-tile-logo" src="{{ '/assets/images/logos/bm-group.webp' | relative_url }}" alt="" aria-hidden="true" loading="lazy" decoding="async">
           <div class="brand-tile-content">
             <strong>BM Group</strong>
             <span>Parent company · Established 2013</span>
@@ -176,7 +176,7 @@ description: Explore the businesses and services within BM Group's portfolio and
         </div>
         {% for business in site.data.businesses %}
         <a class="brand-tile" href="#catalog" data-select-business="{{ business.id | escape }}">
-          {% if business.logo %}<img class="brand-tile-logo" src="{{ business.logo | relative_url }}" alt="{{ business.name | escape }} logo" loading="lazy" decoding="async">{% endif %}
+          {% if business.logo %}<img class="brand-tile-logo" src="{{ business.logo | relative_url }}" alt="" aria-hidden="true" loading="lazy" decoding="async">{% endif %}
           <div class="brand-tile-content">
             <strong>{{ business.name }}</strong>
             <span data-text-en="{{ business.type | escape }} · {{ business.summary | escape }}" data-text-sw="{{ business.type_sw | default: business.type | escape }} · {{ business.summary_sw | default: business.summary | escape }}">{{ business.type }} · {{ business.summary }}</span>

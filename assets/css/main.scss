@@ -495,3 +495,121 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.045em;line-height:1.08}
   background:#fff;
   border-color:#d6dce7;
 }
+
+
+/* Company descriptions: logos are atmospheric background marks, never layout columns. */
+.brand-tile {
+  display: block;
+  min-height: 132px;
+  padding: 24px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.brand-tile-logo {
+  position: absolute;
+  z-index: 0;
+  inset: 50% auto auto 50%;
+  display: block;
+  width: min(68%, 340px);
+  height: min(76%, 118px);
+  max-width: 340px;
+  max-height: 118px;
+  object-fit: contain;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+  opacity: .10;
+  transform: translate(-50%, -50%) scale(.92);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  transition: opacity .32s ease, transform .42s cubic-bezier(.2,.75,.25,1), filter .32s ease;
+  filter: saturate(.85);
+}
+.brand-tile::after {
+  z-index: 1;
+  background: linear-gradient(110deg, rgba(255,255,255,.24), rgba(255,255,255,.12));
+  transition: background .32s ease;
+}
+.brand-tile-content {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  width: 100%;
+  max-width: 100%;
+  gap: 8px;
+}
+.brand-tile:hover,
+.brand-tile:focus-visible,
+.brand-tile.is-active {
+  transform: translateY(-4px);
+  border-color: var(--gold);
+  box-shadow: 0 16px 34px rgba(0,0,0,.16);
+  outline: none;
+}
+.brand-tile:hover .brand-tile-logo,
+.brand-tile:focus-visible .brand-tile-logo,
+.brand-tile.is-active .brand-tile-logo {
+  opacity: .27;
+  transform: translate(-50%, -50%) scale(1);
+  filter: saturate(1);
+}
+.brand-tile:hover::after,
+.brand-tile:focus-visible::after,
+.brand-tile.is-active::after {
+  background: linear-gradient(110deg, rgba(255,255,255,.12), rgba(255,255,255,.04));
+}
+.brand-tile.featured .brand-tile-logo {
+  opacity: .13;
+}
+.brand-tile.featured:hover .brand-tile-logo,
+.brand-tile.featured:focus-visible .brand-tile-logo,
+.brand-tile.featured.is-active .brand-tile-logo {
+  opacity: .25;
+}
+:root[data-theme="dark"] .brand-tile-logo {
+  mix-blend-mode: soft-light;
+  opacity: .12;
+}
+:root[data-theme="dark"] .brand-tile::after {
+  background: linear-gradient(110deg, rgba(13,29,53,.24), rgba(13,29,53,.12));
+}
+:root[data-theme="dark"] .brand-tile:hover .brand-tile-logo,
+:root[data-theme="dark"] .brand-tile:focus-visible .brand-tile-logo,
+:root[data-theme="dark"] .brand-tile.is-active .brand-tile-logo {
+  opacity: .28;
+}
+:root[data-theme="dark"] .brand-tile:hover::after,
+:root[data-theme="dark"] .brand-tile:focus-visible::after,
+:root[data-theme="dark"] .brand-tile.is-active::after {
+  background: linear-gradient(110deg, rgba(13,29,53,.10), rgba(13,29,53,.04));
+}
+:root[data-theme="dark"] .brand-tile.featured .brand-tile-logo {
+  mix-blend-mode: multiply;
+  opacity: .14;
+}
+:root[data-theme="dark"] .brand-tile.featured:hover .brand-tile-logo,
+:root[data-theme="dark"] .brand-tile.featured:focus-visible .brand-tile-logo,
+:root[data-theme="dark"] .brand-tile.featured.is-active .brand-tile-logo {
+  opacity: .28;
+}
+@media (max-width: 700px) {
+  .brand-tile {
+    min-height: 132px;
+    padding: 18px;
+  }
+  .brand-tile-logo {
+    width: 76%;
+    height: 78%;
+    opacity: .10;
+  }
+  .brand-tile.is-active .brand-tile-logo {
+    opacity: .27;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-tile-logo,
+  .brand-tile::after {
+    transition: none;
+  }
+}
