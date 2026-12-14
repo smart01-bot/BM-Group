@@ -123,7 +123,7 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.045em;line-height:1.08}
   background:linear-gradient(100deg,rgba(13,29,53,.98) 0%,rgba(13,29,53,.88) 48%,rgba(13,29,53,.48) 100%)
 }
 .brand-tile-watermark{
-  position:absolute;z-index:-1;right:-10px;top:50%;width:58%;height:118%;
+  position:absolute;z-index:1;right:-10px;top:50%;width:58%;height:118%;
   object-fit:contain;object-position:center;opacity:.13;transform:translateY(-50%) scale(.94);
   filter:saturate(.9);pointer-events:none;
   transition:opacity .28s ease,transform .28s ease
@@ -133,7 +133,7 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.045em;line-height:1.08}
   letter-spacing:-.12em;color:rgba(20,43,73,.38);opacity:1;transform:translateY(-50%);
   text-shadow:1px 1px 0 rgba(255,255,255,.22)
 }
-.brand-tile-content{position:relative;z-index:1;display:grid;gap:8px;max-width:78%}
+.brand-tile-content{position:relative;z-index:2;display:grid;gap:8px;max-width:78%}
 .brand-tile strong{display:block;font:800 15px Manrope;color:inherit}
 .brand-tile span:not(.brand-tile-watermark){font-size:11px;line-height:1.65;color:#aebbd0}
 .brand-tile.featured{background:var(--gold);color:var(--navy);border-color:var(--gold)}
