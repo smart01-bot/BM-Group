@@ -1036,6 +1036,7 @@ body {
 }
 .hero:after { opacity: .12; }
 .hero h1 { color: var(--hero-text); }
+.hero .eyebrow { color: var(--hero-emphasis); }
 .hero h1 em { color: var(--hero-emphasis); }
 .hero-copy { color: var(--hero-copy); }
 .hero .button-outline {
