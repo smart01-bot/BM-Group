@@ -192,7 +192,8 @@ h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.045em;line-height:1.08}
  .quote-panel{padding:20px}.footer-inner{width:calc(100% - 36px);flex-direction:column}.footer-bottom{width:calc(100% - 36px);flex-direction:column}
  .quote-fab{right:14px;bottom:14px}
 }
-@media(max-width:640px){.brand-tile{gap:12px;padding:16px;min-height:116px}.brand-tile-logo{flex-basis:84px;width:84px;height:72px}}\n@media(max-width:390px){.service-grid{grid-template-columns:1fr}.service-visual{height:145px}.experience-side{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.brand-list{grid-template-columns:1fr}}
+@media(max-width:640px){.brand-tile{gap:12px;padding:16px;min-height:116px}.brand-tile-logo{flex-basis:84px;width:84px;height:72px}}
+@media(max-width:390px){.service-grid{grid-template-columns:1fr}.service-visual{height:145px}.experience-side{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.brand-list{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.js .reveal{opacity:1;transform:none}}
 
 
